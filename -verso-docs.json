@@ -1,0 +1,1021 @@
+{"99": "<code>Module.finrank ℂ V = n + n'</code>",
+ "98":
+ "<code>LinearIndependent.{u', u_2, u_4} {ι : Type u'} (R : Type u_2) {M : Type u_4} (v : ι → M) [Semiring R] [AddCommMonoid M]\n  [Module R M] : Prop</code><span class=\"sep\"></span><code class=\"docstring\">`LinearIndependent R v` states the family of vectors `v` is linearly independent over `R`. </code>",
+ "97": "<code>LinearIndependent ℂ (Sum.elim y z)</code>",
+ "96":
+ "<code>New.TwistedLattice.lift {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) (ξ : T) :\n  V →ₗ[ℂ] self.Space ξ</code><span class=\"sep\"></span><code class=\"docstring\">The map `Θ_ξ`. </code>",
+ "95":
+ "<code>Function.Injective.{u_1, u_2} {α : Sort u_1} {β : Sort u_2} (f : α → β) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">A function `f : α → β` is called injective if `f x = f y` implies `x = y`. </code>",
+ "94": "<code>∀ (ξ : T), Function.Injective ⇑(L.lift ξ)</code>",
+ "93": "<code>Fin n' → V</code>",
+ "92":
+ "<code>Module.Finite.{u_1, u_3} (R : Type u_1) (M : Type u_3) [Semiring R] [AddCommMonoid M] [Module R M] : Prop</code><span class=\"sep\"></span><code class=\"docstring\">A module over a semiring is `Module.Finite` if it is finitely generated as a module. </code>",
+ "91":
+ "<code>New.TwistedLattice.covolume_add_index_nonneg {V T : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]\n  [Module.Finite ℂ V] [One T] {L : New.TwistedLattice V T} {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}\n  (h_inj : ∀ (ξ : T), Function.Injective ⇑(L.lift ξ)) (h_indep : LinearIndependent ℂ (Sum.elim y z))\n  (h_card : Module.finrank ℂ V = n + n') {θ : New.PrimePadicIso → T}\n  (hθ : ∀ (ι : New.PrimePadicIso), L.IsAllowed (↑ι.prime) (θ ι)) {c δ b_volume b_short b_denom : ℝ}\n  (hc : L.CovolumeLe y c) (hδ : L.IndexLe y δ) {γ : T → ℂ} (hγ_ne : ∀ (ξ : T), γ ξ ≠ 0)\n  (hz_int :\n    ∀ (i : Fin n') (ι : New.PrimePadicIso) (ξ : T), L.IsAllowed (↑ι.prime) ξ → γ ξ • (L.lift ξ) (z i) ∈ L.lattice ξ ι)\n  (hz_short : ∀ (i : Fin n') (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ Real.exp b_short)\n  (hγ : New.HeightLe b_denom fun ι =&gt; (↑‖γ (θ ι)‖ ^ 2)⁻¹)\n  (hZ : New.HeightLe b_volume fun ι =&gt; L.volume 1 / L.volume (θ ι)) :\n  0 ≤ c + 2 * δ + ↑n' * (b_short + b_denom) + b_volume</code><span class=\"sep\"></span><code class=\"docstring\">**A twist for each prime.** Let `L` be a twisted lattice on `V` with maps `Θ_ξ = L.lift ξ`, all\ninjective. Let `y_1, …, y_n, z_1, …, z_n'` be a basis of `V`, and let `ξ_ι = θ ι` be allowed at the\nprime of `ι`. Suppose that\n* `y` has covolume at most `c` and index at most `δ`;\n* `γ(ξ) ≠ 0`, and `γ(ξ) Θ_ξ z_i` is integral at all `ι ∣ l` for `ξ` allowed at `l`;\n* `⟨σ Θ₁ z_i, σ Θ₁ z_i⟩ ≤ exp b_short` for all automorphisms `σ` of `ℂ`;\n* the families `|γ(ξ_ι)| ^ (-2)` and `Z(1) / Z(ξ_ι)` have height at most `b_denom` and `b_volume`\n  respectively.\n\nThen `c + 2 δ + n' (b_short + b_denom) + b_volume ≥ 0`. </code>",
+ "90":
+ "<code>Real.exp (x : ℝ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The real exponential function, defined as the real part of the complex exponential </code>",
+ "9":
+ "<code>InnerProductSpace.{u_4, u_5} (𝕜 : Type u_4) (E : Type u_5) [RCLike 𝕜] [SeminormedAddCommGroup E] : Type (max u_4 u_5)</code><span class=\"sep\"></span><code class=\"docstring\">A (pre) inner product space is a vector space with an additional operation called inner product.\nThe (semi)norm could be derived from the inner product, instead we require the existence of a\nseminorm and the fact that `‖x‖^2 = re ⟪x, x⟫` to be able to put instances on `𝕂` or product spaces.\n\nNote that `NormedSpace` does not assume that `‖x‖=0` implies `x=0` (it is rather a seminorm).\n\nTo construct a seminorm from an inner product, see `PreInnerProductSpace.ofCore`.\n</code>",
+ "89":
+ "<code>∀ (i : Fin n) (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ Real.exp h</code>",
+ "88":
+ "<code>New.TwistedLattice.covolumeLe_of_normSqAt_le {V T : Type} [AddCommGroup V] [Module ℂ V] [One T]\n  {L : New.TwistedLattice V T} {n : ℕ} {z : Fin n → V} {h : ℝ}\n  (hz : ∀ (i : Fin n) (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ Real.exp h) : L.CovolumeLe z (↑n * h)</code><span class=\"sep\"></span><code class=\"docstring\">Let `L` be a twisted lattice on `V`, with map `Θ₁ = L.lift 1` for the trivial twist. For an\nautomorphism `σ` of `ℂ`, apply `σ` to the coordinates of `Θ₁ v` and pair the results by the rational\nGram matrix: `L.normSqAt v σ = ‖Θ₁ v‖_σ²` is the product of such a vector with itself, and a family\nhas covolume at most `c` (`CovolumeLe`) if for every `σ` the determinant of these products of its\nmembers has absolute value at most `exp c`. If `‖Θ₁ z_i‖_σ² ≤ exp h` for all `i` and `σ`, then\n`z_1, …, z_n` has covolume at most `n h`. This is Hadamard's inequality. </code>",
+ "87":
+ "<code>Finset.card.{u_1} {α : Type u_1} (s : Finset α) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">`s.card` is the number of elements of `s`, aka its cardinality.\n\nThe notation `#s` can be accessed in the `Finset` locale. </code>",
+ "86":
+ "<code>HMul.hMul.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HMul α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a * b` computes the product of `a` and `b`.\nThe meaning of this notation is type-dependent. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `*` in identifiers is `mul`.</code>",
+ "85": "<code>S</code>",
+ "84": "<code>∀ (i : S), ∃ s ∈ t, y i ∈ A s</code>",
+ "83":
+ "<code>Membership.mem.{u, v} {α : outParam (Type u)} {γ : Type v} [self : Membership α γ] : γ → α → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The membership relation `a ∈ s : Prop` where `a : α`, `s : γ`. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `∈` in identifiers is `mem`.</code>",
+ "82": "<code>Fin n</code>",
+ "81":
+ "<code>Fin (n : ℕ) : Type</code><span class=\"sep\"></span><code class=\"docstring\">Natural numbers less than some upper bound.\n\nIn particular, a `Fin n` is a natural number `i` with the constraint that `i &lt; n`. It is the\ncanonical type with `n` elements.\n</code>",
+ "80": "<code>Fin n → V</code>",
+ "8": "<code>(ξ : T) → InnerProductSpace ℂ (self.Space ξ)</code>",
+ "79": "<code>ℕ</code>",
+ "78": "<code>κ</code>",
+ "77":
+ "<code>∀ s ∈ t, ∀ (n : ℕ) (z : Fin n → V), (∀ (i : Fin n), z i ∈ A s) → L.IndexLe z δ</code>",
+ "76":
+ "<code>Finset.{u_3} (α : Type u_3) : Type u_3</code><span class=\"sep\"></span><code class=\"docstring\">`Finset α` is the type of finite sets of elements of `α`. It is implemented\nas a multiset (a list up to permutation) which has no duplicate elements. </code>",
+ "75": "<code>Finset κ</code>",
+ "74":
+ "<code>Set.{u} (α : Type u) : Type u</code><span class=\"sep\"></span><code class=\"docstring\">A set is a collection of elements of some type `α`.\n\nAlthough `Set` is defined as `α → Prop`, this is an implementation detail which should not be\nrelied on. Instead, `Set.ofPred` (also written `{x | p x}`) and membership of a set (`∈`) should be\nused to convert between sets and predicates.\n</code>",
+ "73": "<code>κ → Set V</code>",
+ "72":
+ "<code>New.TwistedLattice.indexLe_card_mul {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] {L : New.TwistedLattice V T}\n  {S : Type} [Fintype S] [DecidableEq S] {y : S → V} {δ : ℝ} {κ : Type} {A : κ → Set V} (t : Finset κ)\n  (hA : ∀ s ∈ t, ∀ (n : ℕ) (z : Fin n → V), (∀ (i : Fin n), z i ∈ A s) → L.IndexLe z δ)\n  (hy : ∀ (i : S), ∃ s ∈ t, y i ∈ A s) : L.IndexLe y (↑t.card * δ)</code><span class=\"sep\"></span><code class=\"docstring\">Let `t` be a finite set of indices, and suppose that for each `s ∈ t` every finite family in the\nset `A s ⊆ V` has index at most `δ`. Then a finite family `y` with all its members in the union of\nthese sets has index at most `#t δ`. </code>",
+ "71":
+ "<code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a + b` computes the sum of `a` and `b`.\nThe meaning of this notation is type-dependent. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `+` in identifiers is `add`.</code>",
+ "70":
+ "<code>Sum.elim.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Sort u_3} (f : α → γ) (g : β → γ) : α ⊕ β → γ</code><span class=\"sep\"></span><code class=\"docstring\">Case analysis for sums that applies the appropriate function `f` or `g` after checking which\nconstructor is present.\n</code>",
+ "7":
+ "<code>New.TwistedLattice.Space {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) : T → Type</code><span class=\"sep\"></span><code class=\"docstring\">The inner product space for the twist `ξ`. </code>",
+ "69": "<code>L.IndexLe y' δ'</code>",
+ "68": "<code>L.IndexLe y δ</code>",
+ "67": "<code>S' → V</code>",
+ "66":
+ "<code>New.TwistedLattice.IndexLe.sumElim {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] {L : New.TwistedLattice V T}\n  {S S' : Type} [Fintype S] [Fintype S'] [DecidableEq S] [DecidableEq S'] {y : S → V} {y' : S' → V} {δ δ' : ℝ}\n  (hy : L.IndexLe y δ) (hy' : L.IndexLe y' δ') : L.IndexLe (Sum.elim y y') (δ + δ')</code><span class=\"sep\"></span><code class=\"docstring\">Let `L` be a twisted lattice on `V`. If two families have index at most `δ` and `δ'`, then their\nunion `Sum.elim y y'` has index at most `δ + δ'`. </code>",
+ "65":
+ "<code>New.TwistedLattice.CovolumeLe {V T S : Type} [AddCommGroup V] [Module ℂ V] [One T] (L : New.TwistedLattice V T)\n  [Fintype S] [DecidableEq S] (y : S → V) (c : ℝ) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">The family `y` has covolume at most `c`: for every automorphism `σ` of `ℂ` the determinant of\nthe products `⟨σ Θ₁ y_i, σ Θ₁ y_k⟩`, taken by the rational Gram matrix on the coordinate vectors\n`L.conjCoord σ (y i)`, has absolute value at most `exp c`. </code>",
+ "64":
+ "<code>RingEquiv.{u_7, u_8} (R : Type u_7) (S : Type u_8) [Mul R] [Mul S] [Add R] [Add S] : Type (max u_7 u_8)</code><span class=\"sep\"></span><code class=\"docstring\">An equivalence between two (non-unital non-associative semi)rings that preserves the\nalgebraic structure. </code>",
+ "63": "<code>ℂ ≃+* ℂ</code>",
+ "62": "<code>V</code>",
+ "61":
+ "<code>New.TwistedLattice.normSqAt {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (L : New.TwistedLattice V T) (y : V)\n  (σ : ℂ ≃+* ℂ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The number `‖Θ₁ y‖_σ² = ⟨σ Θ₁ y, σ Θ₁ y⟩`, with the product given by the rational matrix\n`L.gramMatrix` on coordinate vectors. </code>",
+ "60":
+ "<code>Real : Type</code><span class=\"sep\"></span><code class=\"docstring\">The type `ℝ` of real numbers constructed as equivalence classes of Cauchy sequences of rational\nnumbers. </code>",
+ "6": "<code>New.TwistedLattice V T</code>",
+ "59": "<code>ℝ</code>",
+ "58": "<code>S → V</code>",
+ "57":
+ "<code>DecidableEq.{u} (α : Sort u) : Sort (max 1 u)</code><span class=\"sep\"></span><code class=\"docstring\">Propositional equality is `Decidable` for all elements of a type.\n\nIn other words, an instance of `DecidableEq α` is a means of deciding the proposition `a = b` is\nfor all `a b : α`.\n</code>",
+ "56":
+ "<code>New.TwistedLattice.IndexLe {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (L : New.TwistedLattice V T) {S : Type}\n  [Fintype S] [DecidableEq S] (y : S → V) (δ : ℝ) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">The family `y` has index at most `δ`: there are numbers `δ_l = e l ≥ 0` with `∑ δ_l log l ≤ δ`,\nthe sum taken over primes, such that for every `ι ∣ l` some matrix over `𝒪_ι` carries the family\ninto the vectors integral at `ι` with loss `δ_l`. The matrix does not depend on the twist. </code>",
+ "55":
+ "<code>New.TwistedLattice.integralVectors {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (L : New.TwistedLattice V T)\n  (ι : New.PrimePadicIso) : Submodule (↥ι.integers) V</code><span class=\"sep\"></span><code class=\"docstring\">The vectors of `V` that are integral at `ι ∣ l`: those `y` for which `Θ_ξ y` is integral at `ι`\nfor every twist `ξ` allowed at `l`. </code>",
+ "54":
+ "<code>One.{u} (α : Type u) : Type u</code><span class=\"sep\"></span><code class=\"docstring\">A type with a \"one\" element. </code>",
+ "53":
+ "<code>Module.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] : Type (max u v)</code><span class=\"sep\"></span><code class=\"docstring\">A module is a generalization of vector spaces to a scalar semiring.\nIt consists of a scalar semiring `R` and an additive monoid of \"vectors\" `M`,\nconnected by a \"scalar multiplication\" operation `r • x : M`\n(where `r : R` and `x : M`) with some natural associativity and\ndistributivity axioms similar to those on a ring. </code>",
+ "52":
+ "<code>AddCommGroup.{u_2} (G : Type u_2) : Type u_2</code><span class=\"sep\"></span><code class=\"docstring\">An additive commutative group is an additive group with commutative `(+)`. \n\n[Wikidata Q181296](https://www.wikidata.org/wiki/Q181296)</code>",
+ "51":
+ "<code>New.TwistedLattice (V T : Type) [AddCommGroup V] [Module ℂ V] [One T] : Type 1</code><span class=\"sep\"></span><code class=\"docstring\">A twisted lattice on `V`, with twists `ξ : T` and trivial twist `1`: linear maps `Θ_ξ` to inner\nproduct spaces, in each of them a module of vectors integral at `ι`, such that, if `ξ` is allowed at\nthe prime of `ι`, products of vectors integral at `ῑ` with vectors integral at `ι` are integral at\n`ι`, and coordinates for the trivial twist in which the inner product has a rational matrix. </code>",
+ "50":
+ "<code>Matrix.mulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]\n  (M : Matrix m n α) (v : n → α) : m → α</code><span class=\"sep\"></span><code class=\"docstring\">`M *ᵥ v` (notation for `mulVec M v`) is the matrix-vector product of matrix `M` and vector `v`,\nwhere `v` is seen as a column vector.\n\nThe notation has precedence 73, which comes immediately before ` ⬝ᵥ ` for `dotProduct`,\nso that `A *ᵥ v ⬝ᵥ B *ᵥ w` is parsed as `(A *ᵥ v) ⬝ᵥ (B *ᵥ w)`.\n\nThis is available in bundled forms as:\n* `Matrix.mulVec.addMonoidHomLeft`\n* `Matrix.mulVecLin`\n* `Matrix.mulVecBilin`\n</code>",
+ "5":
+ "<code>NormedAddCommGroup.{u_4} (E : Type u_4) : Type u_4</code><span class=\"sep\"></span><code class=\"docstring\">A normed group is an additive group endowed with a norm for which `dist x y = ‖-x + y‖` defines\na metric space structure. </code>",
+ "49":
+ "<code>dotProduct.{v, u_2} {m : Type u_2} {α : Type v} [Fintype m] [Mul α] [AddCommMonoid α] (v w : m → α) : α</code><span class=\"sep\"></span><code class=\"docstring\">`dotProduct v w` is the sum of the entrywise products `v i * w i`.\n\nThis is available in bundled forms as:\n* `dotProductBilin`\n* `dotProductEquiv`\n</code>",
+ "48":
+ "<code>New.TwistedLattice.coord {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) :\n  self.Space 1 →ₗ[ℂ] self.Coord → ℂ</code><span class=\"sep\"></span><code class=\"docstring\">The coordinates of a vector. </code>",
+ "47":
+ "<code>Star.star.{u} {R : Type u} [self : Star R] : R → R</code><span class=\"sep\"></span><code class=\"docstring\">A star operation (e.g. complex conjugate).\n</code>",
+ "46":
+ "<code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The equality relation. It has one introduction rule, `Eq.refl`.\nWe use `a = b` as notation for `Eq a b`.\nA fundamental property of equality is that it is an equivalence relation.\n```\nvariable (α : Type) (a b c d : α)\nvariable (hab : a = b) (hcb : c = b) (hcd : c = d)\n\nexample : a = d :=\n  Eq.trans (Eq.trans hab (Eq.symm hcb)) hcd\n```\nEquality is much more than an equivalence relation, however. It has the important property that every assertion\nrespects the equivalence, in the sense that we can substitute equal expressions without changing the truth value.\nThat is, given `h1 : a = b` and `h2 : p a`, we can construct a proof for `p b` using substitution: `Eq.subst h1 h2`.\nExample:\n```\nexample (α : Type) (a b : α) (p : α → Prop)\n        (h1 : a = b) (h2 : p a) : p b :=\n  Eq.subst h1 h2\n\nexample (α : Type) (a b : α) (p : α → Prop)\n    (h1 : a = b) (h2 : p a) : p b :=\n  h1 ▸ h2\n```\nThe triangle in the second presentation is a macro built on top of `Eq.subst` and `Eq.symm`, and you can enter it by typing `\\t`.\nFor more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `=` in identifiers is `eq`.</code>",
+ "45": "<code>self.Space 1</code>",
+ "44":
+ "<code>∀ (φ φ' : self.Space 1), inner ℂ φ φ' = star (self.coord φ) ⬝ᵥ (self.gramMatrix.map Rat.cast).mulVec (self.coord φ')</code><span class=\"sep\"></span><code class=\"docstring\">The inner product is the one induced from coordinate vectors. </code>",
+ "43":
+ "<code>Matrix.PosDef.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R] (M : Matrix n n R) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">A matrix `M : Matrix n n R` is positive definite if it is Hermitian\nand `xᴴMx` is greater than zero for all nonzero `x`. </code>",
+ "42":
+ "<code>Rat.cast.{u} {K : Type u} [RatCast K] : ℚ → K</code><span class=\"sep\"></span><code class=\"docstring\">Canonical homomorphism from `Rat` to a division ring `K`.\nThis is just the bare function in order to aid in creating instances of `DivisionRing`. </code>",
+ "41":
+ "<code>Matrix.map.{v, w, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} {β : Type w} (M : Matrix m n α) (f : α → β) :\n  Matrix m n β</code><span class=\"sep\"></span><code class=\"docstring\">`M.map f` is the matrix obtained by applying `f` to each entry of the matrix `M`.\n\nThis is available in bundled forms as:\n* `AddMonoidHom.mapMatrix`\n* `LinearMap.mapMatrix`\n* `LinearMap.mapMatrixLinear`\n* `RingHom.mapMatrix`\n* `AlgHom.mapMatrix`\n* `Equiv.mapMatrix`\n* `AddEquiv.mapMatrix`\n* `LinearEquiv.mapMatrix`\n* `RingEquiv.mapMatrix`\n* `AlgEquiv.mapMatrix`\n</code>",
+ "40":
+ "<code>New.TwistedLattice.gramMatrix {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) :\n  Matrix self.Coord self.Coord ℚ</code><span class=\"sep\"></span><code class=\"docstring\">The rational matrix of the inner product in these coordinates. </code>",
+ "4": "<code>T</code>",
+ "39":
+ "<code>(self.gramMatrix.map Rat.cast).PosDef</code><span class=\"sep\"></span><code class=\"docstring\">The matrix defines an inner product on all coordinate vectors. </code>",
+ "38":
+ "<code>Rat : Type</code><span class=\"sep\"></span><code class=\"docstring\">Rational numbers, implemented as a pair of integers `num / den` such that the\ndenominator is positive and the numerator and denominator are coprime.\n</code>",
+ "37":
+ "<code>Matrix.{u, u', v} (m : Type u) (n : Type u') (α : Type v) : Type (max u u' v)</code><span class=\"sep\"></span><code class=\"docstring\">`Matrix m n R` is the type of matrices with entries in `R`, whose rows are indexed by `m`\nand whose columns are indexed by `n`. </code>",
+ "36":
+ "<code>Matrix self.Coord self.Coord ℚ</code><span class=\"sep\"></span><code class=\"docstring\">The rational matrix of the inner product in these coordinates. </code>",
+ "35":
+ "<code>self.Space 1 →ₗ[ℂ] self.Coord → ℂ</code><span class=\"sep\"></span><code class=\"docstring\">The coordinates of a vector. </code>",
+ "34":
+ "<code>New.TwistedLattice.Coord {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) : Type</code><span class=\"sep\"></span><code class=\"docstring\">The set of coordinates on the space for the trivial twist. </code>",
+ "33":
+ "<code>Fintype.{u_3} (α : Type u_3) : Type u_3</code><span class=\"sep\"></span><code class=\"docstring\">`Fintype α` means that `α` is finite, i.e. there are only\nfinitely many distinct elements of type `α`. The evidence of this\nis a finset `elems` (a list up to permutation without duplicates),\ntogether with a proof that everything of type `α` is in the list. </code>",
+ "32": "<code>Fintype self.Coord</code>",
+ "31":
+ "<code>Type</code><span class=\"sep\"></span><code class=\"docstring\">The set of coordinates on the space for the trivial twist. </code>",
+ "30":
+ "<code>LE.le.{u} {α : Type u} [self : LE α] : α → α → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The less-equal relation: `x ≤ y` \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `≤` in identifiers is `le`.</code>",
+ "3": "<code>(ξ : T) → NormedAddCommGroup (self.Space ξ)</code>",
+ "29":
+ "<code>Inner.inner.{u_4, u_5} (𝕜 : Type u_4) {E : Type u_5} [self : Inner 𝕜 E] : E → E → 𝕜</code><span class=\"sep\"></span><code class=\"docstring\">The inner product function. </code>",
+ "288":
+ "<code>riemannZeta_eq_zero_re : RiemannZetaZerosOnLine</code><span class=\"sep\"></span><code class=\"docstring\">Every zero of ζ other than the trivial zeros −2, −4, … (and the point 1) has real part 1/2. </code>",
+ "287":
+ "<code>RiemannHypothesis : Prop</code><span class=\"sep\"></span><code class=\"docstring\">A formal statement of the **Riemann hypothesis** – constructing a term of this type is worth a\nmillion dollars. </code>",
+ "286":
+ "<code>riemannHypothesis : RiemannHypothesis</code><span class=\"sep\"></span><code class=\"docstring\">**The Riemann Hypothesis**, as stated in Mathlib. </code>",
+ "285": "<code>PrimitiveDirichletLZerosOnLine : Prop</code>",
+ "284":
+ "<code>LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine</code><span class=\"sep\"></span><code class=\"docstring\">The Generalized Riemann Hypothesis for primitive Dirichlet characters, a special case of\n`LFunction_eq_zero_re`. </code>",
+ "283":
+ "<code>LFunction_eq_zero_re : DirichletLZerosOnLine</code><span class=\"sep\"></span><code class=\"docstring\">**The Generalized Riemann Hypothesis.** For every Dirichlet character χ, every zero of L(s, χ)\nwith 0 &lt; re s &lt; 1 has real part 1/2. </code>",
+ "282":
+ "<code>LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf</code><span class=\"sep\"></span><code class=\"docstring\">**The Generalized Riemann Hypothesis, half-plane form.** For every Dirichlet character χ,\nL(s, χ) ≠ 0 when re s &gt; 1/2, except at s = 1 for the trivial character, where nothing\nis stated. </code>",
+ "281": "<code>RiemannZetaZerosOnLine : Prop</code>",
+ "280":
+ "<code>New.zeta_zeros_on_line (h : DirichletLNonvanishingRightOfHalf) : RiemannZetaZerosOnLine</code><span class=\"sep\"></span><code class=\"docstring\">Assume `DirichletLNonvanishingRightOfHalf` (hypothesis `h`): Dirichlet L-functions do not vanish\nfor Re s &gt; 1/2, the pole excepted. Then `RiemannZetaZerosOnLine` holds: every zero s of ζ outside\n{1, −2, −4, …} has Re s = 1/2. </code>",
+ "28":
+ "<code>New.PrimePadicIso.iso (self : New.PrimePadicIso) : ℂ ≃+* PadicAlgCl ↑self.prime</code><span class=\"sep\"></span><code class=\"docstring\">The isomorphism `ℂ ≃+* ℚ̄_l`. </code>",
+ "279": "<code>DirichletLZerosOnLine : Prop</code>",
+ "278": "<code>DirichletLNonvanishingRightOfHalf</code>",
+ "277":
+ "<code>New.zeros_on_line (h : DirichletLNonvanishingRightOfHalf) : DirichletLZerosOnLine</code><span class=\"sep\"></span><code class=\"docstring\">Assume `DirichletLNonvanishingRightOfHalf` (hypothesis `h`): Dirichlet L-functions do not vanish\nfor Re s &gt; 1/2, the pole excepted. Then `DirichletLZerosOnLine` holds: every zero s of a Dirichlet\nL-function with 0 &lt; Re s &lt; 1 has Re s = 1/2. </code>",
+ "276":
+ "<code>New.grh : DirichletLNonvanishingRightOfHalf</code><span class=\"sep\"></span><code class=\"docstring\">**Main theorem**, in half-plane form: no Dirichlet `L`-function vanishes in `re s &gt; 1/2`\n(with `s ≠ 1` for a principal character). </code>",
+ "275": "<code>DirichletLNonvanishingRightOfHalf : Prop</code>",
+ "274":
+ "<code>DirichletCharacter.LFunction {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ) : ℂ</code><span class=\"sep\"></span><code class=\"docstring\">The unique meromorphic function `ℂ → ℂ` which agrees with `∑' n : ℕ, χ n / n ^ s` wherever the\nlatter is convergent. This is constructed as a linear combination of Hurwitz zeta functions.\n\nNote that this is not the same as `LSeries χ`: they agree in the convergence range, but\n`LSeries χ s` is defined to be `0` if `re s ≤ 1`.\n</code>",
+ "273":
+ "<code>Complex.re (self : ℂ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The real part of a complex number. </code>",
+ "272": "<code>β &lt; ρ.re</code>",
+ "271": "<code>ρ ≠ 1</code>",
+ "270": "<code>ℂ</code>",
+ "27":
+ "<code>Norm.norm.{u_4} {E : Type u_4} [self : Norm E] : E → ℝ</code><span class=\"sep\"></span><code class=\"docstring\">the `ℝ`-valued norm function. </code>",
+ "269":
+ "<code>DirichletCharacter.{u_1} (R : Type u_1) [CommMonoidWithZero R] (n : ℕ) : Type u_1</code><span class=\"sep\"></span><code class=\"docstring\">The type of Dirichlet characters of level `n`. </code>",
+ "268": "<code>DirichletCharacter ℂ q₀</code>",
+ "267":
+ "<code>Nat.Primes : Type</code><span class=\"sep\"></span><code class=\"docstring\">The type of prime numbers </code>",
+ "266": "<code>Nat.Primes</code>",
+ "265":
+ "<code>∀ (d : Nat.Primes), ↑d ≡ d₀ [MOD q₀] → ∀ᶠ (x : ℝ) in Filter.atTop, New.primeRemainder (↑d) q₀ x ≤ x ^ (β - 1)</code>",
+ "264": "<code>1 / 2 &lt; β</code>",
+ "263":
+ "<code>Nat.Coprime (m n : ℕ) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">`m` and `n` are coprime, or relatively prime, if their `gcd` is 1. </code>",
+ "262": "<code>d₀.Coprime q₀</code>",
+ "261":
+ "<code>HMod.hMod.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HMod α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a % b` computes the remainder upon dividing `a` by `b`.\nThe meaning of this notation is type-dependent.\n* For `Nat` and `Int` it satisfies `a % b + b * (a / b) = a`,\n  and `a % 0` is defined to be `a`. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `%` in identifiers is `mod`.</code>",
+ "260": "<code>d₀ % 8 = 7</code>",
+ "26":
+ "<code>New.PrimePadicIso.conj (ι : New.PrimePadicIso) : New.PrimePadicIso</code><span class=\"sep\"></span><code class=\"docstring\">The isomorphism `ῑ`, with `ῑ z = ι z̄`. </code>",
+ "259": "<code>8 ∣ q₀</code>",
+ "258":
+ "<code>New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (hq₀ : 8 ∣ q₀) {d₀ : ℕ} (hd₀_mod : d₀ % 8 = 7)\n  (hd₀_cop : d₀.Coprime q₀) {β : ℝ} (hβ : 1 / 2 &lt; β)\n  (h_bound :\n    ∀ (d : Nat.Primes), ↑d ≡ d₀ [MOD q₀] → ∀ᶠ (x : ℝ) in Filter.atTop, New.primeRemainder (↑d) q₀ x ≤ x ^ (β - 1))\n  (ψ : DirichletCharacter ℂ q₀) {ρ : ℂ} (hρ_ne : ρ ≠ 1) (hρ_re : β &lt; ρ.re) : DirichletCharacter.LFunction ψ ρ ≠ 0</code><span class=\"sep\"></span><code class=\"docstring\">**One-sided criterion.** Let `q₀` be a positive multiple of `8`, let `d₀ ≡ 7` mod `8` be prime\nto `q₀`, and let `β &gt; 1/2`. Suppose that for each prime `d ≡ d₀` mod `q₀` the remainder\n`primeRemainder d q₀ x = ∑_{n ≤ x} λ(n) (1/n - 1/x) - log x / φ(q₀) - c` is at most `x ^ (β - 1)`\nfor all large `x`; here `λ(n) = Λ(n) (1 - (n/d))` for `n ≡ 1` mod `q₀` and `0` otherwise, and `c` is\nthe constant for which the remainder tends to `0`. Then `L(ρ, ψ) ≠ 0` for every character `ψ` modulo\n`q₀` and every `ρ ≠ 1` with `re ρ &gt; β`. </code>",
+ "257": "<code>d ≡ q₀ / 2 - 1 [MOD q₀]</code>",
+ "256":
+ "<code>Fact (p : Prop) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">Wrapper for adding elementary propositions to the type class systems.\nWarning: this can easily be abused. See the rest of this docstring for details.\n\nCertain propositions should not be treated as a class globally,\nbut sometimes it is very convenient to be able to use the type class system\nin specific circumstances.\n\nFor example, `ZMod p` is a field if and only if `p` is a prime number.\nIn order to be able to find this field instance automatically by type class search,\nwe have to turn `p.Prime` into an instance implicit assumption.\n\nOn the other hand, making `Nat.Prime` a class would require a major refactoring of the library,\nand it is questionable whether making `Nat.Prime` a class is desirable at all.\nThe compromise is to add the assumption `[Fact p.Prime]` to `ZMod.instField`.\n\nIn particular, this class is not intended for turning the type class system\ninto an automated theorem prover for first-order logic. </code>",
+ "255": "<code>Fact (Nat.Prime d)</code>",
+ "254": "<code>18480 ∣ q₀</code>",
+ "253":
+ "<code>NeZero.{u_1} {R : Type u_1} [Zero R] (n : R) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">A type-class version of `n ≠ 0`.  </code>",
+ "252":
+ "<code>New.eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18480 ∣ q₀) {d : ℕ} [hd_prime : Fact (Nat.Prime d)]\n  (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) {ε : ℝ} (hε : 0 &lt; ε) :\n  ∀ᶠ (y : ℝ) in Filter.atTop, New.primeRemainder d q₀ y ≤ y ^ (-1 / 2 + ε)</code><span class=\"sep\"></span><code class=\"docstring\">**One-sided bound.** Let `q₀ &gt; 0` be a multiple of `18480`, let `d ≡ q₀ / 2 - 1` modulo `q₀` be\na prime, and let `ε &gt; 0`. Then `R = primeRemainder d q₀` satisfies `R(y) ≤ y ^ (-1/2 + ε)` for all\nlarge real `y`. </code>",
+ "251":
+ "<code>Filter.atTop.{u_2} {α : Type u_2} [Preorder α] : Filter α</code><span class=\"sep\"></span><code class=\"docstring\">`atTop` is the filter representing the limit `→ ∞` on an ordered set.\nIt is generated by the collection of up-sets `{b | a ≤ b}`.\n(The preorder need not have a top element for this to be well defined,\nand indeed is trivial when a top element `x` exists, i.e., it coincides with `pure x`.) </code>",
+ "250":
+ "<code>Filter.Eventually.{u_1} {α : Type u_1} (p : α → Prop) (f : Filter α) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">`f.Eventually p` or `∀ᶠ x in f, p x` mean that `{x | p x} ∈ f`. E.g., `∀ᶠ x in atTop, p x`\nmeans that `p` holds true for sufficiently large `x`. </code>",
+ "25":
+ "<code>New.TwistedLattice.lattice {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) (ξ : T)\n  (ι : New.PrimePadicIso) : Submodule (↥ι.integers) (self.Space ξ)</code><span class=\"sep\"></span><code class=\"docstring\">The vectors for the twist `ξ` that are integral at `ι`. </code>",
+ "249": "<code>ε &lt; 1 / 100</code>",
+ "248": "<code>0 &lt; ε</code>",
+ "247":
+ "<code>New.eventually_primeRemainder_natCast_le (P : New.Parameters) {ε : ℝ} (hε : 0 &lt; ε) (hε_lt : ε &lt; 1 / 100) :\n  ∀ᶠ (x : ℕ) in Filter.atTop, New.primeRemainder P.d P.q₀ ↑x ≤ (64 * ↑P.q₀.totient + 3) * ↑x ^ (-1 / 2 + 6 * ε)</code><span class=\"sep\"></span><code class=\"docstring\">The one-sided bound at integers. Let `q₀ = P.q₀` and `d = P.d` be the modulus and the prime of\nthe parameters `P`, and let `0 &lt; ε &lt; 1/100`. Let\n`R(y) = primeRemainder d q₀ y = ∑_{n ≤ y} λ(n) (1/n - 1/y) - log y / φ(q₀) - c`, where\n`λ(n) = Λ(n) (1 - (n/d))` for `n ≡ 1` modulo `q₀` and `0` otherwise, `(·/d)` is the Legendre symbol,\nand `c` is the constant with `R(y) → 0`. Then `R(x) ≤ (64 φ(q₀) + 3) x ^ (-1/2 + 6 ε)` for all large\nintegers `x`. </code>",
+ "246":
+ "<code>New.Data.x₁ {P : New.Parameters} (D : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The second cut-off `x₁`, as a real number. </code>",
+ "245":
+ "<code>abs.{u_1} {α : Type u_1} [Lattice α] [AddGroup α] (a : α) : α</code><span class=\"sep\"></span><code class=\"docstring\">`abs a`, denoted `|a|`, is the absolute value of `a` </code>",
+ "244":
+ "<code>Nat.totient (n : ℕ) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">Euler's totient function. This counts the number of naturals strictly less than `n` which are\ncoprime with `n`. </code>",
+ "243":
+ "<code>New.Data.x {P : New.Parameters} (D : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The length `x` of the prime sum, as a real number. </code>",
+ "242":
+ "<code>New.Parameters.q₀ (self : New.Parameters) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The modulus `q₀`. </code>",
+ "241":
+ "<code>New.Parameters.d (self : New.Parameters) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The prime `d` with `K = ℚ(√-d)`. </code>",
+ "240":
+ "<code>New.primeRemainder (d : ℕ) [Fact (Nat.Prime d)] (q : ℕ) [NeZero q] (x : ℝ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The remainder `R_q(x) = ∑_{n ≤ x} λ(n) (1/n - 1/x) - log x / φ(q) - c_q`, with\n`λ = lambdaKResidueClass d q` and `c_q = re G_q(1)`, `G_q = logDerivMean d q`; see\n`primeRemainder_eq_sum_posPart`. For odd `d` prime to `q` this is the constant for which\n`R_q(x) → 0` as `x → ∞`, as `tendsto_primeRemainder` in `New.Reduction.Zeros.PrimeNumberTheorem`\nproves. </code>",
+ "24": "<code>self.Space ξ</code>",
+ "239":
+ "<code>New.Data.primeRemainder_le {P : New.Parameters} (D : New.Data P) :\n  New.primeRemainder P.d P.q₀ D.x ≤\n    ↑P.q₀.totient * D.logB ^ 6 / ↑D.m + |New.primeRemainder P.d P.q₀ D.x₁| + D.logB * |New.primeRemainder P.d 1 D.x₁|</code><span class=\"sep\"></span><code class=\"docstring\">Let `q₀ = P.q₀` and `d = P.d` be the modulus and the prime of the parameters `P`. Let\n`R_q(y) = primeRemainder d q y = ∑_{n ≤ y} λ(n) (1/n - 1/y) - log y / φ(q) - c_q`. Admissible data\n`D` for `P` include scales `x = D.x`, `x₁ = D.x₁` and `b` (`D.logB = log b`) with\n`(log b) ^ 100 ≤ x`, `x ^ 10⁶ ≤ x₁`, `x₁ ^ 10⁶ ≤ b` and `log log b ≥ 10¹² P.constantBound`, and an\ninteger `m = D.m` in `[√x, 2 √x]`. Then `R_{q₀}(x) ≤ φ(q₀) log⁶ b / m + |R_{q₀}(x₁)| + log\nb · |R₁(x₁)|`. </code>",
+ "238":
+ "<code>New.star_inequality {P : New.Parameters} (D : New.Data P) : ↑D.m * D.totalRemainder ≤ ↑D.f * ↑D.a * D.logB ^ 5</code><span class=\"sep\"></span><code class=\"docstring\">**Main inequality.** For the data `D` we have `m rem ≤ f a log⁵ b`.\n\nThe parameters `P` are a multiple `q₀` of `18480` and a prime `d ≡ q₀/2 - 1 mod q₀`. The scales are\nintegers with `(log b) ^ 100 ≤ x`, `x ^ 10⁶ ≤ x₁`, `x₁ ^ 10⁶ ≤ b` and\n`log log b ≥ 10¹² P.constantBound`. </code>",
+ "237": "<code>D.targetLattice.CovolumeLe y c</code>",
+ "236": "<code>D.targetLattice.IndexLe y δ</code>",
+ "235": "<code>(1 - 4 / D.b ^ 2) * ↑D.targetDim ≤ ↑n</code>",
+ "234": "<code>LinearIndependent ℂ y</code>",
+ "233":
+ "<code>New.Data.integral_forms_long {P : New.Parameters} {D : New.Data P} {n : ℕ} {y : Fin n → ↥D.targetForms} {δ c : ℝ}\n  (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * ↑D.targetDim ≤ ↑n) (hδ : D.targetLattice.IndexLe y δ)\n  (hc : D.targetLattice.CovolumeLe y c) : ↑D.targetDim * (D.mainAmount - 3 * (↑D.f * ↑D.a * D.logB ^ 4)) ≤ c + 2 * δ</code><span class=\"sep\"></span><code class=\"docstring\">**Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with\n`n ≥ (1 - 4 / b²) d`. Suppose that `y` has index at most `δ`: there are `δ_l ≥ 0` with\n`∑ δ_l log l ≤ δ` such that for each `ι` an `ι`-integral matrix, with determinant of valuation at\nmost `δ_l`, takes `y` to forms integral at `ι`. Suppose that `y` has covolume at most `c`: the Gram\ndeterminant of every conjugate of the untwisted lift `D.Θ 1 y` is at most `exp c` in absolute value.\nThen `c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)`. </code>",
+ "232":
+ "<code>LinearMap.range.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]\n  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂}\n  [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : Submodule R₂ M₂</code><span class=\"sep\"></span><code class=\"docstring\">The range of a linear map `f : M → M₂` is a submodule of `M₂`.\nSee Note [range copy pattern]. </code>",
+ "231":
+ "<code>New.Data.b {P : New.Parameters} (D : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The weight `b` at the `b`-places, as a real number. </code>",
+ "230":
+ "<code>New.Data.targetDim {P : New.Parameters} (D : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The complex dimension of the space of target forms (`New.Data.targetForms`), the good forms on\nY₀. </code>",
+ "23":
+ "<code>New.PrimePadicIso.prime (self : New.PrimePadicIso) : Nat.Primes</code><span class=\"sep\"></span><code class=\"docstring\">The prime `l`. </code>",
+ "229":
+ "<code>LT.lt.{u} {α : Type u} [self : LT α] : α → α → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The less-than relation: `x &lt; y` \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `&lt;` in identifiers is `lt`.</code>",
+ "228":
+ "<code>New.Data.enough_forms {P : New.Parameters} (D : New.Data P) :\n  0 &lt; D.targetDim ∧\n    ∃ t,\n      ↑t.card * ↑(Module.finrank ℂ ↥D.ramifiedSourceForms) ≤ 5 * ↑D.targetDim * Real.log (1 + 2 * D.b ^ 2) ∧\n        (1 - 4 / D.b ^ 2) * ↑D.targetDim ≤ ↑(Module.finrank ℂ ↥(⨆ s ∈ t, (D.normalizedPoincare s).range))</code><span class=\"sep\"></span><code class=\"docstring\">**Theorem B**, the bound on the dimension spanned by few translates. The target has dimension\n`d_T = D.targetDim ≥ 1`, and there is a set `t` of elements of the finite group `D.chosenGL` with\n`#t · dim src ≤ 5 d_T log (1 + 2 b²)` such that the spaces `s 𝔭 src`, `s ∈ t`, span at least\n`(1 - 4 / b²) d_T` dimensions. Here `b = D.b = exp D.logB` is the weight at the `b`-places, `src`\nis the space of ramified source forms and `s 𝔭` is `D.normalizedPoincare s`. </code>",
+ "227":
+ "<code>New.Data.errorUnit {P : New.Parameters} (D : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The unit of loss `f a log³ b`, with `f` the number of infinite places and `a = x b`. </code>",
+ "226":
+ "<code>New.Data.ramifiedSourceForms {P : New.Parameters} (D : New.Data P) : Submodule ℂ ↥D.SourceForm</code><span class=\"sep\"></span><code class=\"docstring\">The ramified source forms: those for which, at each `w ∣ π`, the translates by the powers\n`z_w ^ i`, `0 ≤ i &lt; N - 1`, of the chosen scaling `z_w = D.scalingGenerator w` have sum `0`. </code>",
+ "225":
+ "<code>Set.image.{u, v} {α : Type u} {β : Type v} (f : α → β) (s : Set α) : Set β</code><span class=\"sep\"></span><code class=\"docstring\">The image of `s : Set α` by `f : α → β`, written `f '' s`, is the set of `b : β` such that\n`f a = b` for some `a ∈ s`. </code>",
+ "224":
+ "<code>∀ (i : Fin n), ∃ s ∈ t, y i ∈ ⇑(D.normalizedPoincare s) '' D.integralRamified</code>",
+ "223": "<code>Fin n → ↥D.targetForms</code>",
+ "222": "<code>Finset D.chosenGL</code>",
+ "221":
+ "<code>New.Data.indexLe_normalizedPoincare {P : New.Parameters} (D : New.Data P) (t : Finset D.chosenGL) {n : ℕ}\n  {y : Fin n → ↥D.targetForms} (hy : ∀ (i : Fin n), ∃ s ∈ t, y i ∈ ⇑(D.normalizedPoincare s) '' D.integralRamified) :\n  D.targetLattice.IndexLe y (↑t.card * ↑(Module.finrank ℂ ↥D.ramifiedSourceForms) * (2 * D.errorUnit))</code><span class=\"sep\"></span><code class=\"docstring\">**Theorem A (b).** A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with\n`s` in a set `t` of translates and `φ` in the source `src = D.ramifiedSourceForms` integral at every\n`ι`, has logarithmic index at most `δ = #t · dim src · 2 f a log³ b` in the target lattice. </code>",
+ "220":
+ "<code>Top.top.{u_1} {α : Type u_1} [self : Top α] : α</code><span class=\"sep\"></span><code class=\"docstring\">The top (`⊤`, `\\top`) element \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `⊤` in identifiers is `top`.</code>",
+ "22":
+ "<code>New.TwistedLattice.IsAllowed {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) :\n  ℕ → T → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The twist `ξ` is allowed at the prime `l`. </code>",
+ "219":
+ "<code>New.Data.a {P : New.Parameters} (D : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The number `a = x b`, called the long order; the sum `D.primeSum` runs over `1 ≤ ν ≤ a`. </code>",
+ "218":
+ "<code>New.Data.f {P : New.Parameters} (D : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The number `f` of infinite places of `E`. </code>",
+ "217":
+ "<code>New.Data.totalRemainder {P : New.Parameters} (D : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The total remainder `rem = ∑ (s_fin(a, τ) - s_main)`, summed over the `a`-places `τ`; `s_fin` is\n`D.primeSum` and `s_main` is `D.mainPrimeSum`. </code>",
+ "216":
+ "<code>New.Data.mainAmount {P : New.Parameters} (D : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The main amount `m k ∑_τ (s_∞(κ(τ)) - s_fin(κ(τ), τ))`, that is, `m k` times the direction\namount. Here `m = D.m` is the number of theta lifts in each chain; the source has rank\n`k = D.k = r + 1 - m` and the target has rank `r = D.r`. </code>",
+ "215":
+ "<code>New.LevelPlaces.LevelForm.normSqAt {E n : Type} [Field E] [New.CMType E] [Fintype n] [DecidableEq n]\n  {S : New.LevelPlaces E} {H : Subgroup ((i : S.ChosenIndex ⊕ S.TwistIndex) → GL n (New.ResField (S.placeAt i)))}\n  {χ : ↥H →* ℂ} {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : NumberField.InfinitePlace E → ℤ}\n  (φ : S.LevelForm H χ κ e) (σ : ℂ ≃+* ℂ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">For σ ∈ Aut ℂ, the number ‖φ‖²_σ: the class sum of the squared Gram norms of the vectors\nσ(φ(g)). </code>",
+ "214":
+ "<code>New.Data.normalizedPoincare {P : New.Parameters} (D : New.Data P) (s : D.chosenGL) :\n  ↥D.ramifiedSourceForms →ₗ[ℂ] ↥D.targetForms</code><span class=\"sep\"></span><code class=\"docstring\">The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. It is the translate `s 𝔭` of\n`𝔭 = c_B c_ss⁻¹ #Ḡ · e₀ 𝒫` (`coe_normalizedPoincare`). </code>",
+ "213":
+ "<code>New.Data.Θ {P : New.Parameters} (D : New.Data P) (ϑ : D.MFoldTwist) :\n  ↥D.targetForms →ₗ[ℂ]\n    (D.levelPlaces ϑ.toTameChar).LevelForm (New.Data.lastResidueLevel ϑ.toTameChar)\n      (New.Data.lastLevelChar ϑ.toTameChar) D.columnsY (D.lastEntry D.m)</code><span class=\"sep\"></span><code class=\"docstring\">The map ι_ϑ (`New.Data.lowerChainAtLevel`) restricted to the target forms, that is to the good\nforms on Y₀. It takes values in the algebraic forms on Y_m whose weight has `columnsY` columns of\neach height and last entry `lastEntry m`, and whose level is given by `lastResidueLevel` (trivial at\nthe chosen places, block upper triangular at the places of the twist) with the character\n`lastLevelChar` made of the tame characters of the lifts on the diagonal blocks. </code>",
+ "212":
+ "<code>New.Data.chosenGL {P : New.Parameters} (D : New.Data P) : Type</code><span class=\"sep\"></span><code class=\"docstring\">The finite group 𝖦 = ∏ GL_r(𝔽_w), over the chosen places w (`New.Data.ChosenPlace`) above the\ntwo level primes p₀ and p₁ (`D.levelPrime`), where 𝔽_w is the residue field at w and the r rows are\nindexed by `New.Data.RowIndex`. </code>",
+ "211": "<code>D.chosenGL</code>",
+ "210":
+ "<code>New.Data.integralRamified {P : New.Parameters} (D : New.Data P) : Set ↥D.ramifiedSourceForms</code><span class=\"sep\"></span><code class=\"docstring\">The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a\nprime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). </code>",
+ "21":
+ "<code>∀ {ξ : T} (ι : New.PrimePadicIso),\n  self.IsAllowed (↑ι.prime) ξ → ∀ φ ∈ self.lattice ξ ι.conj, ∀ φ' ∈ self.lattice ξ ι, ‖ι.iso (inner ℂ φ φ')‖ ≤ 1</code><span class=\"sep\"></span><code class=\"docstring\">For `ξ` allowed at the prime of `ι`, the product of a vector integral at `ῑ` and a vector\nintegral at `ι` is integral at `ι`. </code>",
+ "209": "<code>↥D.ramifiedSourceForms</code>",
+ "208":
+ "<code>Set.ofPred.{u} {α : Type u} (p : α → Prop) : Set α</code><span class=\"sep\"></span><code class=\"docstring\">Turn a predicate `p : α → Prop` into a set, also written as `{x | p x}` </code>",
+ "207":
+ "<code>Submodule.span.{u_1, u_2} (R : Type u_1) {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M] (s : Set M) :\n  Submodule R M</code><span class=\"sep\"></span><code class=\"docstring\">The span of a set `s ⊆ M` is the smallest submodule of M that contains `s`. </code>",
+ "206":
+ "<code>New.Data.span_short_integralRamified_eq_top {P : New.Parameters} (D : New.Data P) :\n  Submodule.span ℂ\n      {φ |\n        φ ∈ D.integralRamified ∧\n          ∀ (s : D.chosenGL) (σ : ℂ ≃+* ℂ),\n            ((D.Θ 1) ((D.normalizedPoincare s) φ)).normSqAt σ ≤\n              Real.exp (D.mainAmount - ↑D.m * D.totalRemainder + ↑D.f * ↑D.a * D.logB ^ 4)} =\n    ⊤</code><span class=\"sep\"></span><code class=\"docstring\">**Theorem A (a).** The source is spanned by the forms `φ` that are integral at every prime `l`\nand `l`-adic place of `ℂ` and satisfy `‖Θ₁ s 𝔭 φ‖_σ² ≤ exp (main - m rem + f a log⁴ b)` for all `s`\nin the finite group `D.chosenGL` and all automorphisms `σ` of `ℂ`. Here\n`s 𝔭 = D.normalizedPoincare s` maps the source to the target, `Θ₁ = D.Θ 1` is the chain of `m = D.m`\nlifts for the trivial twist, and `‖·‖_σ²` is the squared norm of the conjugate form. In the bound:\n* `main = D.mainAmount` is `m k ∑_τ (s_∞(κ(τ)) - s_fin(κ(τ), τ))`, summed over all infinite places\n  `τ`, where `k = D.k` is the rank of the source, `κ` the weight, `s_∞ = D.jetSize` the size of a\n  derivative of given order and `s_fin = D.primeSum` the prime sum for its divisibility;\n* `rem = D.totalRemainder` is `∑ (s_fin(a, τ) - s_main)`, summed over the `a`-places `τ`, with the\n  main part `s_main = D.mainPrimeSum`;\n* `f = D.f` is the number of infinite places, `a = D.a` is the long order `x b`, and\n  `log b = D.logB` is the logarithm of the weight `b`. </code>",
+ "205":
+ "<code>New.Data.chosenGL {P : New.Parameters} (D : New.Data P) : Type</code><span class=\"sep\"></span><code class=\"docstring\">The finite group 𝖦 = ∏ GL_r(𝔽_w), over the chosen places w (`New.Data.ChosenPlace`) above the\ntwo level primes p₀ and p₁ (`D.levelPrime`), where 𝔽_w is the residue field at w and the r rows are\nindexed by `New.Data.RowIndex`. </code>",
+ "204":
+ "<code>New.Data.normalizedPoincare {P : New.Parameters} (D : New.Data P) (s : D.chosenGL) :\n  ↥D.ramifiedSourceForms →ₗ[ℂ] ↥D.targetForms</code><span class=\"sep\"></span><code class=\"docstring\">The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. It is the translate `s 𝔭` of\n`𝔭 = c_B c_ss⁻¹ #Ḡ · e₀ 𝒫` (`coe_normalizedPoincare`). </code>",
+ "203":
+ "<code>New.Data.MFoldTwist {P : New.Parameters} (D : New.Data P) : Type</code><span class=\"sep\"></span><code class=\"docstring\">An m-fold twist: a twist ϑ whose tame part has `tamePart w ^ n ≠ 1` for all w in Q and\n1 ≤ n ≤ m. </code>",
+ "202":
+ "<code>New.Data.targetForms {P : New.Parameters} (D : New.Data P) : Submodule ℂ ↥(D.principalForms (D.spaceY 0))</code><span class=\"sep\"></span><code class=\"docstring\">The target forms: the good forms (`New.Data.goodForms`) on the space Y₀. </code>",
+ "201":
+ "<code>New.Data.targetLattice {P : New.Parameters} (D : New.Data P) : New.TwistedLattice (↥D.targetForms) D.MFoldTwist</code><span class=\"sep\"></span><code class=\"docstring\">The target forms `D.targetForms` as a twisted lattice. Its twists are the `m`-fold twists `ϑ`:\ntwists whose tame part `ψ` has `ψ_w^n ≠ 1` for `1 ≤ n ≤ m` and `w` in its modulus, a finite set `Q`\nof places. The map at `ϑ` is the chain of lifts `Θ_ϑ` to the forms on `Y_m` with the level and\ncharacter of `ϑ` and the weight given by the column counts `D.columnsY` and the last entries\n`D.lastEntry D.m`. The lattice at `ι` consists of the forms integral at `ι`, and `ϑ` is allowed at\n`l` if the norm `ϑ.normQ` of its modulus is prime to `l`. The coordinates of a form for the\ntrivial twist are those of its values at representatives of the classes, in the standard basis of\nthe Weyl module. </code>",
+ "200":
+ "<code>New.Parameters : Type</code><span class=\"sep\"></span><code class=\"docstring\">The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with\n`d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.\nThe first part forces `q₀ ≠ 0`; as `q₀` is even, it says that `q₀/2` divides `d + 1`, and the\nsecond part says that the quotient is odd. The exponent `ε` of the scales is not a field: it enters\nonly the existence of admissible data (`New.eventually_exists_data`). </code>",
+ "20":
+ "<code>New.PrimePadicIso.integers (ι : New.PrimePadicIso) : ValuationSubring ℂ</code><span class=\"sep\"></span><code class=\"docstring\">The valuation ring `𝒪_ι` of the valuation that `ι` induces on `ℂ`. </code>",
+ "2":
+ "<code class=\"docstring\">A type universe. `Type ≡ Type 0`, `Type u ≡ Sort (u + 1)`. </code>",
+ "199":
+ "<code>New.Data (P : New.Parameters) : Type</code><span class=\"sep\"></span><code class=\"docstring\">The data for the parameters `P`: scales `x`, `x₁`, `b`, the number `m` of lifts, the rank `r`,\nthe exponent `s` of the field `E = P.E s`, a sparse set of `b`-places with the weights that it\ndetermines, and primes `p₀`, `p₁`, `N` with integers of `K` and of `E` whose products with their\nconjugates are `p₀ p₁` and `N`. The scales, `m` and `r` are not fixed: they lie in ranges, `m` and\n`r` are powers of `2` and `3`, and `q₁ x₁` divides `b`. `New.eventually_exists_data` constructs data\nwith explicit `x₁`, `b`, `m`, `r` for every large integer `x`. </code>",
+ "198":
+ "<code>New.Data.piN {P : New.Parameters} (self : New.Data P) : NumberField.RingOfIntegers (P.E self.towerExp)</code><span class=\"sep\"></span><code class=\"docstring\">An integer `π_N` of `E` whose product with its complex conjugate is `N`. </code>",
+ "197":
+ "<code>self.piN * star self.piN = ↑self.N</code><span class=\"sep\"></span><code class=\"docstring\">`π_N` times its conjugate is `N`. </code>",
+ "196":
+ "<code>New.Parameters.E (P : New.Parameters) (s : ℕ) : Type</code><span class=\"sep\"></span><code class=\"docstring\">The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order q₁ = 3^c\n2^s q₀. </code>",
+ "195":
+ "<code>NumberField.RingOfIntegers (P.E self.towerExp)</code><span class=\"sep\"></span><code class=\"docstring\">An integer `π_N` of `E` whose product with its complex conjugate is `N`. </code>",
+ "194":
+ "<code>Real.sqrt (x : ℝ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The square root of a real number. This returns 0 for negative inputs.\n\nThis has notation `√x`. Note that `√x⁻¹` is parsed as `√(x⁻¹)`. </code>",
+ "193":
+ "<code>New.Parameters.logLevelMin (P : New.Parameters) (s m : ℕ) (κ : P.Φ s → ℕ) (M : ℕ) (logB : ℝ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `N₋ = κ̄ ^ m (M rd_E / 2π) ^ (m - 1) b ^ (-15 / 2)`, the lower end of the\nrange for the level. Here `κ̄` is the geometric mean of the weights `κ τ` over the infinite\nplaces `τ` of `E = P.E s`, `rd_E` is the root discriminant of `E`, and `logB = log b`. </code>",
+ "192":
+ "<code>Real.log ↑self.N ∈\n  Set.Icc (P.logLevelMin self.towerExp self.m self.weight (self.levelPrime 0 * self.levelPrime 1) self.logB)\n    (P.logLevelMin self.towerExp self.m self.weight (self.levelPrime 0 * self.levelPrime 1) self.logB + √self.logB)</code><span class=\"sep\"></span><code class=\"docstring\">`log N₋ ≤ log N ≤ log N₋ + √(log b)`, with `N₋` as in `New.Parameters.logLevelMin`. </code>",
+ "191":
+ "<code>self.N ≡ 1 [MOD P.q₂ self.towerExp ^ 2]</code><span class=\"sep\"></span><code class=\"docstring\">`N ≡ 1` modulo `q₂²`. </code>",
+ "190":
+ "<code>New.Data.N {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The level `N`. </code>",
+ "19":
+ "<code>Submodule.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M] : Type v</code><span class=\"sep\"></span><code class=\"docstring\">A submodule of a module is one which is closed under vector operations.\nThis is a sufficient condition for the subset of vectors in the submodule\nto themselves form a module. </code>",
+ "189":
+ "<code>Nat.Prime self.N</code><span class=\"sep\"></span><code class=\"docstring\">`N` is prime. </code>",
+ "188":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The level `N`. </code>",
+ "187":
+ "<code>New.Data.piMBar {P : New.Parameters} (self : New.Data P) : NumberField.RingOfIntegers ↥P.K</code><span class=\"sep\"></span><code class=\"docstring\">An integer of `K` of norm `M = p₀ p₁`; its conjugate is written `π_M`. </code>",
+ "186":
+ "<code>self.piMBar * star self.piMBar = ↑(self.levelPrime 0) * ↑(self.levelPrime 1)</code><span class=\"sep\"></span><code class=\"docstring\">`piMBar` times its conjugate is `p₀ p₁`. </code>",
+ "185":
+ "<code>New.Parameters.K (P : New.Parameters) : IntermediateField ℚ ℂ</code><span class=\"sep\"></span><code class=\"docstring\">The imaginary quadratic field K = ℚ(i√d), as a subfield of ℂ. </code>",
+ "184":
+ "<code>NumberField.RingOfIntegers.{u_1} (K : Type u_1) [Field K] : Type u_1</code><span class=\"sep\"></span><code class=\"docstring\">The ring of integers (or number ring) corresponding to a number field\nis the integral closure of ℤ in the number field.\n\nThis is defined as its own type, rather than a `Subalgebra`, for performance reasons:\nlooking for instances of the form `SMul (RingOfIntegers _) (RingOfIntegers _)` makes\nmuch more effective use of the discrimination tree than instances of the form\n`SMul (Subtype _) (Subtype _)`.\nThe drawback is we have to copy over instances manually.\n</code>",
+ "183":
+ "<code>NumberField.RingOfIntegers ↥P.K</code><span class=\"sep\"></span><code class=\"docstring\">An integer of `K` of norm `M = p₀ p₁`; its conjugate is written `π_M`. </code>",
+ "182":
+ "<code>∀ (i : Fin 2), ↑(self.levelPrime i) ∈ Set.Icc (Real.exp self.logB ^ 10) (Real.exp self.logB ^ 11)</code><span class=\"sep\"></span><code class=\"docstring\">`p₀` and `p₁` lie in `[b¹⁰, b¹¹]`. </code>",
+ "181":
+ "<code>Function.Injective self.levelPrime</code><span class=\"sep\"></span><code class=\"docstring\">`p₀ ≠ p₁`. </code>",
+ "180":
+ "<code>New.Parameters.q₂ (P : New.Parameters) (s : ℕ) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The number `q₂ = (q₀ d) ^ (s + 6)`, a multiple of `q₁ d`; the three primes of the data are `≡ 1`\nmodulo its square. </code>",
+ "18":
+ "<code>New.PrimePadicIso : Type</code><span class=\"sep\"></span><code class=\"docstring\">A prime `l` together with an isomorphism of `ℂ` with the algebraic closure `ℚ̄_l` of `ℚ_l`. </code>",
+ "179":
+ "<code>Nat.ModEq (n a b : ℕ) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">Modular equality. `n.ModEq a b`, or `a ≡ b [MOD n]`, means that `a % n = b % n`. </code>",
+ "178":
+ "<code>∀ (i : Fin 2), self.levelPrime i ≡ 1 [MOD P.q₂ self.towerExp ^ 2]</code><span class=\"sep\"></span><code class=\"docstring\">`p₀, p₁ ≡ 1` modulo `q₂²`, with `q₂ = P.q₂ s`. </code>",
+ "177":
+ "<code>New.Data.levelPrime {P : New.Parameters} (self : New.Data P) : Fin 2 → ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The two primes `p₀`, `p₁` of the principal level. </code>",
+ "176":
+ "<code>Nat.Prime (p : ℕ) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">`Nat.Prime p` means that `p` is a prime number, that is, a natural number\nat least 2 whose only divisors are `p` and `1`.\nThe theorem `Nat.prime_def` witnesses this description of a prime number. </code>",
+ "175": "<code>Fin 2</code>",
+ "174":
+ "<code>∀ (i : Fin 2), Nat.Prime (self.levelPrime i)</code><span class=\"sep\"></span><code class=\"docstring\">`p₀` and `p₁` are prime. </code>",
+ "173":
+ "<code>Fin 2 → ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The two primes `p₀`, `p₁` of the principal level. </code>",
+ "172":
+ "<code>ite.{u} {α : Sort u} (c : Prop) [h : Decidable c] (t e : α) : α</code><span class=\"sep\"></span><code class=\"docstring\">`if c then t else e` is notation for `ite c t e`, \"if-then-else\", which decides to\nreturn `t` or `e` depending on whether `c` is true or false. The explicit argument\n`c : Prop` does not have any actual computational content, but there is an additional\n`[Decidable c]` argument synthesized by typeclass inference which actually\ndetermines how to evaluate `c` to true or false. Write `if h : c then t else e`\ninstead for a \"dependent if-then-else\" `dite`, which allows `t`/`e` to use the fact\nthat `c` is true/false.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `if c then t else e` in identifiers is `ite` (use `left` for `t` and `right` for `e`).</code>",
+ "171":
+ "<code>New.Data.weight {P : New.Parameters} (self : New.Data P) : P.Φ self.towerExp → ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The weight `κ(τ)` of a place. </code>",
+ "170":
+ "<code>∀ (τ : P.Φ self.towerExp), self.weight τ = if τ ∈ self.bPlaces then self.natB else self.natX * self.natB / self.natX₁</code><span class=\"sep\"></span><code class=\"docstring\">The weight is `b = a / x` at the `b`-places and `a / x₁` elsewhere, where `a = x b`. </code>",
+ "17": "<code>New.PrimePadicIso</code>",
+ "169":
+ "<code>P.Φ self.towerExp → ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The weight `κ(τ)` of a place. </code>",
+ "168":
+ "<code>HSub.hSub.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HSub α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a - b` computes the difference of `a` and `b`.\nThe meaning of this notation is type-dependent.\n* For natural numbers, this operator saturates at 0: `a - b = 0` when `a ≤ b`. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `-` in identifiers is `sub` (when used as a binary operator).</code>",
+ "167":
+ "<code>New.Parameters.IsSparse (P : New.Parameters) (s L : ℕ) (T : Finset (P.Φ s)) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">A set `T` of infinite places of `P.E s`, viewed in `(ℤ/q₁)ˣ` with `q₁ = P.q₁ s`, is sparse for\nthe primes up to `L` if for all primes `ℓ ≤ L` and integers `0 &lt; i &lt; j &lt; l₀ s` there are no places\n`σ, τ, ρ` in `T`, distinct or not, with `τ / σ ≡ ± ℓ ^ i` and `ρ / σ ≡ ± ℓ ^ j` modulo the part of\n`q₁` prime to `ℓ`. The two signs are independent. </code>",
+ "166":
+ "<code>P.IsSparse self.towerExp ((self.r + 1 - self.m) * (5 * self.r)) self.bPlaces</code><span class=\"sep\"></span><code class=\"docstring\">The `b`-places are sparse for the primes up to `k t`, where `k = r + 1 - m` and `t = 5 r`. </code>",
+ "165":
+ "<code>New.towerDeg (s : ℕ) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The ratio `q₁ / q₀ = 3 l₀ 2 ^ s`; see `towerDeg_eq`. </code>",
+ "164":
+ "<code>↑(New.towerDeg self.towerExp) ≤ ↑self.bPlaces.card * self.logB</code><span class=\"sep\"></span><code class=\"docstring\">There are at least `towerDeg s / log b` of them; `towerDeg s` is the number of places `≡ 1`\nmodulo `q₀`. </code>",
+ "163":
+ "<code>New.Parameters.placeClass (P : New.Parameters) {s m : ℕ} (d : m ∣ P.q₁ s) : P.Φ s →* (ZMod m)ˣ</code><span class=\"sep\"></span><code class=\"docstring\">For a divisor m of q₁, the homomorphism from the group of infinite places of E, identified with\n(ℤ/q₁)^×, to (ℤ/m)^× given by reduction modulo m. </code>",
+ "162":
+ "<code>New.Data.bPlaces {P : New.Parameters} (self : New.Data P) : Finset (P.Φ self.towerExp)</code><span class=\"sep\"></span><code class=\"docstring\">The set `Φ_b` of `b`-places. </code>",
+ "161": "<code>P.Φ self.towerExp</code>",
+ "160":
+ "<code>∀ σ ∈ self.bPlaces, (P.placeClass ⋯) σ = -1</code><span class=\"sep\"></span><code class=\"docstring\">The `b`-places are `≡ -1` modulo `q₀`. </code>",
+ "16":
+ "<code>(ξ : T) → (ι : New.PrimePadicIso) → Submodule (↥ι.integers) (self.Space ξ)</code><span class=\"sep\"></span><code class=\"docstring\">The vectors for the twist `ξ` that are integral at `ι`. </code>",
+ "159":
+ "<code>New.Parameters.Φ (P : New.Parameters) (s : ℕ) : Type</code><span class=\"sep\"></span><code class=\"docstring\">The infinite places of the field E = K(ζ) at level s; they carry the group structure of\nGal(E/K) (`New.Parameters.galOfPlace`). </code>",
+ "158":
+ "<code>Finset (P.Φ self.towerExp)</code><span class=\"sep\"></span><code class=\"docstring\">The set `Φ_b` of `b`-places. </code>",
+ "157":
+ "<code>Dvd.dvd.{u_1} {α : Type u_1} [self : Dvd α] : α → α → Prop</code><span class=\"sep\"></span><code class=\"docstring\">Divisibility. `a ∣ b` (typed as `\\|`) means that there is some `c` such that `b = a * c`. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `∣` in identifiers is `dvd`.</code>",
+ "156":
+ "<code>New.Parameters.q₁ (P : New.Parameters) (s : ℕ) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The order `q₁ = q₀ * towerDeg s` of the root of unity `ζ` that generates `E` over `K`. </code>",
+ "155":
+ "<code>P.q₁ self.towerExp * self.natX₁ ∣ self.natB</code><span class=\"sep\"></span><code class=\"docstring\">`b` is a multiple of `q₁ x₁`. </code>",
+ "154":
+ "<code>↑self.towerExp ≤ 32 * self.logX</code><span class=\"sep\"></span><code class=\"docstring\">`s ≤ 32 log x`. </code>",
+ "153":
+ "<code>∃ e, self.r = 3 ^ (e + 1)</code><span class=\"sep\"></span><code class=\"docstring\">`r` is a power of `3` with positive exponent. </code>",
+ "152":
+ "<code>New.Data.towerExp {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The exponent `s` with `2 ^ s = m ^ 22`; the field is `P.E s`. </code>",
+ "151":
+ "<code>And (a b : Prop) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be\nconstructed and destructed like a pair: if `ha : a` and `hb : b` then\n`⟨ha, hb⟩ : a ∧ b`, and if `h : a ∧ b` then `h.left : a` and `h.right : b`.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `∧` in identifiers is `and`.</code>",
+ "150":
+ "<code>∃ e, self.m = 2 ^ (e + 1) ∧ self.towerExp = (e + 1) * 22</code><span class=\"sep\"></span><code class=\"docstring\">`m` is a power of `2` with positive exponent, and `2 ^ s = m ^ 22`. </code>",
+ "15":
+ "<code class=\"docstring\">The universe of propositions. `Prop ≡ Sort 0`.\n\nEvery proposition is propositionally equal to either `True` or `False`. </code>",
+ "149":
+ "<code>New.Data.r {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The rank `r` of the target, that is, of the hermitian spaces `New.Data.spaceW` over `E`. </code>",
+ "148":
+ "<code>↑self.r ∈ Set.Icc (Real.exp (5 * self.logX)) (3 * Real.exp (5 * self.logX))</code><span class=\"sep\"></span><code class=\"docstring\">`r` lies in `[x⁵, 3 x⁵]`. </code>",
+ "147":
+ "<code>Set.Icc.{u_1} {α : Type u_1} [Preorder α] (a b : α) : Set α</code><span class=\"sep\"></span><code class=\"docstring\">`Icc a b` is the left-closed right-closed interval $[a, b]$. </code>",
+ "146":
+ "<code>New.Data.m {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The number `m` of lifts in the chain. </code>",
+ "145":
+ "<code>↑self.m ∈ Set.Icc (Real.exp (self.logX / 2)) (2 * Real.exp (self.logX / 2))</code><span class=\"sep\"></span><code class=\"docstring\">`m` lies in `[√x, 2 √x]`. </code>",
+ "144":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The exponent `s` with `2 ^ s = m ^ 22`; the field is `P.E s`. </code>",
+ "143":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The rank `r` of the target, that is, of the hermitian spaces `New.Data.spaceW` over `E`. </code>",
+ "142":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The number `m` of lifts in the chain. </code>",
+ "141":
+ "<code>6 * Real.log self.logX₁ ≤ Real.log self.logB</code><span class=\"sep\"></span><code class=\"docstring\">`(log x₁) ^ 6 ≤ log b`. </code>",
+ "140":
+ "<code>1e6 * self.logX₁ ≤ self.logB</code><span class=\"sep\"></span><code class=\"docstring\">`x₁ ^ 10⁶ ≤ b`. </code>",
+ "14":
+ "<code>Nat : Type</code><span class=\"sep\"></span><code class=\"docstring\">The natural numbers, starting at zero.\n\nThis type is special-cased by both the kernel and the compiler, and overridden with an efficient\nimplementation. Both use a fast arbitrary-precision arithmetic library (usually\n[GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.\n</code>",
+ "139":
+ "<code>1e6 * self.logX ≤ self.logX₁</code><span class=\"sep\"></span><code class=\"docstring\">`x ^ 10⁶ ≤ x₁`. </code>",
+ "138":
+ "<code>100 * Real.log self.logB ≤ self.logX</code><span class=\"sep\"></span><code class=\"docstring\">`(log b) ^ 100 ≤ x`. </code>",
+ "137":
+ "<code>Real.log (x : ℝ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The real logarithm function, equal to the inverse of the exponential for `x &gt; 0`,\nto `log |x|` for `x &lt; 0`, and to `0` for `0`. We use this unconventional extension to\n`(-∞, 0]` as it gives the formula `log (x * y) = log x + log y` for all nonzero `x` and `y`, and\nthe derivative of `log` is `1/x` away from `0`. </code>",
+ "136":
+ "<code>New.Parameters.constantBound (P : New.Parameters) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">A bound for the constants that depend on `q₀` and `d` only. It is the sum of the constant\n`P.vacuumBoundConst` in the bound for the conjugates of the integral vacuum, `2 d + 6`, `q₀`, the\nabsolute value of `chowlaSelbergConst d = γ - Re L'/L(1, χ_K)`, and `∑_w |log ‖Φ'(w)‖|`, where `w`\nruns over the complex roots of the cyclotomic polynomial `Φ` of order `q₀`. </code>",
+ "135": "<code>New.Parameters</code>",
+ "134":
+ "<code>1e12 * P.constantBound ≤ Real.log self.logB</code><span class=\"sep\"></span><code class=\"docstring\">`log log b ≥ 10¹² c`, where `c = P.constantBound` bounds the constants that depend on `P`\nonly. </code>",
+ "133":
+ "<code>New.Data.natB {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The weight `b` at the `b`-places, an integer. </code>",
+ "132":
+ "<code>New.Data.logB {P : New.Parameters} (self : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `b`. </code>",
+ "131":
+ "<code>Real.exp self.logB = ↑self.natB</code><span class=\"sep\"></span><code class=\"docstring\">`logB = log b`. </code>",
+ "130":
+ "<code>New.Data.natX₁ {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The second cut-off `x₁`, an integer. </code>",
+ "13":
+ "<code>ℕ → T → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The twist `ξ` is allowed at the prime `l`. </code>",
+ "129":
+ "<code>New.Data.logX₁ {P : New.Parameters} (self : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `x₁`. </code>",
+ "128":
+ "<code>Real.exp self.logX₁ = ↑self.natX₁</code><span class=\"sep\"></span><code class=\"docstring\">`logX₁ = log x₁`. </code>",
+ "127":
+ "<code>New.Data.natX {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The length `x` of the prime sum, an integer. </code>",
+ "126":
+ "<code>New.Data.logX {P : New.Parameters} (self : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `x`. </code>",
+ "125": "<code>New.Data P</code>",
+ "124":
+ "<code>Real.exp self.logX = ↑self.natX</code><span class=\"sep\"></span><code class=\"docstring\">`logX = log x`. </code>",
+ "123":
+ "<code>ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `b`. </code>",
+ "122":
+ "<code>ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `x₁`. </code>",
+ "121":
+ "<code>ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `x`. </code>",
+ "120":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The weight `b` at the `b`-places, an integer. </code>",
+ "12":
+ "<code>LinearMap.{u_14, u_15, u_16, u_17} {R : Type u_14} {S : Type u_15} [Semiring R] [Semiring S] (σ : R →+* S)\n  (M : Type u_16) (M₂ : Type u_17) [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module S M₂] :\n  Type (max u_16 u_17)</code><span class=\"sep\"></span><code class=\"docstring\">A map `f` between an `R`-module and an `S`-module over a ring homomorphism `σ : R →+* S`\nis semilinear if it satisfies the two properties `f (x + y) = f x + f y` and\n`f (c • x) = (σ c) • f x`. Elements of `LinearMap σ M M₂` (available under the notation\n`M →ₛₗ[σ] M₂`) are bundled versions of such maps. For plain linear maps (i.e. for which\n`σ = RingHom.id R`), the notation `M →ₗ[R] M₂` is available. An unbundled version of plain linear\nmaps is available with the predicate `IsLinearMap`, but it should be avoided most of the time. </code>",
+ "119":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The second cut-off `x₁`, an integer. </code>",
+ "118":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The length `x` of the prime sum, an integer. </code>",
+ "117":
+ "<code>HDiv.hDiv.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HDiv α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a / b` computes the result of dividing `a` by `b`.\nThe meaning of this notation is type-dependent.\n* For most types like `Nat`, `Int`, `Rat`, `Real`, `a / 0` is defined to be `0`.\n* For `Nat`, `a / b` rounds downwards.\n* For `Int`, `a / b` rounds downwards if `b` is positive or upwards if `b` is negative.\n  It is implemented as `Int.ediv`, the unique function satisfying\n  `a % b + b * (a / b) = a` and `0 ≤ a % b &lt; natAbs b` for `b ≠ 0`.\n  Other rounding conventions are available using the functions\n  `Int.fdiv` (floor rounding) and `Int.tdiv` (truncation rounding).\n* For `Float`, `a / 0` follows the IEEE 754 semantics for division,\n  usually resulting in `inf` or `nan`. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `/` in identifiers is `div`.</code>",
+ "116":
+ "<code>New.TwistedLattice.volume {V T : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V] [One T]\n  (L : New.TwistedLattice V T) (ξ : T) : ℂ</code><span class=\"sep\"></span><code class=\"docstring\">The number `Z(ξ) = det (Θ_ξ* Θ_ξ)`, the Gram determinant of the images of an orthonormal basis\nof `V`. </code>",
+ "115":
+ "<code>New.HeightLe b_volume fun ι =&gt; L.volume 1 / L.volume (θ ι)</code>",
+ "114":
+ "<code>Inv.inv.{u} {α : Type u} [self : Inv α] : α → α</code><span class=\"sep\"></span><code class=\"docstring\">`a⁻¹` computes the inverse of `a`.\nThe meaning of this notation is type-dependent. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `⁻¹` in identifiers is `inv`.</code>",
+ "113":
+ "<code>HPow.hPow.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HPow α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a ^ b` computes `a` to the power of `b`.\nThe meaning of this notation is type-dependent. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `^` in identifiers is `pow`.</code>",
+ "112":
+ "<code>New.HeightLe (c : ℝ) (y : New.PrimePadicIso → ℂ) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">The family `y`, with one complex number for each pair `ι` of a prime `l` and an isomorphism\n`ℂ ≃+* ℚ̄_l`, has height at most `c`: there are a multiplier `H ≠ 0` and real numbers `h_∞ = α` and\n`h_l = h l ≥ 0` with the three properties below. </code>",
+ "111": "<code>New.HeightLe b_denom fun ι =&gt; (↑‖γ (θ ι)‖ ^ 2)⁻¹</code>",
+ "110":
+ "<code>∀ (i : Fin n') (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ Real.exp b_short</code>",
+ "11":
+ "<code>(ξ : T) → V →ₗ[ℂ] self.Space ξ</code><span class=\"sep\"></span><code class=\"docstring\">The map `Θ_ξ`. </code>",
+ "109":
+ "<code>HSMul.hSMul.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HSMul α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a • b` computes the product of `a` and `b`.\nThe meaning of this notation is type-dependent, but it is intended to be used for left actions. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `•` in identifiers is `smul`.</code>",
+ "108": "<code>Fin n'</code>",
+ "107":
+ "<code>∀ (i : Fin n') (ι : New.PrimePadicIso) (ξ : T), L.IsAllowed (↑ι.prime) ξ → γ ξ • (L.lift ξ) (z i) ∈ L.lattice ξ ι</code>",
+ "106":
+ "<code>Ne.{u} {α : Sort u} (a b : α) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">`a ≠ b`, or `Ne a b` is defined as `¬ (a = b)` or `a = b → False`,\nand asserts that `a` and `b` are not equal.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `≠` in identifiers is `ne`.</code>",
+ "105": "<code>∀ (ξ : T), γ ξ ≠ 0</code>",
+ "104": "<code>T → ℂ</code>",
+ "103": "<code>L.CovolumeLe y c</code>",
+ "102": "<code>∀ (ι : New.PrimePadicIso), L.IsAllowed (↑ι.prime) (θ ι)</code>",
+ "101": "<code>New.PrimePadicIso → T</code>",
+ "1000286":
+ "<code>riemannZeta_eq_zero_re : RiemannZetaZerosOnLine</code><span class=\"sep\"></span><code class=\"docstring\">Every zero of ζ other than the trivial zeros −2, −4, … (and the point 1) has real part 1/2. </code>",
+ "1000285":
+ "<code>RiemannHypothesis : Prop</code><span class=\"sep\"></span><code class=\"docstring\">A formal statement of the **Riemann hypothesis** – constructing a term of this type is worth a\nmillion dollars. </code>",
+ "1000284":
+ "<code>riemannHypothesis : RiemannHypothesis</code><span class=\"sep\"></span><code class=\"docstring\">**The Riemann Hypothesis**, as stated in Mathlib. </code>",
+ "1000283": "<code>RiemannZetaZerosOnLine : Prop</code>",
+ "1000282":
+ "<code>New.zeta_zeros_on_line (h : DirichletLNonvanishingRightOfHalf) : RiemannZetaZerosOnLine</code><span class=\"sep\"></span><code class=\"docstring\">Assume `DirichletLNonvanishingRightOfHalf` (hypothesis `h`): Dirichlet L-functions do not vanish\nfor Re s &gt; 1/2, the pole excepted. Then `RiemannZetaZerosOnLine` holds: every zero s of ζ outside\n{1, −2, −4, …} has Re s = 1/2. </code>",
+ "1000281": "<code>DirichletLNonvanishingRightOfHalf</code>",
+ "1000280":
+ "<code>New.zeros_on_line (h : DirichletLNonvanishingRightOfHalf) : DirichletLZerosOnLine</code><span class=\"sep\"></span><code class=\"docstring\">Assume `DirichletLNonvanishingRightOfHalf` (hypothesis `h`): Dirichlet L-functions do not vanish\nfor Re s &gt; 1/2, the pole excepted. Then `DirichletLZerosOnLine` holds: every zero s of a Dirichlet\nL-function with 0 &lt; Re s &lt; 1 has Re s = 1/2. </code>",
+ "1000279":
+ "<code>New.star_inequality {P : New.Parameters} (D : New.Data P) : ↑D.m * D.totalRemainder ≤ ↑D.f * ↑D.a * D.logB ^ 5</code><span class=\"sep\"></span><code class=\"docstring\">**Main inequality.** For the data `D` we have `m rem ≤ f a log⁵ b`.\n\nThe parameters `P` are a multiple `q₀` of `18480` and a prime `d ≡ q₀/2 - 1 mod q₀`. The scales are\nintegers with `(log b) ^ 100 ≤ x`, `x ^ 10⁶ ≤ x₁`, `x₁ ^ 10⁶ ≤ b` and\n`log log b ≥ 10¹² P.constantBound`. </code>",
+ "1000278":
+ "<code>New.grh : DirichletLNonvanishingRightOfHalf</code><span class=\"sep\"></span><code class=\"docstring\">**Main theorem**, in half-plane form: no Dirichlet `L`-function vanishes in `re s &gt; 1/2`\n(with `s ≠ 1` for a principal character). </code>",
+ "1000277": "<code>ε &lt; 1 / 100</code>",
+ "1000276":
+ "<code>New.eventually_primeRemainder_natCast_le (P : New.Parameters) {ε : ℝ} (hε : 0 &lt; ε) (hε_lt : ε &lt; 1 / 100) :\n  ∀ᶠ (x : ℕ) in Filter.atTop, New.primeRemainder P.d P.q₀ ↑x ≤ (64 * ↑P.q₀.totient + 3) * ↑x ^ (-1 / 2 + 6 * ε)</code><span class=\"sep\"></span><code class=\"docstring\">The one-sided bound at integers. Let `q₀ = P.q₀` and `d = P.d` be the modulus and the prime of\nthe parameters `P`, and let `0 &lt; ε &lt; 1/100`. Let\n`R(y) = primeRemainder d q₀ y = ∑_{n ≤ y} λ(n) (1/n - 1/y) - log y / φ(q₀) - c`, where\n`λ(n) = Λ(n) (1 - (n/d))` for `n ≡ 1` modulo `q₀` and `0` otherwise, `(·/d)` is the Legendre symbol,\nand `c` is the constant with `R(y) → 0`. Then `R(x) ≤ (64 φ(q₀) + 3) x ^ (-1/2 + 6 ε)` for all large\nintegers `x`. </code>",
+ "1000275": "<code>0 &lt; ε</code>",
+ "1000274": "<code>d ≡ q₀ / 2 - 1 [MOD q₀]</code>",
+ "1000273":
+ "<code>Fact (p : Prop) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">Wrapper for adding elementary propositions to the type class systems.\nWarning: this can easily be abused. See the rest of this docstring for details.\n\nCertain propositions should not be treated as a class globally,\nbut sometimes it is very convenient to be able to use the type class system\nin specific circumstances.\n\nFor example, `ZMod p` is a field if and only if `p` is a prime number.\nIn order to be able to find this field instance automatically by type class search,\nwe have to turn `p.Prime` into an instance implicit assumption.\n\nOn the other hand, making `Nat.Prime` a class would require a major refactoring of the library,\nand it is questionable whether making `Nat.Prime` a class is desirable at all.\nThe compromise is to add the assumption `[Fact p.Prime]` to `ZMod.instField`.\n\nIn particular, this class is not intended for turning the type class system\ninto an automated theorem prover for first-order logic. </code>",
+ "1000272": "<code>Fact (Nat.Prime d)</code>",
+ "1000271": "<code>18480 ∣ q₀</code>",
+ "1000270":
+ "<code>New.eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18480 ∣ q₀) {d : ℕ} [hd_prime : Fact (Nat.Prime d)]\n  (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) {ε : ℝ} (hε : 0 &lt; ε) :\n  ∀ᶠ (y : ℝ) in Filter.atTop, New.primeRemainder d q₀ y ≤ y ^ (-1 / 2 + ε)</code><span class=\"sep\"></span><code class=\"docstring\">**One-sided bound.** Let `q₀ &gt; 0` be a multiple of `18480`, let `d ≡ q₀ / 2 - 1` modulo `q₀` be\na prime, and let `ε &gt; 0`. Then `R = primeRemainder d q₀` satisfies `R(y) ≤ y ^ (-1/2 + ε)` for all\nlarge real `y`. </code>",
+ "1000269": "<code>V</code>",
+ "1000268":
+ "<code>New.TwistedLattice.integralVectors {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (L : New.TwistedLattice V T)\n  (ι : New.PrimePadicIso) : Submodule (↥ι.integers) V</code><span class=\"sep\"></span><code class=\"docstring\">The vectors of `V` that are integral at `ι ∣ l`: those `y` for which `Θ_ξ y` is integral at `ι`\nfor every twist `ξ` allowed at `l`. </code>",
+ "1000267": "<code>S</code>",
+ "1000266": "<code>∀ (i : S), ∃ s ∈ t, y i ∈ A s</code>",
+ "1000265": "<code>κ</code>",
+ "1000264":
+ "<code>∀ s ∈ t, ∀ (n : ℕ) (z : Fin n → V), (∀ (i : Fin n), z i ∈ A s) → L.IndexLe z δ</code>",
+ "1000263": "<code>Finset κ</code>",
+ "1000262":
+ "<code>Set.{u} (α : Type u) : Type u</code><span class=\"sep\"></span><code class=\"docstring\">A set is a collection of elements of some type `α`.\n\nAlthough `Set` is defined as `α → Prop`, this is an implementation detail which should not be\nrelied on. Instead, `Set.ofPred` (also written `{x | p x}`) and membership of a set (`∈`) should be\nused to convert between sets and predicates.\n</code>",
+ "1000261": "<code>κ → Set V</code>",
+ "1000260":
+ "<code>New.TwistedLattice.indexLe_card_mul {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] {L : New.TwistedLattice V T}\n  {S : Type} [Fintype S] [DecidableEq S] {y : S → V} {δ : ℝ} {κ : Type} {A : κ → Set V} (t : Finset κ)\n  (hA : ∀ s ∈ t, ∀ (n : ℕ) (z : Fin n → V), (∀ (i : Fin n), z i ∈ A s) → L.IndexLe z δ)\n  (hy : ∀ (i : S), ∃ s ∈ t, y i ∈ A s) : L.IndexLe y (↑t.card * δ)</code><span class=\"sep\"></span><code class=\"docstring\">Let `t` be a finite set of indices, and suppose that for each `s ∈ t` every finite family in the\nset `A s ⊆ V` has index at most `δ`. Then a finite family `y` with all its members in the union of\nthese sets has index at most `#t δ`. </code>",
+ "1000259":
+ "<code>New.TwistedLattice.volume {V T : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V] [One T]\n  (L : New.TwistedLattice V T) (ξ : T) : ℂ</code><span class=\"sep\"></span><code class=\"docstring\">The number `Z(ξ) = det (Θ_ξ* Θ_ξ)`, the Gram determinant of the images of an orthonormal basis\nof `V`. </code>",
+ "1000258":
+ "<code>New.HeightLe b_volume fun ι =&gt; L.volume 1 / L.volume (θ ι)</code>",
+ "1000257":
+ "<code>Inv.inv.{u} {α : Type u} [self : Inv α] : α → α</code><span class=\"sep\"></span><code class=\"docstring\">`a⁻¹` computes the inverse of `a`.\nThe meaning of this notation is type-dependent. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `⁻¹` in identifiers is `inv`.</code>",
+ "1000256":
+ "<code>New.HeightLe (c : ℝ) (y : New.PrimePadicIso → ℂ) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">The family `y`, with one complex number for each pair `ι` of a prime `l` and an isomorphism\n`ℂ ≃+* ℚ̄_l`, has height at most `c`: there are a multiplier `H ≠ 0` and real numbers `h_∞ = α` and\n`h_l = h l ≥ 0` with the three properties below. </code>",
+ "1000255": "<code>New.HeightLe b_denom fun ι =&gt; (↑‖γ (θ ι)‖ ^ 2)⁻¹</code>",
+ "1000254":
+ "<code>∀ (i : Fin n') (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ Real.exp b_short</code>",
+ "1000253":
+ "<code>HSMul.hSMul.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HSMul α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a • b` computes the product of `a` and `b`.\nThe meaning of this notation is type-dependent, but it is intended to be used for left actions. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `•` in identifiers is `smul`.</code>",
+ "1000252": "<code>Fin n'</code>",
+ "1000251":
+ "<code>∀ (i : Fin n') (ι : New.PrimePadicIso) (ξ : T), L.IsAllowed (↑ι.prime) ξ → γ ξ • (L.lift ξ) (z i) ∈ L.lattice ξ ι</code>",
+ "1000250": "<code>∀ (ξ : T), γ ξ ≠ 0</code>",
+ "1000249": "<code>T → ℂ</code>",
+ "1000248": "<code>L.CovolumeLe y c</code>",
+ "1000247":
+ "<code>∀ (ι : New.PrimePadicIso), L.IsAllowed (↑ι.prime) (θ ι)</code>",
+ "1000246": "<code>New.PrimePadicIso → T</code>",
+ "1000245": "<code>Module.finrank ℂ V = n + n'</code>",
+ "1000244": "<code>LinearIndependent ℂ (Sum.elim y z)</code>",
+ "1000243":
+ "<code>New.TwistedLattice.lift {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) (ξ : T) :\n  V →ₗ[ℂ] self.Space ξ</code><span class=\"sep\"></span><code class=\"docstring\">The map `Θ_ξ`. </code>",
+ "1000242": "<code>∀ (ξ : T), Function.Injective ⇑(L.lift ξ)</code>",
+ "1000241": "<code>Fin n' → V</code>",
+ "1000240":
+ "<code>Module.Finite.{u_1, u_3} (R : Type u_1) (M : Type u_3) [Semiring R] [AddCommMonoid M] [Module R M] : Prop</code><span class=\"sep\"></span><code class=\"docstring\">A module over a semiring is `Module.Finite` if it is finitely generated as a module. </code>",
+ "1000239":
+ "<code>New.TwistedLattice.covolume_add_index_nonneg {V T : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]\n  [Module.Finite ℂ V] [One T] {L : New.TwistedLattice V T} {n n' : ℕ} {y : Fin n → V} {z : Fin n' → V}\n  (h_inj : ∀ (ξ : T), Function.Injective ⇑(L.lift ξ)) (h_indep : LinearIndependent ℂ (Sum.elim y z))\n  (h_card : Module.finrank ℂ V = n + n') {θ : New.PrimePadicIso → T}\n  (hθ : ∀ (ι : New.PrimePadicIso), L.IsAllowed (↑ι.prime) (θ ι)) {c δ b_volume b_short b_denom : ℝ}\n  (hc : L.CovolumeLe y c) (hδ : L.IndexLe y δ) {γ : T → ℂ} (hγ_ne : ∀ (ξ : T), γ ξ ≠ 0)\n  (hz_int :\n    ∀ (i : Fin n') (ι : New.PrimePadicIso) (ξ : T), L.IsAllowed (↑ι.prime) ξ → γ ξ • (L.lift ξ) (z i) ∈ L.lattice ξ ι)\n  (hz_short : ∀ (i : Fin n') (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ Real.exp b_short)\n  (hγ : New.HeightLe b_denom fun ι =&gt; (↑‖γ (θ ι)‖ ^ 2)⁻¹)\n  (hZ : New.HeightLe b_volume fun ι =&gt; L.volume 1 / L.volume (θ ι)) :\n  0 ≤ c + 2 * δ + ↑n' * (b_short + b_denom) + b_volume</code><span class=\"sep\"></span><code class=\"docstring\">**A twist for each prime.** Let `L` be a twisted lattice on `V` with maps `Θ_ξ = L.lift ξ`, all\ninjective. Let `y_1, …, y_n, z_1, …, z_n'` be a basis of `V`, and let `ξ_ι = θ ι` be allowed at the\nprime of `ι`. Suppose that\n* `y` has covolume at most `c` and index at most `δ`;\n* `γ(ξ) ≠ 0`, and `γ(ξ) Θ_ξ z_i` is integral at all `ι ∣ l` for `ξ` allowed at `l`;\n* `⟨σ Θ₁ z_i, σ Θ₁ z_i⟩ ≤ exp b_short` for all automorphisms `σ` of `ℂ`;\n* the families `|γ(ξ_ι)| ^ (-2)` and `Z(1) / Z(ξ_ι)` have height at most `b_denom` and `b_volume`\n  respectively.\n\nThen `c + 2 δ + n' (b_short + b_denom) + b_volume ≥ 0`. </code>",
+ "1000238":
+ "<code>New.TwistedLattice.normSqAt {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (L : New.TwistedLattice V T) (y : V)\n  (σ : ℂ ≃+* ℂ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The number `‖Θ₁ y‖_σ² = ⟨σ Θ₁ y, σ Θ₁ y⟩`, with the product given by the rational matrix\n`L.gramMatrix` on coordinate vectors. </code>",
+ "1000237":
+ "<code>∀ (i : Fin n) (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ Real.exp h</code>",
+ "1000236": "<code>Fin n → V</code>",
+ "1000235":
+ "<code>New.TwistedLattice.covolumeLe_of_normSqAt_le {V T : Type} [AddCommGroup V] [Module ℂ V] [One T]\n  {L : New.TwistedLattice V T} {n : ℕ} {z : Fin n → V} {h : ℝ}\n  (hz : ∀ (i : Fin n) (σ : ℂ ≃+* ℂ), L.normSqAt (z i) σ ≤ Real.exp h) : L.CovolumeLe z (↑n * h)</code><span class=\"sep\"></span><code class=\"docstring\">Let `L` be a twisted lattice on `V`, with map `Θ₁ = L.lift 1` for the trivial twist. For an\nautomorphism `σ` of `ℂ`, apply `σ` to the coordinates of `Θ₁ v` and pair the results by the rational\nGram matrix: `L.normSqAt v σ = ‖Θ₁ v‖_σ²` is the product of such a vector with itself, and a family\nhas covolume at most `c` (`CovolumeLe`) if for every `σ` the determinant of these products of its\nmembers has absolute value at most `exp c`. If `‖Θ₁ z_i‖_σ² ≤ exp h` for all `i` and `σ`, then\n`z_1, …, z_n` has covolume at most `n h`. This is Hadamard's inequality. </code>",
+ "1000234":
+ "<code>Sum.elim.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Sort u_3} (f : α → γ) (g : β → γ) : α ⊕ β → γ</code><span class=\"sep\"></span><code class=\"docstring\">Case analysis for sums that applies the appropriate function `f` or `g` after checking which\nconstructor is present.\n</code>",
+ "1000233": "<code>L.IndexLe y' δ'</code>",
+ "1000232": "<code>L.IndexLe y δ</code>",
+ "1000231": "<code>S' → V</code>",
+ "1000230":
+ "<code>New.TwistedLattice.IndexLe.sumElim {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] {L : New.TwistedLattice V T}\n  {S S' : Type} [Fintype S] [Fintype S'] [DecidableEq S] [DecidableEq S'] {y : S → V} {y' : S' → V} {δ δ' : ℝ}\n  (hy : L.IndexLe y δ) (hy' : L.IndexLe y' δ') : L.IndexLe (Sum.elim y y') (δ + δ')</code><span class=\"sep\"></span><code class=\"docstring\">Let `L` be a twisted lattice on `V`. If two families have index at most `δ` and `δ'`, then their\nunion `Sum.elim y y'` has index at most `δ + δ'`. </code>",
+ "1000229": "<code>S → V</code>",
+ "1000228":
+ "<code>DecidableEq.{u} (α : Sort u) : Sort (max 1 u)</code><span class=\"sep\"></span><code class=\"docstring\">Propositional equality is `Decidable` for all elements of a type.\n\nIn other words, an instance of `DecidableEq α` is a means of deciding the proposition `a = b` is\nfor all `a b : α`.\n</code>",
+ "1000227":
+ "<code>One.{u} (α : Type u) : Type u</code><span class=\"sep\"></span><code class=\"docstring\">A type with a \"one\" element. </code>",
+ "1000226":
+ "<code>Module.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] : Type (max u v)</code><span class=\"sep\"></span><code class=\"docstring\">A module is a generalization of vector spaces to a scalar semiring.\nIt consists of a scalar semiring `R` and an additive monoid of \"vectors\" `M`,\nconnected by a \"scalar multiplication\" operation `r • x : M`\n(where `r : R` and `x : M`) with some natural associativity and\ndistributivity axioms similar to those on a ring. </code>",
+ "1000225":
+ "<code>AddCommGroup.{u_2} (G : Type u_2) : Type u_2</code><span class=\"sep\"></span><code class=\"docstring\">An additive commutative group is an additive group with commutative `(+)`. \n\n[Wikidata Q181296](https://www.wikidata.org/wiki/Q181296)</code>",
+ "1000224":
+ "<code>Matrix.mulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]\n  (M : Matrix m n α) (v : n → α) : m → α</code><span class=\"sep\"></span><code class=\"docstring\">`M *ᵥ v` (notation for `mulVec M v`) is the matrix-vector product of matrix `M` and vector `v`,\nwhere `v` is seen as a column vector.\n\nThe notation has precedence 73, which comes immediately before ` ⬝ᵥ ` for `dotProduct`,\nso that `A *ᵥ v ⬝ᵥ B *ᵥ w` is parsed as `(A *ᵥ v) ⬝ᵥ (B *ᵥ w)`.\n\nThis is available in bundled forms as:\n* `Matrix.mulVec.addMonoidHomLeft`\n* `Matrix.mulVecLin`\n* `Matrix.mulVecBilin`\n</code>",
+ "1000223":
+ "<code>dotProduct.{v, u_2} {m : Type u_2} {α : Type v} [Fintype m] [Mul α] [AddCommMonoid α] (v w : m → α) : α</code><span class=\"sep\"></span><code class=\"docstring\">`dotProduct v w` is the sum of the entrywise products `v i * w i`.\n\nThis is available in bundled forms as:\n* `dotProductBilin`\n* `dotProductEquiv`\n</code>",
+ "1000222":
+ "<code>New.TwistedLattice.coord {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) :\n  self.Space 1 →ₗ[ℂ] self.Coord → ℂ</code><span class=\"sep\"></span><code class=\"docstring\">The coordinates of a vector. </code>",
+ "1000221": "<code>self.Space 1</code>",
+ "1000220":
+ "<code>∀ (φ φ' : self.Space 1), inner ℂ φ φ' = star (self.coord φ) ⬝ᵥ (self.gramMatrix.map Rat.cast).mulVec (self.coord φ')</code><span class=\"sep\"></span><code class=\"docstring\">The inner product is the one induced from coordinate vectors. </code>",
+ "1000219":
+ "<code>Matrix.PosDef.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R] (M : Matrix n n R) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">A matrix `M : Matrix n n R` is positive definite if it is Hermitian\nand `xᴴMx` is greater than zero for all nonzero `x`. </code>",
+ "1000218":
+ "<code>Rat.cast.{u} {K : Type u} [RatCast K] : ℚ → K</code><span class=\"sep\"></span><code class=\"docstring\">Canonical homomorphism from `Rat` to a division ring `K`.\nThis is just the bare function in order to aid in creating instances of `DivisionRing`. </code>",
+ "1000217":
+ "<code>Matrix.map.{v, w, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} {β : Type w} (M : Matrix m n α) (f : α → β) :\n  Matrix m n β</code><span class=\"sep\"></span><code class=\"docstring\">`M.map f` is the matrix obtained by applying `f` to each entry of the matrix `M`.\n\nThis is available in bundled forms as:\n* `AddMonoidHom.mapMatrix`\n* `LinearMap.mapMatrix`\n* `LinearMap.mapMatrixLinear`\n* `RingHom.mapMatrix`\n* `AlgHom.mapMatrix`\n* `Equiv.mapMatrix`\n* `AddEquiv.mapMatrix`\n* `LinearEquiv.mapMatrix`\n* `RingEquiv.mapMatrix`\n* `AlgEquiv.mapMatrix`\n</code>",
+ "1000216":
+ "<code>New.TwistedLattice.gramMatrix {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) :\n  Matrix self.Coord self.Coord ℚ</code><span class=\"sep\"></span><code class=\"docstring\">The rational matrix of the inner product in these coordinates. </code>",
+ "1000215":
+ "<code>(self.gramMatrix.map Rat.cast).PosDef</code><span class=\"sep\"></span><code class=\"docstring\">The matrix defines an inner product on all coordinate vectors. </code>",
+ "1000214":
+ "<code>Rat : Type</code><span class=\"sep\"></span><code class=\"docstring\">Rational numbers, implemented as a pair of integers `num / den` such that the\ndenominator is positive and the numerator and denominator are coprime.\n</code>",
+ "1000213":
+ "<code>Matrix.{u, u', v} (m : Type u) (n : Type u') (α : Type v) : Type (max u u' v)</code><span class=\"sep\"></span><code class=\"docstring\">`Matrix m n R` is the type of matrices with entries in `R`, whose rows are indexed by `m`\nand whose columns are indexed by `n`. </code>",
+ "1000212":
+ "<code>Matrix self.Coord self.Coord ℚ</code><span class=\"sep\"></span><code class=\"docstring\">The rational matrix of the inner product in these coordinates. </code>",
+ "1000211":
+ "<code>self.Space 1 →ₗ[ℂ] self.Coord → ℂ</code><span class=\"sep\"></span><code class=\"docstring\">The coordinates of a vector. </code>",
+ "1000210":
+ "<code>New.TwistedLattice.Coord {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) : Type</code><span class=\"sep\"></span><code class=\"docstring\">The set of coordinates on the space for the trivial twist. </code>",
+ "1000209":
+ "<code>Fintype.{u_3} (α : Type u_3) : Type u_3</code><span class=\"sep\"></span><code class=\"docstring\">`Fintype α` means that `α` is finite, i.e. there are only\nfinitely many distinct elements of type `α`. The evidence of this\nis a finset `elems` (a list up to permutation without duplicates),\ntogether with a proof that everything of type `α` is in the list. </code>",
+ "1000208": "<code>Fintype self.Coord</code>",
+ "1000207":
+ "<code>Type</code><span class=\"sep\"></span><code class=\"docstring\">The set of coordinates on the space for the trivial twist. </code>",
+ "1000206":
+ "<code>Inner.inner.{u_4, u_5} (𝕜 : Type u_4) {E : Type u_5} [self : Inner 𝕜 E] : E → E → 𝕜</code><span class=\"sep\"></span><code class=\"docstring\">The inner product function. </code>",
+ "1000205":
+ "<code>New.PrimePadicIso.iso (self : New.PrimePadicIso) : ℂ ≃+* PadicAlgCl ↑self.prime</code><span class=\"sep\"></span><code class=\"docstring\">The isomorphism `ℂ ≃+* ℚ̄_l`. </code>",
+ "1000204":
+ "<code>Norm.norm.{u_4} {E : Type u_4} [self : Norm E] : E → ℝ</code><span class=\"sep\"></span><code class=\"docstring\">the `ℝ`-valued norm function. </code>",
+ "1000203":
+ "<code>New.PrimePadicIso.conj (ι : New.PrimePadicIso) : New.PrimePadicIso</code><span class=\"sep\"></span><code class=\"docstring\">The isomorphism `ῑ`, with `ῑ z = ι z̄`. </code>",
+ "1000202":
+ "<code>New.TwistedLattice.lattice {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) (ξ : T)\n  (ι : New.PrimePadicIso) : Submodule (↥ι.integers) (self.Space ξ)</code><span class=\"sep\"></span><code class=\"docstring\">The vectors for the twist `ξ` that are integral at `ι`. </code>",
+ "1000201": "<code>self.Space ξ</code>",
+ "1000200":
+ "<code>New.PrimePadicIso.prime (self : New.PrimePadicIso) : Nat.Primes</code><span class=\"sep\"></span><code class=\"docstring\">The prime `l`. </code>",
+ "1000199":
+ "<code>New.TwistedLattice.IsAllowed {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) :\n  ℕ → T → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The twist `ξ` is allowed at the prime `l`. </code>",
+ "1000198":
+ "<code>∀ {ξ : T} (ι : New.PrimePadicIso),\n  self.IsAllowed (↑ι.prime) ξ → ∀ φ ∈ self.lattice ξ ι.conj, ∀ φ' ∈ self.lattice ξ ι, ‖ι.iso (inner ℂ φ φ')‖ ≤ 1</code><span class=\"sep\"></span><code class=\"docstring\">For `ξ` allowed at the prime of `ι`, the product of a vector integral at `ῑ` and a vector\nintegral at `ι` is integral at `ι`. </code>",
+ "1000197":
+ "<code>New.PrimePadicIso.integers (ι : New.PrimePadicIso) : ValuationSubring ℂ</code><span class=\"sep\"></span><code class=\"docstring\">The valuation ring `𝒪_ι` of the valuation that `ι` induces on `ℂ`. </code>",
+ "1000196":
+ "<code>Submodule.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M] : Type v</code><span class=\"sep\"></span><code class=\"docstring\">A submodule of a module is one which is closed under vector operations.\nThis is a sufficient condition for the subset of vectors in the submodule\nto themselves form a module. </code>",
+ "1000195":
+ "<code>New.PrimePadicIso : Type</code><span class=\"sep\"></span><code class=\"docstring\">A prime `l` together with an isomorphism of `ℂ` with the algebraic closure `ℚ̄_l` of `ℚ_l`. </code>",
+ "1000194": "<code>New.PrimePadicIso</code>",
+ "1000193":
+ "<code>(ξ : T) → (ι : New.PrimePadicIso) → Submodule (↥ι.integers) (self.Space ξ)</code><span class=\"sep\"></span><code class=\"docstring\">The vectors for the twist `ξ` that are integral at `ι`. </code>",
+ "1000192":
+ "<code>ℕ → T → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The twist `ξ` is allowed at the prime `l`. </code>",
+ "1000191":
+ "<code>LinearMap.{u_14, u_15, u_16, u_17} {R : Type u_14} {S : Type u_15} [Semiring R] [Semiring S] (σ : R →+* S)\n  (M : Type u_16) (M₂ : Type u_17) [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module S M₂] :\n  Type (max u_16 u_17)</code><span class=\"sep\"></span><code class=\"docstring\">A map `f` between an `R`-module and an `S`-module over a ring homomorphism `σ : R →+* S`\nis semilinear if it satisfies the two properties `f (x + y) = f x + f y` and\n`f (c • x) = (σ c) • f x`. Elements of `LinearMap σ M M₂` (available under the notation\n`M →ₛₗ[σ] M₂`) are bundled versions of such maps. For plain linear maps (i.e. for which\n`σ = RingHom.id R`), the notation `M →ₗ[R] M₂` is available. An unbundled version of plain linear\nmaps is available with the predicate `IsLinearMap`, but it should be avoided most of the time. </code>",
+ "1000190":
+ "<code>(ξ : T) → V →ₗ[ℂ] self.Space ξ</code><span class=\"sep\"></span><code class=\"docstring\">The map `Θ_ξ`. </code>",
+ "1000189":
+ "<code>InnerProductSpace.{u_4, u_5} (𝕜 : Type u_4) (E : Type u_5) [RCLike 𝕜] [SeminormedAddCommGroup E] : Type (max u_4 u_5)</code><span class=\"sep\"></span><code class=\"docstring\">A (pre) inner product space is a vector space with an additional operation called inner product.\nThe (semi)norm could be derived from the inner product, instead we require the existence of a\nseminorm and the fact that `‖x‖^2 = re ⟪x, x⟫` to be able to put instances on `𝕂` or product spaces.\n\nNote that `NormedSpace` does not assume that `‖x‖=0` implies `x=0` (it is rather a seminorm).\n\nTo construct a seminorm from an inner product, see `PreInnerProductSpace.ofCore`.\n</code>",
+ "1000188": "<code>(ξ : T) → InnerProductSpace ℂ (self.Space ξ)</code>",
+ "1000187":
+ "<code>New.TwistedLattice.Space {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (self : New.TwistedLattice V T) : T → Type</code><span class=\"sep\"></span><code class=\"docstring\">The inner product space for the twist `ξ`. </code>",
+ "1000186": "<code>New.TwistedLattice V T</code>",
+ "1000185":
+ "<code>NormedAddCommGroup.{u_4} (E : Type u_4) : Type u_4</code><span class=\"sep\"></span><code class=\"docstring\">A normed group is an additive group endowed with a norm for which `dist x y = ‖-x + y‖` defines\na metric space structure. </code>",
+ "1000184": "<code>T</code>",
+ "1000183": "<code>(ξ : T) → NormedAddCommGroup (self.Space ξ)</code>",
+ "1000182": "<code>Type</code>",
+ "1000181":
+ "<code>T → Type</code><span class=\"sep\"></span><code class=\"docstring\">The inner product space for the twist `ξ`. </code>",
+ "1000180":
+ "<code>DirichletCharacter.LFunction {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ) : ℂ</code><span class=\"sep\"></span><code class=\"docstring\">The unique meromorphic function `ℂ → ℂ` which agrees with `∑' n : ℕ, χ n / n ^ s` wherever the\nlatter is convergent. This is constructed as a linear combination of Hurwitz zeta functions.\n\nNote that this is not the same as `LSeries χ`: they agree in the convergence range, but\n`LSeries χ s` is defined to be `0` if `re s ≤ 1`.\n</code>",
+ "1000179":
+ "<code>Complex.re (self : ℂ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The real part of a complex number. </code>",
+ "1000178": "<code>β &lt; ρ.re</code>",
+ "1000177":
+ "<code>Ne.{u} {α : Sort u} (a b : α) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">`a ≠ b`, or `Ne a b` is defined as `¬ (a = b)` or `a = b → False`,\nand asserts that `a` and `b` are not equal.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `≠` in identifiers is `ne`.</code>",
+ "1000176": "<code>ρ ≠ 1</code>",
+ "1000175": "<code>ℂ</code>",
+ "1000174":
+ "<code>DirichletCharacter.{u_1} (R : Type u_1) [CommMonoidWithZero R] (n : ℕ) : Type u_1</code><span class=\"sep\"></span><code class=\"docstring\">The type of Dirichlet characters of level `n`. </code>",
+ "1000173": "<code>DirichletCharacter ℂ q₀</code>",
+ "1000172":
+ "<code>Filter.atTop.{u_2} {α : Type u_2} [Preorder α] : Filter α</code><span class=\"sep\"></span><code class=\"docstring\">`atTop` is the filter representing the limit `→ ∞` on an ordered set.\nIt is generated by the collection of up-sets `{b | a ≤ b}`.\n(The preorder need not have a top element for this to be well defined,\nand indeed is trivial when a top element `x` exists, i.e., it coincides with `pure x`.) </code>",
+ "1000171":
+ "<code>Filter.Eventually.{u_1} {α : Type u_1} (p : α → Prop) (f : Filter α) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">`f.Eventually p` or `∀ᶠ x in f, p x` mean that `{x | p x} ∈ f`. E.g., `∀ᶠ x in atTop, p x`\nmeans that `p` holds true for sufficiently large `x`. </code>",
+ "1000170":
+ "<code>Nat.Primes : Type</code><span class=\"sep\"></span><code class=\"docstring\">The type of prime numbers </code>",
+ "1000169": "<code>Nat.Primes</code>",
+ "1000168":
+ "<code>∀ (d : Nat.Primes), ↑d ≡ d₀ [MOD q₀] → ∀ᶠ (x : ℝ) in Filter.atTop, New.primeRemainder (↑d) q₀ x ≤ x ^ (β - 1)</code>",
+ "1000167": "<code>1 / 2 &lt; β</code>",
+ "1000166":
+ "<code>Nat.Coprime (m n : ℕ) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">`m` and `n` are coprime, or relatively prime, if their `gcd` is 1. </code>",
+ "1000165": "<code>d₀.Coprime q₀</code>",
+ "1000164":
+ "<code>HMod.hMod.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HMod α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a % b` computes the remainder upon dividing `a` by `b`.\nThe meaning of this notation is type-dependent.\n* For `Nat` and `Int` it satisfies `a % b + b * (a / b) = a`,\n  and `a % 0` is defined to be `a`. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `%` in identifiers is `mod`.</code>",
+ "1000163": "<code>d₀ % 8 = 7</code>",
+ "1000162": "<code>8 ∣ q₀</code>",
+ "1000161":
+ "<code>NeZero.{u_1} {R : Type u_1} [Zero R] (n : R) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">A type-class version of `n ≠ 0`.  </code>",
+ "1000160":
+ "<code>New.LFunction_ne_zero_of_primeRemainder_le {q₀ : ℕ} [NeZero q₀] (hq₀ : 8 ∣ q₀) {d₀ : ℕ} (hd₀_mod : d₀ % 8 = 7)\n  (hd₀_cop : d₀.Coprime q₀) {β : ℝ} (hβ : 1 / 2 &lt; β)\n  (h_bound :\n    ∀ (d : Nat.Primes), ↑d ≡ d₀ [MOD q₀] → ∀ᶠ (x : ℝ) in Filter.atTop, New.primeRemainder (↑d) q₀ x ≤ x ^ (β - 1))\n  (ψ : DirichletCharacter ℂ q₀) {ρ : ℂ} (hρ_ne : ρ ≠ 1) (hρ_re : β &lt; ρ.re) : DirichletCharacter.LFunction ψ ρ ≠ 0</code><span class=\"sep\"></span><code class=\"docstring\">**One-sided criterion.** Let `q₀` be a positive multiple of `8`, let `d₀ ≡ 7` mod `8` be prime\nto `q₀`, and let `β &gt; 1/2`. Suppose that for each prime `d ≡ d₀` mod `q₀` the remainder\n`primeRemainder d q₀ x = ∑_{n ≤ x} λ(n) (1/n - 1/x) - log x / φ(q₀) - c` is at most `x ^ (β - 1)`\nfor all large `x`; here `λ(n) = Λ(n) (1 - (n/d))` for `n ≡ 1` mod `q₀` and `0` otherwise, and `c` is\nthe constant for which the remainder tends to `0`. Then `L(ρ, ψ) ≠ 0` for every character `ψ` modulo\n`q₀` and every `ρ ≠ 1` with `re ρ &gt; β`. </code>",
+ "1000159":
+ "<code>New.Data.MFoldTwist {P : New.Parameters} (D : New.Data P) : Type</code><span class=\"sep\"></span><code class=\"docstring\">An m-fold twist: a twist ϑ whose tame part has `tamePart w ^ n ≠ 1` for all w in Q and\n1 ≤ n ≤ m. </code>",
+ "1000158":
+ "<code>New.TwistedLattice (V T : Type) [AddCommGroup V] [Module ℂ V] [One T] : Type 1</code><span class=\"sep\"></span><code class=\"docstring\">A twisted lattice on `V`, with twists `ξ : T` and trivial twist `1`: linear maps `Θ_ξ` to inner\nproduct spaces, in each of them a module of vectors integral at `ι`, such that, if `ξ` is allowed at\nthe prime of `ι`, products of vectors integral at `ῑ` with vectors integral at `ι` are integral at\n`ι`, and coordinates for the trivial twist in which the inner product has a rational matrix. </code>",
+ "1000157":
+ "<code>Top.top.{u_1} {α : Type u_1} [self : Top α] : α</code><span class=\"sep\"></span><code class=\"docstring\">The top (`⊤`, `\\top`) element \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `⊤` in identifiers is `top`.</code>",
+ "1000156":
+ "<code>New.Data.totalRemainder {P : New.Parameters} (D : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The total remainder `rem = ∑ (s_fin(a, τ) - s_main)`, summed over the `a`-places `τ`; `s_fin` is\n`D.primeSum` and `s_main` is `D.mainPrimeSum`. </code>",
+ "1000155":
+ "<code>New.LevelPlaces.LevelForm.normSqAt {E n : Type} [Field E] [New.CMType E] [Fintype n] [DecidableEq n]\n  {S : New.LevelPlaces E} {H : Subgroup ((i : S.ChosenIndex ⊕ S.TwistIndex) → GL n (New.ResField (S.placeAt i)))}\n  {χ : ↥H →* ℂ} {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : NumberField.InfinitePlace E → ℤ}\n  (φ : S.LevelForm H χ κ e) (σ : ℂ ≃+* ℂ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">For σ ∈ Aut ℂ, the number ‖φ‖²_σ: the class sum of the squared Gram norms of the vectors\nσ(φ(g)). </code>",
+ "1000154":
+ "<code>New.Data.Θ {P : New.Parameters} (D : New.Data P) (ϑ : D.MFoldTwist) :\n  ↥D.targetForms →ₗ[ℂ]\n    (D.levelPlaces ϑ.toTameChar).LevelForm (New.Data.lastResidueLevel ϑ.toTameChar)\n      (New.Data.lastLevelChar ϑ.toTameChar) D.columnsY (D.lastEntry D.m)</code><span class=\"sep\"></span><code class=\"docstring\">The map ι_ϑ (`New.Data.lowerChainAtLevel`) restricted to the target forms, that is to the good\nforms on Y₀. It takes values in the algebraic forms on Y_m whose weight has `columnsY` columns of\neach height and last entry `lastEntry m`, and whose level is given by `lastResidueLevel` (trivial at\nthe chosen places, block upper triangular at the places of the twist) with the character\n`lastLevelChar` made of the tame characters of the lifts on the diagonal blocks. </code>",
+ "1000153":
+ "<code>RingEquiv.{u_7, u_8} (R : Type u_7) (S : Type u_8) [Mul R] [Mul S] [Add R] [Add S] : Type (max u_7 u_8)</code><span class=\"sep\"></span><code class=\"docstring\">An equivalence between two (non-unital non-associative semi)rings that preserves the\nalgebraic structure. </code>",
+ "1000152": "<code>ℂ ≃+* ℂ</code>",
+ "1000151": "<code>↥D.ramifiedSourceForms</code>",
+ "1000150":
+ "<code>Set.ofPred.{u} {α : Type u} (p : α → Prop) : Set α</code><span class=\"sep\"></span><code class=\"docstring\">Turn a predicate `p : α → Prop` into a set, also written as `{x | p x}` </code>",
+ "1000149":
+ "<code>Submodule.span.{u_1, u_2} (R : Type u_1) {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M] (s : Set M) :\n  Submodule R M</code><span class=\"sep\"></span><code class=\"docstring\">The span of a set `s ⊆ M` is the smallest submodule of M that contains `s`. </code>",
+ "1000148":
+ "<code>New.Data.span_short_integralRamified_eq_top {P : New.Parameters} (D : New.Data P) :\n  Submodule.span ℂ\n      {φ |\n        φ ∈ D.integralRamified ∧\n          ∀ (s : D.chosenGL) (σ : ℂ ≃+* ℂ),\n            ((D.Θ 1) ((D.normalizedPoincare s) φ)).normSqAt σ ≤\n              Real.exp (D.mainAmount - ↑D.m * D.totalRemainder + ↑D.f * ↑D.a * D.logB ^ 4)} =\n    ⊤</code><span class=\"sep\"></span><code class=\"docstring\">**Theorem A (a).** The source is spanned by the forms `φ` that are integral at every prime `l`\nand `l`-adic place of `ℂ` and satisfy `‖Θ₁ s 𝔭 φ‖_σ² ≤ exp (main - m rem + f a log⁴ b)` for all `s`\nin the finite group `D.chosenGL` and all automorphisms `σ` of `ℂ`. Here\n`s 𝔭 = D.normalizedPoincare s` maps the source to the target, `Θ₁ = D.Θ 1` is the chain of `m = D.m`\nlifts for the trivial twist, and `‖·‖_σ²` is the squared norm of the conjugate form. In the bound:\n* `main = D.mainAmount` is `m k ∑_τ (s_∞(κ(τ)) - s_fin(κ(τ), τ))`, summed over all infinite places\n  `τ`, where `k = D.k` is the rank of the source, `κ` the weight, `s_∞ = D.jetSize` the size of a\n  derivative of given order and `s_fin = D.primeSum` the prime sum for its divisibility;\n* `rem = D.totalRemainder` is `∑ (s_fin(a, τ) - s_main)`, summed over the `a`-places `τ`, with the\n  main part `s_main = D.mainPrimeSum`;\n* `f = D.f` is the number of infinite places, `a = D.a` is the long order `x b`, and\n  `log b = D.logB` is the logarithm of the weight `b`. </code>",
+ "1000147":
+ "<code>New.Data.x₁ {P : New.Parameters} (D : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The second cut-off `x₁`, as a real number. </code>",
+ "1000146":
+ "<code>abs.{u_1} {α : Type u_1} [Lattice α] [AddGroup α] (a : α) : α</code><span class=\"sep\"></span><code class=\"docstring\">`abs a`, denoted `|a|`, is the absolute value of `a` </code>",
+ "1000145":
+ "<code>Nat.totient (n : ℕ) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">Euler's totient function. This counts the number of naturals strictly less than `n` which are\ncoprime with `n`. </code>",
+ "1000144":
+ "<code>New.Data.x {P : New.Parameters} (D : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The length `x` of the prime sum, as a real number. </code>",
+ "1000143":
+ "<code>New.Parameters.q₀ (self : New.Parameters) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The modulus `q₀`. </code>",
+ "1000142":
+ "<code>New.Parameters.d (self : New.Parameters) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The prime `d` with `K = ℚ(√-d)`. </code>",
+ "1000141":
+ "<code>New.primeRemainder (d : ℕ) [Fact (Nat.Prime d)] (q : ℕ) [NeZero q] (x : ℝ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The remainder `R_q(x) = ∑_{n ≤ x} λ(n) (1/n - 1/x) - log x / φ(q) - c_q`, with\n`λ = lambdaKResidueClass d q` and `c_q = re G_q(1)`, `G_q = logDerivMean d q`; see\n`primeRemainder_eq_sum_posPart`. For odd `d` prime to `q` this is the constant for which\n`R_q(x) → 0` as `x → ∞`, as `tendsto_primeRemainder` in `New.Reduction.Zeros.PrimeNumberTheorem`\nproves. </code>",
+ "1000140":
+ "<code>New.Data.primeRemainder_le {P : New.Parameters} (D : New.Data P) :\n  New.primeRemainder P.d P.q₀ D.x ≤\n    ↑P.q₀.totient * D.logB ^ 6 / ↑D.m + |New.primeRemainder P.d P.q₀ D.x₁| + D.logB * |New.primeRemainder P.d 1 D.x₁|</code><span class=\"sep\"></span><code class=\"docstring\">Let `q₀ = P.q₀` and `d = P.d` be the modulus and the prime of the parameters `P`. Let\n`R_q(y) = primeRemainder d q y = ∑_{n ≤ y} λ(n) (1/n - 1/y) - log y / φ(q) - c_q`. Admissible data\n`D` for `P` include scales `x = D.x`, `x₁ = D.x₁` and `b` (`D.logB = log b`) with\n`(log b) ^ 100 ≤ x`, `x ^ 10⁶ ≤ x₁`, `x₁ ^ 10⁶ ≤ b` and `log log b ≥ 10¹² P.constantBound`, and an\ninteger `m = D.m` in `[√x, 2 √x]`. Then `R_{q₀}(x) ≤ φ(q₀) log⁶ b / m + |R_{q₀}(x₁)| + log\nb · |R₁(x₁)|`. </code>",
+ "1000139":
+ "<code>New.Data.a {P : New.Parameters} (D : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The number `a = x b`, called the long order; the sum `D.primeSum` runs over `1 ≤ ν ≤ a`. </code>",
+ "1000138":
+ "<code>New.Data.f {P : New.Parameters} (D : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The number `f` of infinite places of `E`. </code>",
+ "1000137":
+ "<code>New.Data.mainAmount {P : New.Parameters} (D : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The main amount `m k ∑_τ (s_∞(κ(τ)) - s_fin(κ(τ), τ))`, that is, `m k` times the direction\namount. Here `m = D.m` is the number of theta lifts in each chain; the source has rank\n`k = D.k = r + 1 - m` and the target has rank `r = D.r`. </code>",
+ "1000136":
+ "<code>New.TwistedLattice.CovolumeLe {V T S : Type} [AddCommGroup V] [Module ℂ V] [One T] (L : New.TwistedLattice V T)\n  [Fintype S] [DecidableEq S] (y : S → V) (c : ℝ) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">The family `y` has covolume at most `c`: for every automorphism `σ` of `ℂ` the determinant of\nthe products `⟨σ Θ₁ y_i, σ Θ₁ y_k⟩`, taken by the rational Gram matrix on the coordinate vectors\n`L.conjCoord σ (y i)`, has absolute value at most `exp c`. </code>",
+ "1000135": "<code>D.targetLattice.CovolumeLe y c</code>",
+ "1000134": "<code>D.targetLattice.IndexLe y δ</code>",
+ "1000133": "<code>(1 - 4 / D.b ^ 2) * ↑D.targetDim ≤ ↑n</code>",
+ "1000132":
+ "<code>LinearIndependent.{u', u_2, u_4} {ι : Type u'} (R : Type u_2) {M : Type u_4} (v : ι → M) [Semiring R] [AddCommMonoid M]\n  [Module R M] : Prop</code><span class=\"sep\"></span><code class=\"docstring\">`LinearIndependent R v` states the family of vectors `v` is linearly independent over `R`. </code>",
+ "1000131": "<code>LinearIndependent ℂ y</code>",
+ "1000130": "<code>ℝ</code>",
+ "1000129":
+ "<code>New.Data.integral_forms_long {P : New.Parameters} {D : New.Data P} {n : ℕ} {y : Fin n → ↥D.targetForms} {δ c : ℝ}\n  (hy : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * ↑D.targetDim ≤ ↑n) (hδ : D.targetLattice.IndexLe y δ)\n  (hc : D.targetLattice.CovolumeLe y c) : ↑D.targetDim * (D.mainAmount - 3 * (↑D.f * ↑D.a * D.logB ^ 4)) ≤ c + 2 * δ</code><span class=\"sep\"></span><code class=\"docstring\">**Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with\n`n ≥ (1 - 4 / b²) d`. Suppose that `y` has index at most `δ`: there are `δ_l ≥ 0` with\n`∑ δ_l log l ≤ δ` such that for each `ι` an `ι`-integral matrix, with determinant of valuation at\nmost `δ_l`, takes `y` to forms integral at `ι`. Suppose that `y` has covolume at most `c`: the Gram\ndeterminant of every conjugate of the untwisted lift `D.Θ 1 y` is at most `exp c` in absolute value.\nThen `c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)`. </code>",
+ "1000128":
+ "<code>New.Data.errorUnit {P : New.Parameters} (D : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The unit of loss `f a log³ b`, with `f` the number of infinite places and `a = x b`. </code>",
+ "1000127":
+ "<code>New.TwistedLattice.IndexLe {V T : Type} [AddCommGroup V] [Module ℂ V] [One T] (L : New.TwistedLattice V T) {S : Type}\n  [Fintype S] [DecidableEq S] (y : S → V) (δ : ℝ) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">The family `y` has index at most `δ`: there are numbers `δ_l = e l ≥ 0` with `∑ δ_l log l ≤ δ`,\nthe sum taken over primes, such that for every `ι ∣ l` some matrix over `𝒪_ι` carries the family\ninto the vectors integral at `ι` with loss `δ_l`. The matrix does not depend on the twist. </code>",
+ "1000126":
+ "<code>New.Data.targetLattice {P : New.Parameters} (D : New.Data P) : New.TwistedLattice (↥D.targetForms) D.MFoldTwist</code><span class=\"sep\"></span><code class=\"docstring\">The target forms `D.targetForms` as a twisted lattice. Its twists are the `m`-fold twists `ϑ`:\ntwists whose tame part `ψ` has `ψ_w^n ≠ 1` for `1 ≤ n ≤ m` and `w` in its modulus, a finite set `Q`\nof places. The map at `ϑ` is the chain of lifts `Θ_ϑ` to the forms on `Y_m` with the level and\ncharacter of `ϑ` and the weight given by the column counts `D.columnsY` and the last entries\n`D.lastEntry D.m`. The lattice at `ι` consists of the forms integral at `ι`, and `ϑ` is allowed at\n`l` if the norm `ϑ.normQ` of its modulus is prime to `l`. The coordinates of a form for the\ntrivial twist are those of its values at representatives of the classes, in the standard basis of\nthe Weyl module. </code>",
+ "1000125":
+ "<code>New.Data.integralRamified {P : New.Parameters} (D : New.Data P) : Set ↥D.ramifiedSourceForms</code><span class=\"sep\"></span><code class=\"docstring\">The ramified source forms that are integral at every `ι`, where `ι` runs over the pairs of a\nprime `l` and an `l`-adic place of `ℂ` (`PrimePadicIso`). </code>",
+ "1000124":
+ "<code>Set.image.{u, v} {α : Type u} {β : Type v} (f : α → β) (s : Set α) : Set β</code><span class=\"sep\"></span><code class=\"docstring\">The image of `s : Set α` by `f : α → β`, written `f '' s`, is the set of `b : β` such that\n`f a = b` for some `a ∈ s`. </code>",
+ "1000123": "<code>Fin n</code>",
+ "1000122":
+ "<code>∀ (i : Fin n), ∃ s ∈ t, y i ∈ ⇑(D.normalizedPoincare s) '' D.integralRamified</code>",
+ "1000121":
+ "<code>New.Data.targetForms {P : New.Parameters} (D : New.Data P) : Submodule ℂ ↥(D.principalForms (D.spaceY 0))</code><span class=\"sep\"></span><code class=\"docstring\">The target forms: the good forms (`New.Data.goodForms`) on the space Y₀. </code>",
+ "1000120": "<code>Fin n → ↥D.targetForms</code>",
+ "1000119":
+ "<code>New.Data.chosenGL {P : New.Parameters} (D : New.Data P) : Type</code><span class=\"sep\"></span><code class=\"docstring\">The finite group 𝖦 = ∏ GL_r(𝔽_w), over the chosen places w (`New.Data.ChosenPlace`) above the\ntwo level primes p₀ and p₁ (`D.levelPrime`), where 𝔽_w is the residue field at w and the r rows are\nindexed by `New.Data.RowIndex`. </code>",
+ "1000118":
+ "<code>New.Data.indexLe_normalizedPoincare {P : New.Parameters} (D : New.Data P) (t : Finset D.chosenGL) {n : ℕ}\n  {y : Fin n → ↥D.targetForms} (hy : ∀ (i : Fin n), ∃ s ∈ t, y i ∈ ⇑(D.normalizedPoincare s) '' D.integralRamified) :\n  D.targetLattice.IndexLe y (↑t.card * ↑(Module.finrank ℂ ↥D.ramifiedSourceForms) * (2 * D.errorUnit))</code><span class=\"sep\"></span><code class=\"docstring\">**Theorem A (b).** A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with\n`s` in a set `t` of translates and `φ` in the source `src = D.ramifiedSourceForms` integral at every\n`ι`, has logarithmic index at most `δ = #t · dim src · 2 f a log³ b` in the target lattice. </code>",
+ "1000117":
+ "<code>LinearMap.range.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]\n  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂}\n  [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : Submodule R₂ M₂</code><span class=\"sep\"></span><code class=\"docstring\">The range of a linear map `f : M → M₂` is a submodule of `M₂`.\nSee Note [range copy pattern]. </code>",
+ "1000116":
+ "<code>New.Data.normalizedPoincare {P : New.Parameters} (D : New.Data P) (s : D.chosenGL) :\n  ↥D.ramifiedSourceForms →ₗ[ℂ] ↥D.targetForms</code><span class=\"sep\"></span><code class=\"docstring\">The map `φ ↦ c_B y`, with `y = #Ḡ · e₀ s c_ss⁻¹ 𝒫 φ`. It is the translate `s 𝔭` of\n`𝔭 = c_B c_ss⁻¹ #Ḡ · e₀ 𝒫` (`coe_normalizedPoincare`). </code>",
+ "1000115": "<code>D.chosenGL</code>",
+ "1000114":
+ "<code>New.Data.b {P : New.Parameters} (D : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The weight `b` at the `b`-places, as a real number. </code>",
+ "1000113":
+ "<code>New.Data.ramifiedSourceForms {P : New.Parameters} (D : New.Data P) : Submodule ℂ ↥D.SourceForm</code><span class=\"sep\"></span><code class=\"docstring\">The ramified source forms: those for which, at each `w ∣ π`, the translates by the powers\n`z_w ^ i`, `0 ≤ i &lt; N - 1`, of the chosen scaling `z_w = D.scalingGenerator w` have sum `0`. </code>",
+ "1000112":
+ "<code>Complex : Type</code><span class=\"sep\"></span><code class=\"docstring\">Complex numbers consist of two `Real`s: a real part `re` and an imaginary part `im`. </code>",
+ "1000111":
+ "<code>Module.finrank.{u_1, u_2} (R : Type u_1) (M : Type u_2) [Semiring R] [AddCommMonoid M] [Module R M] : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The rank of a module as a natural number.\n\nFor a finite-dimensional vector space `V` over a field `k`, `Module.finrank k V` is equal to\nthe dimension of `V` over `k`.\n\nFor a general module `M` over a ring `R`, `Module.finrank R M` is defined to be the supremum of the\ncardinalities of the `R`-linearly independent subsets of `M`, if this supremum is finite. It is\ndefined by convention to be `0` if this supremum is infinite. See `Module.rank` for a\ncardinal-valued version where infinite rank modules have rank an infinite cardinal.\n\nNote that if `R` is not a field then there can exist modules `M` with `¬(Module.Finite R M)` but\n`finrank R M ≠ 0`. For example `ℚ` has `finrank` equal to `1` over `ℤ`, because the nonempty\n`ℤ`-linearly independent subsets of `ℚ` are precisely the nonzero singletons. </code>",
+ "1000110": "<code>Finset D.chosenGL</code>",
+ "1000109":
+ "<code>New.Data.targetDim {P : New.Parameters} (D : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The complex dimension of the space of target forms (`New.Data.targetForms`), the good forms on\nY₀. </code>",
+ "1000108":
+ "<code>LT.lt.{u} {α : Type u} [self : LT α] : α → α → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The less-than relation: `x &lt; y` \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `&lt;` in identifiers is `lt`.</code>",
+ "1000107":
+ "<code>New.Data.enough_forms {P : New.Parameters} (D : New.Data P) :\n  0 &lt; D.targetDim ∧\n    ∃ t,\n      ↑t.card * ↑(Module.finrank ℂ ↥D.ramifiedSourceForms) ≤ 5 * ↑D.targetDim * Real.log (1 + 2 * D.b ^ 2) ∧\n        (1 - 4 / D.b ^ 2) * ↑D.targetDim ≤ ↑(Module.finrank ℂ ↥(⨆ s ∈ t, (D.normalizedPoincare s).range))</code><span class=\"sep\"></span><code class=\"docstring\">**Theorem B**, the bound on the dimension spanned by few translates. The target has dimension\n`d_T = D.targetDim ≥ 1`, and there is a set `t` of elements of the finite group `D.chosenGL` with\n`#t · dim src ≤ 5 d_T log (1 + 2 b²)` such that the spaces `s 𝔭 src`, `s ∈ t`, span at least\n`(1 - 4 / b²) d_T` dimensions. Here `b = D.b = exp D.logB` is the weight at the `b`-places, `src`\nis the space of ramified source forms and `s 𝔭` is `D.normalizedPoincare s`. </code>",
+ "1000106":
+ "<code class=\"docstring\">A type universe. `Type ≡ Type 0`, `Type u ≡ Sort (u + 1)`. </code>",
+ "1000105":
+ "<code>New.Parameters : Type</code><span class=\"sep\"></span><code class=\"docstring\">The fixed parameters: a multiple `q₀` of `18480 = 16 · 3 · 5 · 7 · 11` and a prime `d` with\n`d ≡ q₀/2 - 1 mod q₀`. The congruence is stated as: `q₀` divides `2 (d + 1)` but not `d + 1`.\nThe first part forces `q₀ ≠ 0`; as `q₀` is even, it says that `q₀/2` divides `d + 1`, and the\nsecond part says that the quotient is odd. The exponent `ε` of the scales is not a field: it enters\nonly the existence of admissible data (`New.eventually_exists_data`). </code>",
+ "1000104":
+ "<code>New.Data (P : New.Parameters) : Type</code><span class=\"sep\"></span><code class=\"docstring\">The data for the parameters `P`: scales `x`, `x₁`, `b`, the number `m` of lifts, the rank `r`,\nthe exponent `s` of the field `E = P.E s`, a sparse set of `b`-places with the weights that it\ndetermines, and primes `p₀`, `p₁`, `N` with integers of `K` and of `E` whose products with their\nconjugates are `p₀ p₁` and `N`. The scales, `m` and `r` are not fixed: they lie in ranges, `m` and\n`r` are powers of `2` and `3`, and `q₁ x₁` divides `b`. `New.eventually_exists_data` constructs data\nwith explicit `x₁`, `b`, `m`, `r` for every large integer `x`. </code>",
+ "1000103":
+ "<code>New.Data.piN {P : New.Parameters} (self : New.Data P) : NumberField.RingOfIntegers (P.E self.towerExp)</code><span class=\"sep\"></span><code class=\"docstring\">An integer `π_N` of `E` whose product with its complex conjugate is `N`. </code>",
+ "1000102":
+ "<code>self.piN * star self.piN = ↑self.N</code><span class=\"sep\"></span><code class=\"docstring\">`π_N` times its conjugate is `N`. </code>",
+ "1000101":
+ "<code>New.Parameters.E (P : New.Parameters) (s : ℕ) : Type</code><span class=\"sep\"></span><code class=\"docstring\">The field E = K(ζ) obtained from K by adjoining a primitive root of unity ζ of order q₁ = 3^c\n2^s q₀. </code>",
+ "1000100":
+ "<code>NumberField.RingOfIntegers (P.E self.towerExp)</code><span class=\"sep\"></span><code class=\"docstring\">An integer `π_N` of `E` whose product with its complex conjugate is `N`. </code>",
+ "1000099":
+ "<code>Real.sqrt (x : ℝ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The square root of a real number. This returns 0 for negative inputs.\n\nThis has notation `√x`. Note that `√x⁻¹` is parsed as `√(x⁻¹)`. </code>",
+ "1000098":
+ "<code>New.Parameters.logLevelMin (P : New.Parameters) (s m : ℕ) (κ : P.Φ s → ℕ) (M : ℕ) (logB : ℝ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `N₋ = κ̄ ^ m (M rd_E / 2π) ^ (m - 1) b ^ (-15 / 2)`, the lower end of the\nrange for the level. Here `κ̄` is the geometric mean of the weights `κ τ` over the infinite\nplaces `τ` of `E = P.E s`, `rd_E` is the root discriminant of `E`, and `logB = log b`. </code>",
+ "1000097":
+ "<code>Real.log ↑self.N ∈\n  Set.Icc (P.logLevelMin self.towerExp self.m self.weight (self.levelPrime 0 * self.levelPrime 1) self.logB)\n    (P.logLevelMin self.towerExp self.m self.weight (self.levelPrime 0 * self.levelPrime 1) self.logB + √self.logB)</code><span class=\"sep\"></span><code class=\"docstring\">`log N₋ ≤ log N ≤ log N₋ + √(log b)`, with `N₋` as in `New.Parameters.logLevelMin`. </code>",
+ "1000096":
+ "<code>self.N ≡ 1 [MOD P.q₂ self.towerExp ^ 2]</code><span class=\"sep\"></span><code class=\"docstring\">`N ≡ 1` modulo `q₂²`. </code>",
+ "1000095":
+ "<code>New.Data.N {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The level `N`. </code>",
+ "1000094":
+ "<code>Nat.Prime self.N</code><span class=\"sep\"></span><code class=\"docstring\">`N` is prime. </code>",
+ "1000093":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The level `N`. </code>",
+ "1000092":
+ "<code>Star.star.{u} {R : Type u} [self : Star R] : R → R</code><span class=\"sep\"></span><code class=\"docstring\">A star operation (e.g. complex conjugate).\n</code>",
+ "1000091":
+ "<code>New.Data.piMBar {P : New.Parameters} (self : New.Data P) : NumberField.RingOfIntegers ↥P.K</code><span class=\"sep\"></span><code class=\"docstring\">An integer of `K` of norm `M = p₀ p₁`; its conjugate is written `π_M`. </code>",
+ "1000090":
+ "<code>self.piMBar * star self.piMBar = ↑(self.levelPrime 0) * ↑(self.levelPrime 1)</code><span class=\"sep\"></span><code class=\"docstring\">`piMBar` times its conjugate is `p₀ p₁`. </code>",
+ "1000089":
+ "<code>New.Parameters.K (P : New.Parameters) : IntermediateField ℚ ℂ</code><span class=\"sep\"></span><code class=\"docstring\">The imaginary quadratic field K = ℚ(i√d), as a subfield of ℂ. </code>",
+ "1000088":
+ "<code>NumberField.RingOfIntegers.{u_1} (K : Type u_1) [Field K] : Type u_1</code><span class=\"sep\"></span><code class=\"docstring\">The ring of integers (or number ring) corresponding to a number field\nis the integral closure of ℤ in the number field.\n\nThis is defined as its own type, rather than a `Subalgebra`, for performance reasons:\nlooking for instances of the form `SMul (RingOfIntegers _) (RingOfIntegers _)` makes\nmuch more effective use of the discrimination tree than instances of the form\n`SMul (Subtype _) (Subtype _)`.\nThe drawback is we have to copy over instances manually.\n</code>",
+ "1000087":
+ "<code>NumberField.RingOfIntegers ↥P.K</code><span class=\"sep\"></span><code class=\"docstring\">An integer of `K` of norm `M = p₀ p₁`; its conjugate is written `π_M`. </code>",
+ "1000086":
+ "<code>∀ (i : Fin 2), ↑(self.levelPrime i) ∈ Set.Icc (Real.exp self.logB ^ 10) (Real.exp self.logB ^ 11)</code><span class=\"sep\"></span><code class=\"docstring\">`p₀` and `p₁` lie in `[b¹⁰, b¹¹]`. </code>",
+ "1000085":
+ "<code>Function.Injective.{u_1, u_2} {α : Sort u_1} {β : Sort u_2} (f : α → β) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">A function `f : α → β` is called injective if `f x = f y` implies `x = y`. </code>",
+ "1000084":
+ "<code>Function.Injective self.levelPrime</code><span class=\"sep\"></span><code class=\"docstring\">`p₀ ≠ p₁`. </code>",
+ "1000083":
+ "<code>New.Parameters.q₂ (P : New.Parameters) (s : ℕ) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The number `q₂ = (q₀ d) ^ (s + 6)`, a multiple of `q₁ d`; the three primes of the data are `≡ 1`\nmodulo its square. </code>",
+ "1000082":
+ "<code>Nat.ModEq (n a b : ℕ) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">Modular equality. `n.ModEq a b`, or `a ≡ b [MOD n]`, means that `a % n = b % n`. </code>",
+ "1000081":
+ "<code>∀ (i : Fin 2), self.levelPrime i ≡ 1 [MOD P.q₂ self.towerExp ^ 2]</code><span class=\"sep\"></span><code class=\"docstring\">`p₀, p₁ ≡ 1` modulo `q₂²`, with `q₂ = P.q₂ s`. </code>",
+ "1000080":
+ "<code>New.Data.levelPrime {P : New.Parameters} (self : New.Data P) : Fin 2 → ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The two primes `p₀`, `p₁` of the principal level. </code>",
+ "1000079":
+ "<code>Nat.Prime (p : ℕ) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">`Nat.Prime p` means that `p` is a prime number, that is, a natural number\nat least 2 whose only divisors are `p` and `1`.\nThe theorem `Nat.prime_def` witnesses this description of a prime number. </code>",
+ "1000078": "<code>Fin 2</code>",
+ "1000077":
+ "<code>∀ (i : Fin 2), Nat.Prime (self.levelPrime i)</code><span class=\"sep\"></span><code class=\"docstring\">`p₀` and `p₁` are prime. </code>",
+ "1000076":
+ "<code>Fin (n : ℕ) : Type</code><span class=\"sep\"></span><code class=\"docstring\">Natural numbers less than some upper bound.\n\nIn particular, a `Fin n` is a natural number `i` with the constraint that `i &lt; n`. It is the\ncanonical type with `n` elements.\n</code>",
+ "1000075":
+ "<code>Fin 2 → ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The two primes `p₀`, `p₁` of the principal level. </code>",
+ "1000074":
+ "<code>ite.{u} {α : Sort u} (c : Prop) [h : Decidable c] (t e : α) : α</code><span class=\"sep\"></span><code class=\"docstring\">`if c then t else e` is notation for `ite c t e`, \"if-then-else\", which decides to\nreturn `t` or `e` depending on whether `c` is true or false. The explicit argument\n`c : Prop` does not have any actual computational content, but there is an additional\n`[Decidable c]` argument synthesized by typeclass inference which actually\ndetermines how to evaluate `c` to true or false. Write `if h : c then t else e`\ninstead for a \"dependent if-then-else\" `dite`, which allows `t`/`e` to use the fact\nthat `c` is true/false.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `if c then t else e` in identifiers is `ite` (use `left` for `t` and `right` for `e`).</code>",
+ "1000073":
+ "<code>New.Data.weight {P : New.Parameters} (self : New.Data P) : P.Φ self.towerExp → ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The weight `κ(τ)` of a place. </code>",
+ "1000072":
+ "<code>∀ (τ : P.Φ self.towerExp), self.weight τ = if τ ∈ self.bPlaces then self.natB else self.natX * self.natB / self.natX₁</code><span class=\"sep\"></span><code class=\"docstring\">The weight is `b = a / x` at the `b`-places and `a / x₁` elsewhere, where `a = x b`. </code>",
+ "1000071":
+ "<code>P.Φ self.towerExp → ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The weight `κ(τ)` of a place. </code>",
+ "1000070":
+ "<code>HSub.hSub.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HSub α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a - b` computes the difference of `a` and `b`.\nThe meaning of this notation is type-dependent.\n* For natural numbers, this operator saturates at 0: `a - b = 0` when `a ≤ b`. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `-` in identifiers is `sub` (when used as a binary operator).</code>",
+ "1000069":
+ "<code>New.Parameters.IsSparse (P : New.Parameters) (s L : ℕ) (T : Finset (P.Φ s)) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">A set `T` of infinite places of `P.E s`, viewed in `(ℤ/q₁)ˣ` with `q₁ = P.q₁ s`, is sparse for\nthe primes up to `L` if for all primes `ℓ ≤ L` and integers `0 &lt; i &lt; j &lt; l₀ s` there are no places\n`σ, τ, ρ` in `T`, distinct or not, with `τ / σ ≡ ± ℓ ^ i` and `ρ / σ ≡ ± ℓ ^ j` modulo the part of\n`q₁` prime to `ℓ`. The two signs are independent. </code>",
+ "1000068":
+ "<code>P.IsSparse self.towerExp ((self.r + 1 - self.m) * (5 * self.r)) self.bPlaces</code><span class=\"sep\"></span><code class=\"docstring\">The `b`-places are sparse for the primes up to `k t`, where `k = r + 1 - m` and `t = 5 r`. </code>",
+ "1000067":
+ "<code>Finset.card.{u_1} {α : Type u_1} (s : Finset α) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">`s.card` is the number of elements of `s`, aka its cardinality.\n\nThe notation `#s` can be accessed in the `Finset` locale. </code>",
+ "1000066":
+ "<code>New.towerDeg (s : ℕ) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The ratio `q₁ / q₀ = 3 l₀ 2 ^ s`; see `towerDeg_eq`. </code>",
+ "1000065":
+ "<code>↑(New.towerDeg self.towerExp) ≤ ↑self.bPlaces.card * self.logB</code><span class=\"sep\"></span><code class=\"docstring\">There are at least `towerDeg s / log b` of them; `towerDeg s` is the number of places `≡ 1`\nmodulo `q₀`. </code>",
+ "1000064":
+ "<code>New.Parameters.placeClass (P : New.Parameters) {s m : ℕ} (d : m ∣ P.q₁ s) : P.Φ s →* (ZMod m)ˣ</code><span class=\"sep\"></span><code class=\"docstring\">For a divisor m of q₁, the homomorphism from the group of infinite places of E, identified with\n(ℤ/q₁)^×, to (ℤ/m)^× given by reduction modulo m. </code>",
+ "1000063":
+ "<code>New.Data.bPlaces {P : New.Parameters} (self : New.Data P) : Finset (P.Φ self.towerExp)</code><span class=\"sep\"></span><code class=\"docstring\">The set `Φ_b` of `b`-places. </code>",
+ "1000062": "<code>P.Φ self.towerExp</code>",
+ "1000061":
+ "<code>∀ σ ∈ self.bPlaces, (P.placeClass ⋯) σ = -1</code><span class=\"sep\"></span><code class=\"docstring\">The `b`-places are `≡ -1` modulo `q₀`. </code>",
+ "1000060":
+ "<code>New.Parameters.Φ (P : New.Parameters) (s : ℕ) : Type</code><span class=\"sep\"></span><code class=\"docstring\">The infinite places of the field E = K(ζ) at level s; they carry the group structure of\nGal(E/K) (`New.Parameters.galOfPlace`). </code>",
+ "1000059":
+ "<code>Finset.{u_3} (α : Type u_3) : Type u_3</code><span class=\"sep\"></span><code class=\"docstring\">`Finset α` is the type of finite sets of elements of `α`. It is implemented\nas a multiset (a list up to permutation) which has no duplicate elements. </code>",
+ "1000058":
+ "<code>Finset (P.Φ self.towerExp)</code><span class=\"sep\"></span><code class=\"docstring\">The set `Φ_b` of `b`-places. </code>",
+ "1000057":
+ "<code>Dvd.dvd.{u_1} {α : Type u_1} [self : Dvd α] : α → α → Prop</code><span class=\"sep\"></span><code class=\"docstring\">Divisibility. `a ∣ b` (typed as `\\|`) means that there is some `c` such that `b = a * c`. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `∣` in identifiers is `dvd`.</code>",
+ "1000056":
+ "<code>New.Parameters.q₁ (P : New.Parameters) (s : ℕ) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The order `q₁ = q₀ * towerDeg s` of the root of unity `ζ` that generates `E` over `K`. </code>",
+ "1000055":
+ "<code>P.q₁ self.towerExp * self.natX₁ ∣ self.natB</code><span class=\"sep\"></span><code class=\"docstring\">`b` is a multiple of `q₁ x₁`. </code>",
+ "1000054":
+ "<code>↑self.towerExp ≤ 32 * self.logX</code><span class=\"sep\"></span><code class=\"docstring\">`s ≤ 32 log x`. </code>",
+ "1000053":
+ "<code>∃ e, self.r = 3 ^ (e + 1)</code><span class=\"sep\"></span><code class=\"docstring\">`r` is a power of `3` with positive exponent. </code>",
+ "1000052":
+ "<code>New.Data.towerExp {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The exponent `s` with `2 ^ s = m ^ 22`; the field is `P.E s`. </code>",
+ "1000051":
+ "<code>And (a b : Prop) : Prop</code><span class=\"sep\"></span><code class=\"docstring\">`And a b`, or `a ∧ b`, is the conjunction of propositions. It can be\nconstructed and destructed like a pair: if `ha : a` and `hb : b` then\n`⟨ha, hb⟩ : a ∧ b`, and if `h : a ∧ b` then `h.left : a` and `h.right : b`.\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `∧` in identifiers is `and`.</code>",
+ "1000050":
+ "<code>HAdd.hAdd.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HAdd α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a + b` computes the sum of `a` and `b`.\nThe meaning of this notation is type-dependent. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `+` in identifiers is `add`.</code>",
+ "1000049":
+ "<code>HPow.hPow.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HPow α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a ^ b` computes `a` to the power of `b`.\nThe meaning of this notation is type-dependent. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `^` in identifiers is `pow`.</code>",
+ "1000048": "<code>ℕ</code>",
+ "1000047":
+ "<code>∃ e, self.m = 2 ^ (e + 1) ∧ self.towerExp = (e + 1) * 22</code><span class=\"sep\"></span><code class=\"docstring\">`m` is a power of `2` with positive exponent, and `2 ^ s = m ^ 22`. </code>",
+ "1000046":
+ "<code>New.Data.r {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The rank `r` of the target, that is, of the hermitian spaces `New.Data.spaceW` over `E`. </code>",
+ "1000045":
+ "<code>↑self.r ∈ Set.Icc (Real.exp (5 * self.logX)) (3 * Real.exp (5 * self.logX))</code><span class=\"sep\"></span><code class=\"docstring\">`r` lies in `[x⁵, 3 x⁵]`. </code>",
+ "1000044":
+ "<code>HDiv.hDiv.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HDiv α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a / b` computes the result of dividing `a` by `b`.\nThe meaning of this notation is type-dependent.\n* For most types like `Nat`, `Int`, `Rat`, `Real`, `a / 0` is defined to be `0`.\n* For `Nat`, `a / b` rounds downwards.\n* For `Int`, `a / b` rounds downwards if `b` is positive or upwards if `b` is negative.\n  It is implemented as `Int.ediv`, the unique function satisfying\n  `a % b + b * (a / b) = a` and `0 ≤ a % b &lt; natAbs b` for `b ≠ 0`.\n  Other rounding conventions are available using the functions\n  `Int.fdiv` (floor rounding) and `Int.tdiv` (truncation rounding).\n* For `Float`, `a / 0` follows the IEEE 754 semantics for division,\n  usually resulting in `inf` or `nan`. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `/` in identifiers is `div`.</code>",
+ "1000043":
+ "<code>Set.Icc.{u_1} {α : Type u_1} [Preorder α] (a b : α) : Set α</code><span class=\"sep\"></span><code class=\"docstring\">`Icc a b` is the left-closed right-closed interval $[a, b]$. </code>",
+ "1000042":
+ "<code>Membership.mem.{u, v} {α : outParam (Type u)} {γ : Type v} [self : Membership α γ] : γ → α → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The membership relation `a ∈ s : Prop` where `a : α`, `s : γ`. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `∈` in identifiers is `mem`.</code>",
+ "1000041":
+ "<code>New.Data.m {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The number `m` of lifts in the chain. </code>",
+ "1000040":
+ "<code>↑self.m ∈ Set.Icc (Real.exp (self.logX / 2)) (2 * Real.exp (self.logX / 2))</code><span class=\"sep\"></span><code class=\"docstring\">`m` lies in `[√x, 2 √x]`. </code>",
+ "1000039":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The exponent `s` with `2 ^ s = m ^ 22`; the field is `P.E s`. </code>",
+ "1000038":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The rank `r` of the target, that is, of the hermitian spaces `New.Data.spaceW` over `E`. </code>",
+ "1000037":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The number `m` of lifts in the chain. </code>",
+ "1000036":
+ "<code>6 * Real.log self.logX₁ ≤ Real.log self.logB</code><span class=\"sep\"></span><code class=\"docstring\">`(log x₁) ^ 6 ≤ log b`. </code>",
+ "1000035":
+ "<code>1e6 * self.logX₁ ≤ self.logB</code><span class=\"sep\"></span><code class=\"docstring\">`x₁ ^ 10⁶ ≤ b`. </code>",
+ "1000034":
+ "<code>1e6 * self.logX ≤ self.logX₁</code><span class=\"sep\"></span><code class=\"docstring\">`x ^ 10⁶ ≤ x₁`. </code>",
+ "1000033":
+ "<code>100 * Real.log self.logB ≤ self.logX</code><span class=\"sep\"></span><code class=\"docstring\">`(log b) ^ 100 ≤ x`. </code>",
+ "1000032":
+ "<code>Real.log (x : ℝ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The real logarithm function, equal to the inverse of the exponential for `x &gt; 0`,\nto `log |x|` for `x &lt; 0`, and to `0` for `0`. We use this unconventional extension to\n`(-∞, 0]` as it gives the formula `log (x * y) = log x + log y` for all nonzero `x` and `y`, and\nthe derivative of `log` is `1/x` away from `0`. </code>",
+ "1000031":
+ "<code>LE.le.{u} {α : Type u} [self : LE α] : α → α → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The less-equal relation: `x ≤ y` \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `≤` in identifiers is `le`.</code>",
+ "1000030":
+ "<code>New.Parameters.constantBound (P : New.Parameters) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">A bound for the constants that depend on `q₀` and `d` only. It is the sum of the constant\n`P.vacuumBoundConst` in the bound for the conjugates of the integral vacuum, `2 d + 6`, `q₀`, the\nabsolute value of `chowlaSelbergConst d = γ - Re L'/L(1, χ_K)`, and `∑_w |log ‖Φ'(w)‖|`, where `w`\nruns over the complex roots of the cyclotomic polynomial `Φ` of order `q₀`. </code>",
+ "1000029": "<code>New.Parameters</code>",
+ "1000028":
+ "<code>HMul.hMul.{u, v, w} {α : Type u} {β : Type v} {γ : outParam (Type w)} [self : HMul α β γ] : α → β → γ</code><span class=\"sep\"></span><code class=\"docstring\">`a * b` computes the product of `a` and `b`.\nThe meaning of this notation is type-dependent. \n\nConventions for notations in identifiers:\n\n * The recommended spelling of `*` in identifiers is `mul`.</code>",
+ "1000027":
+ "<code>1e12 * P.constantBound ≤ Real.log self.logB</code><span class=\"sep\"></span><code class=\"docstring\">`log log b ≥ 10¹² c`, where `c = P.constantBound` bounds the constants that depend on `P`\nonly. </code>",
+ "1000026":
+ "<code>New.Data.natB {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The weight `b` at the `b`-places, an integer. </code>",
+ "1000025":
+ "<code>New.Data.logB {P : New.Parameters} (self : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `b`. </code>",
+ "1000024":
+ "<code>Real.exp self.logB = ↑self.natB</code><span class=\"sep\"></span><code class=\"docstring\">`logB = log b`. </code>",
+ "1000023":
+ "<code>New.Data.natX₁ {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The second cut-off `x₁`, an integer. </code>",
+ "1000022":
+ "<code>New.Data.logX₁ {P : New.Parameters} (self : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `x₁`. </code>",
+ "1000021":
+ "<code>Real.exp self.logX₁ = ↑self.natX₁</code><span class=\"sep\"></span><code class=\"docstring\">`logX₁ = log x₁`. </code>",
+ "1000020":
+ "<code>New.Data.natX {P : New.Parameters} (self : New.Data P) : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The length `x` of the prime sum, an integer. </code>",
+ "1000019":
+ "<code>Eq.{u_1} {α : Sort u_1} : α → α → Prop</code><span class=\"sep\"></span><code class=\"docstring\">The equality relation. It has one introduction rule, `Eq.refl`.\nWe use `a = b` as notation for `Eq a b`.\nA fundamental property of equality is that it is an equivalence relation.\n```\nvariable (α : Type) (a b c d : α)\nvariable (hab : a = b) (hcb : c = b) (hcd : c = d)\n\nexample : a = d :=\n  Eq.trans (Eq.trans hab (Eq.symm hcb)) hcd\n```\nEquality is much more than an equivalence relation, however. It has the important property that every assertion\nrespects the equivalence, in the sense that we can substitute equal expressions without changing the truth value.\nThat is, given `h1 : a = b` and `h2 : p a`, we can construct a proof for `p b` using substitution: `Eq.subst h1 h2`.\nExample:\n```\nexample (α : Type) (a b : α) (p : α → Prop)\n        (h1 : a = b) (h2 : p a) : p b :=\n  Eq.subst h1 h2\n\nexample (α : Type) (a b : α) (p : α → Prop)\n    (h1 : a = b) (h2 : p a) : p b :=\n  h1 ▸ h2\n```\nThe triangle in the second presentation is a macro built on top of `Eq.subst` and `Eq.symm`, and you can enter it by typing `\\t`.\nFor more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality)\n\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `=` in identifiers is `eq`.</code>",
+ "1000018":
+ "<code>New.Data.logX {P : New.Parameters} (self : New.Data P) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `x`. </code>",
+ "1000017": "<code>New.Data P</code>",
+ "1000016":
+ "<code>Real.exp (x : ℝ) : ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The real exponential function, defined as the real part of the complex exponential </code>",
+ "1000015":
+ "<code>Real.exp self.logX = ↑self.natX</code><span class=\"sep\"></span><code class=\"docstring\">`logX = log x`. </code>",
+ "1000014":
+ "<code>ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `b`. </code>",
+ "1000013":
+ "<code>ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `x₁`. </code>",
+ "1000012":
+ "<code>Real : Type</code><span class=\"sep\"></span><code class=\"docstring\">The type `ℝ` of real numbers constructed as equivalence classes of Cauchy sequences of rational\nnumbers. </code>",
+ "1000011":
+ "<code>ℝ</code><span class=\"sep\"></span><code class=\"docstring\">The logarithm of `x`. </code>",
+ "1000010":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The weight `b` at the `b`-places, an integer. </code>",
+ "1000009":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The second cut-off `x₁`, an integer. </code>",
+ "1000008":
+ "<code>Nat : Type</code><span class=\"sep\"></span><code class=\"docstring\">The natural numbers, starting at zero.\n\nThis type is special-cased by both the kernel and the compiler, and overridden with an efficient\nimplementation. Both use a fast arbitrary-precision arithmetic library (usually\n[GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.\n</code>",
+ "1000007":
+ "<code>ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The length `x` of the prime sum, an integer. </code>",
+ "1000006":
+ "<code>LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf</code><span class=\"sep\"></span><code class=\"docstring\">**The Generalized Riemann Hypothesis, half-plane form.** For every Dirichlet character χ,\nL(s, χ) ≠ 0 when re s &gt; 1/2, except at s = 1 for the trivial character, where nothing\nis stated. </code>",
+ "1000005": "<code>PrimitiveDirichletLZerosOnLine : Prop</code>",
+ "1000004":
+ "<code>LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine</code><span class=\"sep\"></span><code class=\"docstring\">The Generalized Riemann Hypothesis for primitive Dirichlet characters, a special case of\n`LFunction_eq_zero_re`. </code>",
+ "1000003": "<code>DirichletLZerosOnLine : Prop</code>",
+ "1000002":
+ "<code>LFunction_eq_zero_re : DirichletLZerosOnLine</code><span class=\"sep\"></span><code class=\"docstring\">**The Generalized Riemann Hypothesis.** For every Dirichlet character χ, every zero of L(s, χ)\nwith 0 &lt; re s &lt; 1 has real part 1/2. </code>",
+ "1000001":
+ "<code class=\"docstring\">The universe of propositions. `Prop ≡ Sort 0`.\n\nEvery proposition is propositionally equal to either `True` or `False`. </code>",
+ "1000000": "<code>DirichletLNonvanishingRightOfHalf : Prop</code>",
+ "100":
+ "<code>Module.finrank.{u_1, u_2} (R : Type u_1) (M : Type u_2) [Semiring R] [AddCommMonoid M] [Module R M] : ℕ</code><span class=\"sep\"></span><code class=\"docstring\">The rank of a module as a natural number.\n\nFor a finite-dimensional vector space `V` over a field `k`, `Module.finrank k V` is equal to\nthe dimension of `V` over `k`.\n\nFor a general module `M` over a ring `R`, `Module.finrank R M` is defined to be the supremum of the\ncardinalities of the `R`-linearly independent subsets of `M`, if this supremum is finite. It is\ndefined by convention to be `0` if this supremum is infinite. See `Module.rank` for a\ncardinal-valued version where infinite rank modules have rank an infinite cardinal.\n\nNote that if `R` is not a field then there can exist modules `M` with `¬(Module.Finite R M)` but\n`finrank R M ≠ 0`. For example `ℚ` has `finrank` equal to `1` over `ℤ`, because the nonempty\n`ℤ`-linearly independent subsets of `ℚ` are precisely the nonzero singletons. </code>",
+ "10":
+ "<code>Complex : Type</code><span class=\"sep\"></span><code class=\"docstring\">Complex numbers consist of two `Real`s: a real part `re` and an imaginary part `im`. </code>",
+ "1": "<code>Type</code>",
+ "0":
+ "<code>T → Type</code><span class=\"sep\"></span><code class=\"docstring\">The inner product space for the twist `ξ`. </code>"}
