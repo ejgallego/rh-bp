@@ -245,18 +245,6 @@ export function loadManifestEntry(key, options) {
 }
 
 /**
- * Load the manifest's node row for a Blueprint label: its captured assessment
- * and its realizations, listed once per included node.
- *
- * @param {string} label Blueprint label.
- * @param {BlueprintDataApiOptions} [options] Optional per-call load overrides.
- * @returns {Promise<BlueprintManifestNode | null>}
- */
-export function loadManifestNode(label, options) {
-  return callDefaultApi(defaultRenderHandle.readDefaultApi, "render", "loadManifestNode", [label, options]);
-}
-
-/**
  * Load the shared group catalog from the Blueprint manifest.
  *
  * @param {BlueprintDataApiOptions} [options] Optional per-call load overrides.
@@ -516,7 +504,6 @@ const previewApi = {
   loadManifest,
   readManifestStatus,
   loadManifestEntry,
-  loadManifestNode,
   loadGroups,
   loadGroup,
   loadSourceDocuments,
