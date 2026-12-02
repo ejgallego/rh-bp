@@ -977,751 +977,6 @@ body {
 .namedocs:has(input[data-parent-idx="49"]:checked):has(.inheritance[data-inherited-from="49"]:hover) [data-inherited-from]:not([data-inherited-from="49"]) {
   opacity: 0.5;
 }
-</style><style>
-
-.hl.lean {
-  white-space: pre;
-  font-weight: normal;
-  font-style: normal;
-  font-size: inherit;
-}
-
-.hl.lean .keyword {
-  color: var(--verso-code-keyword-color,);
-  font-weight: var(--verso-code-keyword-weight, bold);
-  font-style: var(--verso-code-keyword-style, normal);
-  font-family: var(--verso-code-keyword-font-family,);
-}
-
-.hl.lean .const {
-  color: var(--verso-code-const-color,);
-  font-weight: var(--verso-code-const-weight, normal);
-  font-style: var(--verso-code-const-style, normal);
-  font-family: var(--verso-code-const-font-family,);
-}
-
-.hl.lean .var {
-  color: var(--verso-code-var-color,);
-  font-weight: var(--verso-code-var-weight, normal);
-  font-style: var(--verso-code-var-style, italic);
-  font-family: var(--verso-code-var-font-family,);
-
-  position: relative;
-}
-
-.hl.lean .literal, .hl.lean .unknown {
-  color: var(--verso-code-color,);
-  font-weight: normal;
-  font-style: normal;
-  font-family: var(--verso-code-font-family,);
-}
-
-/* These lexically-classified token kinds default to the `.unknown` appearance. The rule follows
-   `.const` so it wins for the `anon-ctor` tokens, which also carry the `const` class. */
-.hl.lean .anon-ctor,
-.hl.lean .number,
-.hl.lean .char,
-.hl.lean .comment,
-.hl.lean .punctuation,
-.hl.lean .delim,
-.hl.lean .wildcard {
-  color: var(--verso-code-color,);
-  font-weight: normal;
-  font-style: normal;
-  font-family: var(--verso-code-font-family,);
-}
-
-.hover-container {
-  width: 0;
-  height: 0;
-  position: relative;
-  display: inline;
-}
-
-.hl.lean a {
-  color: inherit;
-  text-decoration: currentcolor underline dotted;
-}
-
-.hl.lean a:hover {
-  text-decoration: currentcolor underline solid;
-}
-
-/* Links inside tooltips show their underline only when hovered. */
-.tippy-box .hl.lean a {
-  text-decoration: none;
-}
-
-.hl.lean .hover-info {
-  white-space: normal;
-}
-
-.hl.lean .token .hover-info {
-  display: none;
-  position: absolute;
-  color: var(--verso-tooltip-color, black);
-  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-  padding: 0.5rem;
-  z-index: 300;
-}
-
-.hl.lean .hover-info.messages {
-  max-height: 10rem;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
-  padding: 0 0.5rem 0 0;
-  display: block;
-}
-
-.hl.lean .hover-info code {
-  white-space: pre-wrap;
-  background: none;
-}
-
-.hl.lean .hover-info code:not(.verso-message) {
-  color: var(--verso-tooltip-color, black);
-}
-
-.hl.lean .hover-info.messages > code {
-  padding: 0.5rem;
-  display: block;
-  width: fit-content;
-}
-
-.hl.lean .hover-info.messages > code:only-child {
-  margin: 0;
-}
-
-.hl.lean .hover-info.messages > code {
-  margin: 0.1rem;
-}
-
-.hl.lean .hover-info.messages > code:not(:first-child) {
-  margin-top: 0rem;
-}
-
-.hl.lean {
-}
-
-.hl.lean.block {
-  display: block;
-}
-
-.hl.lean.inline {
-  display: inline;
-  white-space: pre-wrap;
-}
-
-.hl.lean * {
-}
-
-.hl.lean .token {
-  transition: all 0.25s; /* Slight fade for highlights */
-}
-
-@media (hover: hover) {
-  /* Hovered content nested in a collapsed tactic region keeps its plain background: the
-     region's proof state is the tooltip that appears there, and its label is what
-     highlights. `:where` keeps the exclusion out of the specificity computation. */
-  .hl.lean .token.binding-hl,
-  .hl.lean :is(.literal, .token.typed, .token[data-verso-hover]):hover:not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
-    background-color: var(--verso-code-hover-bg-color, #eeeeee);
-    border-radius: 2px;
-    transition: none;
-  }
-
-  /* Within a hovered message span, token hover backgrounds are removed so the span's own
-     hover background shows across the whole span. The exception is a hovered documented
-     token, which keeps its background because its tooltip is the one shown. */
-  .hl.lean .has-info:hover .token.binding-hl:not(:hover),
-  .hl.lean .has-info:hover .token.binding-hl:not([data-verso-hover]),
-  .hl.lean .has-info:hover .literal:hover:not([data-verso-hover]),
-  .hl.lean .has-info:hover .token.typed:hover:not([data-verso-hover]) {
-    background-color: transparent;
-  }
-}
-
-
-.hl.lean .has-info .token:not(.tactic-state):not(.tactic-state *), .hl.lean .has-info .inter-text:not(.tactic-state):not(.tactic-state *) {
-  text-decoration-style: wavy;
-  text-decoration-line: underline;
-  text-decoration-thickness: from-font;
-  text-decoration-skip-ink: none;
-}
-
-/*
-The underline color comes from the nearest enclosing message span: each severity's span rule
-sets `--verso--region-indicator-color`, which inherits, so a region nested inside one of
-another severity keeps its own indicator color.
-*/
-.hl.lean .has-info :not(.tactic-state):not(.tactic-state *) {
-  text-decoration-color: var(--verso--region-indicator-color);
-}
-
-.hl.lean .has-info .hover-info {
-  display: none;
-  position: absolute;
-  transform: translate(0.25rem, 0.3rem);
-  color: var(--verso-tooltip-color, black);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-  padding: 0.5rem;
-  z-index: 400;
-  text-align: left;
-}
-
-.hl.lean .has-info.error {
-  --verso--region-indicator-color: var(--verso-error-indicator-color, #ff0000);
-  --verso--region-hover-color: var(--verso-code-error-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-error-hover-bg-color, #ffb3b3);
-  color: var(--verso-code-error-color, currentcolor);
-  background-color: var(--verso-code-error-bg-color, transparent);
-}
-
-/*
-The hover highlight follows the tooltip: a message span highlights only when its own tooltip
-is the one that appears. When a hovered nested message span, a hovered documented token, or
-a hovered collapsed tactic label shows its own tooltip instead, the message span does not
-highlight. A span nested in a collapsed tactic region likewise stays plain, because hovering
-it shows the region's proof state; `:where` keeps that exclusion out of the specificity
-computation.
-
-The hover colors come from `--verso--region-hover-color` and `--verso--region-hover-bg-color`,
-which each severity's span rule sets. This keeps the hover conditions in this one rule, and
-because the properties inherit, a region nested inside one of another severity keeps its own
-hover colors.
-*/
-@media (hover: hover) {
-  .hl.lean .has-info:hover:not(:has(.has-info:hover)):not(:has([data-verso-hover]:hover)):not(:has(.tactic > label:hover + .tactic-toggle:not(:checked))):not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
-    color: var(--verso--region-hover-color, currentcolor);
-    background-color: var(--verso--region-hover-bg-color, transparent);
-  }
-}
-
-.hl.lean .hover-info.messages > code.error {
-  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-error-border-color, #ffb3b3);
-}
-
-/*
-A tooltip that shows only messages of the box's own severity leaves severity styling to the
-box itself. When messages of several severities share the tooltip, or a `mixed` tooltip
-combines messages with other content (such as documentation), each message keeps its
-severity accent to distinguish them.
-*/
-.tippy-box .hl.lean.mixed > .hover-info.messages {
-  margin-bottom: 0.5rem;
-}
-
-.tippy-box[data-theme~='error'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.warning)):not(:has(> code.information)) > code.error {
-  background: none;
-  border: none;
-}
-
-.error .verso-message, .error .verso-message .token, .error .verso-message label {
-  color: var(--verso-message-error-color, #cc0000);
-}
-
-.error .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-error-color, #cc0000) !important;
-}
-
-.hl.lean .has-info.warning {
-  --verso--region-indicator-color: var(--verso-warning-indicator-color, #e7a71d);
-  --verso--region-hover-color: var(--verso-code-warning-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-warning-hover-bg-color, #ffd580);
-  color: var(--verso-code-warning-color, currentcolor);
-  background-color: var(--verso-code-warning-bg-color, transparent);
-}
-
-.hl.lean .hover-info.messages > code.warning {
-  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-warning-border-color, #ffd580);
-}
-
-.lean-output {
-  border-left: 0.2em solid transparent;
-  padding: 0 0 0 0.5em;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-
-.lean-output.error {
-  border-color: var(--verso-output-error-color, var(--verso-error-indicator-color, #ff0000));
-}
-
-.lean-output.information {
-  border-color: var(--verso-output-info-color, var(--verso-info-indicator-color, #4777ff));
-}
-
-.lean-output.warning {
-  border-color: var(--verso-output-warning-color, var(--verso-warning-indicator-color, #e7a71d));
-}
-
-.tippy-box[data-theme~='warning'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.information)) > code.warning {
-  background: none;
-  border: none;
-}
-
-.warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
-  color: var(--verso-message-warning-color, currentcolor);
-}
-
-.warning .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-warning-color, currentcolor) !important;
-}
-
-
-.hl.lean .has-info.information {
-  --verso--region-indicator-color: var(--verso-info-indicator-color, #4777ff);
-  --verso--region-hover-color: var(--verso-code-info-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-info-hover-bg-color, #4777ff);
-  color: var(--verso-code-info-color, currentcolor);
-  background-color: var(--verso-code-info-bg-color, transparent);
-}
-
-
-.hl.lean .hover-info.messages > code.information {
-  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-info-border-color, #4777ff);
-}
-
-.tippy-box[data-theme~='info'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.warning)) > code.information {
-  background: none;
-  border: none;
-}
-
-.information .verso-message, .information .verso-message .token, .information .verso-message label {
-  color: var(--verso-message-info-color, currentcolor);
-}
-
-.information .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-info-color, currentcolor) !important;
-}
-
-.hl.lean div.docstring {
-  font-family: var(--verso-text-font-family, sans-serif);
-  white-space: normal;
-  max-width: calc(min(40rem, 90vw));
-  width: max-content;
-}
-
-.hl.lean div.docstring > :last-child {
-  margin-bottom: 0;
-}
-
-.hl.lean div.docstring > :first-child {
-  margin-top: 0;
-}
-
-.hl.lean .hover-info .sep {
-  display: block;
-  width: auto;
-  margin-left: 1rem;
-  margin-right: 1rem;
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-  padding: 0;
-  height: 1px;
-  border-top: 1px solid var(--verso-tooltip-separator-color, #ccc);
-}
-
-.hl.lean code {
-  font-family: var(--verso-code-font-family);
-}
-
-.hl.lean .tactic-state {
-  display: none;
-  position: relative;
-  width: fit-content;
-  border: 1px solid var(--verso-tactic-state-border-color, #888888);
-  border-radius: 0.1rem;
-  padding: 0.5rem;
-  font-family: sans-serif;
-  color: var(--verso-tactic-state-color, black);
-  background-color: var(--verso-tactic-state-bg-color, white);
-}
-
-.hl.lean.popup .tactic-state {
-  position: static;
-  display: block;
-  width: auto;
-  border: none;
-  padding: 0.5rem;
-  font-family: sans-serif;
-  background-color: var(--verso-tactic-state-bg-color, white);
-}
-
-
-.hl.lean .tactic {
-  position: relative;
-  display: inline;
-  vertical-align: top;
-  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-.hl.lean .tactic:has(> .tactic-toggle:checked) {
-  display: inline-grid;
-  grid-template-columns: 1fr;
-}
-
-.hl.lean .tactic-toggle:checked ~ .tactic-state {
-  display: inline-block;
-  vertical-align: top;
-  grid-row: 2;
-  justify-self: start;
-}
-
-.hl.lean .tactic > label {
-  position: relative;
-  grid-row: 1;
-  display: inline;
-}
-
-@media (hover: hover) {
-  /* Highlight a region on hover only when its own toggle is unchecked, and only the innermost
-     hovered region: `label:hover` bubbles to ancestor labels, so suppress the highlight on a region
-     whose label contains a more deeply nested hovered tactic label. The region's proof state is the
-     tooltip for everything else in its label, so the label keeps its highlight while any of that
-     content is hovered. */
-  .hl.lean .tactic:has(> .tactic-toggle:not(:checked)) > label:hover:not(:has(.tactic > label:hover)) {
-    background-color: var(--verso-code-hover-bg-color, #eeeeee);
-  }
-}
-
-.hl.lean .tactic-toggle {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  height: 0;
-  width: 0;
-  z-index: -10;
-}
-
-.hl.lean .tactic > label::after {
-  content: "";
-  border: 1px solid var(--verso-tactic-toggle-color, #bbbbbb);
-  /* These need to be em, not rem, to scale with the font */
-  border-radius: 1em;
-  height: 0.25em;
-  vertical-align: middle;
-  width: 0.6em;
-  margin-left: 0.1em;
-  margin-right: 0.1em;
-  display: inline-block;
-  transition: all 0.5s;
-}
-
-/*
-@media (hover: hover) {
-  .hl.lean .tactic > label:hover::after {
-    border: 1px solid #aaaaaa;
-    background-color: #aaaaaa;
-    transition: all 0.5s;
-  }
-}
-*/
-
-.hl.lean .tactic > label:has(+ .tactic-toggle:checked)::after {
-  border: 1px solid var(--verso-tactic-toggle-checked-color, #999999);
-  background-color: var(--verso-tactic-toggle-checked-color, #999999);
-  transition: all 0.5s;
-}
-
-.hl.lean .tactic-state .goal + .goal {
-  margin-top: 1.5em;
-}
-
-/*
-Some CSS frameworks customize details/summary in ways not compatible with Verso's output.
-*/
-
-.hl.lean details {
-  display: block !important;
-  margin: 0;
-}
-
-.hl.lean details summary {
-  display: list-item !important;
-  margin: 0;
-}
-
-.hl.lean details summary:focus {
-  outline: none;
-  outline-offset: none;
-  color: inherit;
-}
-
-.hl.lean ul > li {
-  margin-bottom: 0;
-}
-
-.hl.lean details summary::marker {
-  display: inline !important;
-}
-
-.hl.lean details > summary:first-of-type {
-  list-style-type: disclosure-closed;
-  list-style-position: inside;
-}
-
-.hl.lean details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-
-.hl.lean details summary::before, .hl.lean details summary::after {
-  content: "" !important;
-  background: none;
-  display: none;
-}
-
-.hl.lean .tactic-state summary {
-  /* These need to be em, not rem, to scale with the font */
-  margin-left: -0.5em;
-}
-
-.hl.lean .tactic-state details {
-  /* These need to be em, not rem, to scale with the font */
-  padding-left: 0.5em;
-}
-
-.hl.lean .case-label {
-  display: block;
-  position: relative;
-}
-
-.hl.lean .case-label input[type="checkbox"] {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  height: 0;
-  width: 0;
-  z-index: -10;
-}
-
-.hl.lean .case-label:has(input[type="checkbox"])::before {
-  display: inline-block;
-  background-color: currentcolor;
-  content: ' ';
-  transition: ease 0.2s;
-  margin-right: 0.7em;
-  clip-path: polygon(100% 0, 0 0, 50% 100%);
-  width: 0.6em;
-  height: 0.6em;
-  vertical-align: middle;
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]:not(:checked))::before {
-  transform: rotate(-90deg);
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]) {
-
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]:checked) {
-
-}
-
-
-.hl.lean .labeled-case > :not(:first-child) {
-  max-height: 0px;
-  display: block;
-  overflow: hidden;
-  transition: max-height 0.1s ease-in;
-  /* These need to be em, not rem, to scale with the font */
-  margin-left: 0.5em;
-  margin-top: 0.1em;
-}
-
-.hl.lean .labeled-case:has(.case-label input[type="checkbox"]:checked) > :not(:first-child) {
-  max-height: 100%;
-}
-
-
-.hl.lean .goal-name::before {
-  font-style: normal;
-  content: "case ";
-}
-
-.hl.lean .goal-name {
-  font-style: italic;
-  font-family: var(--verso-code-font-family);
-  color: inherit;
-}
-
-.hl.lean .hypotheses {
-  display: table;
-}
-
-.hl.lean .hypothesis {
-  display: table-row;
-}
-
-.hl.lean .hypothesis > * {
-  display: table-cell;
-}
-
-
-.hl.lean .hypotheses .colon {
-  text-align: center;
-  /* This needs to be em, not rem, to scale with the font */
-  min-width: 1em;
-}
-
-.hl.lean .hypotheses .name {
-  text-align: right;
-}
-
-.hl.lean .hypotheses .name,
-.hl.lean .hypotheses .type,
-.hl.lean .conclusion .type {
-  font-family: var(--verso-code-font-family);
-}
-
-.tippy-box {
-  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-/*
-Tippy's stylesheet paints each arrow's fill triangle with the arrow element's `color` (its
-placement-specific `::before` rules use `border-color: initial`, which is `currentcolor`),
-and its border extension paints the outline triangle with the box's border color. Setting
-`color` on the arrow therefore matches it to the tooltip background for every placement.
-*/
-.tippy-box[data-theme~='lean'] {
-  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-color, black);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-}
-.tippy-box[data-theme~='lean'] > .tippy-arrow {
-  color: var(--verso-tooltip-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::before {
-  border-width: 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::after {
-  bottom: -11px;
-  border-width: 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::before {
-  border-width: 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::after {
-  top: -11px;
-  border-width: 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::before {
-  border-width: 11px 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::after {
-  right: -11px;
-  border-width: 11px 0 11px 11px;
-}
-
-.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::before {
-  border-width: 11px 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::after {
-  left: -11px;
-  border-width: 11px 11px 11px 0;
-}
-
-
-
-.tippy-box[data-theme~='warning'] {
-  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-warning-color, black);
-  border: 3px solid var(--verso-tooltip-warning-border-color, #ffd580);
-}
-.tippy-box[data-theme~='warning'] > .tippy-arrow {
-  color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='error'] {
-  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-error-color, black);
-  border: 3px solid var(--verso-tooltip-error-border-color, #ffb3b3);
-}
-.tippy-box[data-theme~='error'] > .tippy-arrow {
-  color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='info'] {
-  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-info-color, black);
-  border: 3px solid var(--verso-tooltip-info-border-color, #4777ff);
-}
-.tippy-box[data-theme~='info'] > .tippy-arrow {
-  color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='tactic'] {
-  background-color: var(--verso-tactic-state-bg-color, white);
-  color: var(--verso-tactic-state-color, black);
-  border: 1px solid var(--verso-tactic-state-border-color, #888888);
-}
-.tippy-box[data-theme~='tactic'] > .tippy-arrow {
-  color: var(--verso-tactic-state-bg-color, white);
-}
-
-.extra-doc-links {
-  list-style-type: none;
-  margin-left: 0;
-  padding: 0;
-}
-
-.extra-doc-links > li {
-  display: inline-block;
-}
-
-.extra-doc-links > li:not(:last-child)::after {
-  content: '|';
-  display: inline-block;
-  margin: 0 0.25em;
-}
-
-.verso-message .trace {
-  display: block;
-}
-
-.verso-message .trace > summary::marker {
-  color: var(--verso-text-color, black);
-}
-
-.verso-message .trace-children {
-  margin: 0;
-  padding: 0;
-}
-
-.verso-message .trace-children > li {
-  list-style-type: none;
-  margin-left: 1.5em;
-}
-
-.verso-message .trace-children > li:not(:has(.trace)) {
-  margin-left: 0;
-}
-
-.verso-message .trace-class {
-  color: color-mix(in srgb, currentColor 70%, transparent);
-  font-weight: bold;
-  margin: 0;
-  padding: 0;
-}
-
-.verso-message .text {
-  white-space: pre-wrap;
-}
-
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
 .bp_wrapper {
@@ -2566,6 +1821,330 @@ and its border extension paints the outline triangle with the box's border color
   flex-basis: 100%;
   color: var(--bp-color-text-muted);
   font-size: 0.85rem;
+}
+
+/* Views (realization-views.mjs). A card shows one realization language at a time;
+   parts of other views are hidden. The heading's switcher names the view shown. */
+[data-bp-view-hidden],
+.bp_view_mark[hidden],
+.bp_view_bar_summary[hidden] {
+  display: none !important;
+}
+
+.bp_view_switcher {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-left: 0.35rem;
+}
+
+.bp_view_mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-weight: 700;
+  color: var(--bp-color-text-strong);
+}
+
+.bp_view_mark .bp_view_mark_symbol {
+  font-weight: 700;
+}
+
+.bp_view_mark.bp_realization_status_complete .bp_view_mark_symbol {
+  color: var(--bp-color-status-success-text);
+}
+
+.bp_view_mark.bp_realization_status_open .bp_view_mark_symbol,
+.bp_view_mark.bp_realization_status_unfinished .bp_view_mark_symbol {
+  color: var(--bp-color-status-warning-text);
+}
+
+.bp_view_mark.bp_realization_status_unassessed .bp_view_mark_symbol,
+.bp_view_mark_missing {
+  color: var(--bp-color-text-faint);
+}
+
+.bp_view_switcher_button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 1.5rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--bp-color-border-soft);
+  border-radius: var(--bp-radius-sm);
+  background: var(--bp-color-surface);
+  color: var(--bp-color-text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bp_view_switcher_button:hover,
+.bp_view_switcher_button[aria-expanded="true"] {
+  border-color: var(--bp-color-border-strong);
+  color: var(--bp-color-text-strong);
+}
+
+/* Another view than the document's is tinted, so a switched card stands out. */
+.bp_view_switcher[data-bp-view-switched] {
+  padding: 0 0.1rem 0 0.4rem;
+  border-radius: var(--bp-radius-sm);
+  background: var(--bp-color-status-warning-surface);
+}
+
+.bp_view_banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--bp-radius-sm);
+  background: var(--bp-color-status-warning-surface);
+  color: var(--bp-color-text);
+  font-size: 0.85rem;
+}
+
+.bp_view_banner > span {
+  flex: 1 1 auto;
+}
+
+.bp_view_back {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bp-color-link);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bp_view_back:hover {
+  text-decoration: underline;
+}
+
+.bp_preview_panel.bp_view_menu_panel {
+  position: fixed;
+  z-index: 60;
+  width: min(26rem, calc(100vw - 1.5rem));
+}
+
+.bp_view_menu_panel:not([data-bp-placed]) {
+  visibility: hidden;
+}
+
+.bp_view_menu {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+}
+
+.bp_view_choice {
+  display: grid;
+  grid-template-columns: 1rem 3.75rem minmax(0, 1fr) auto;
+  column-gap: 0.5rem;
+  align-items: baseline;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: var(--bp-radius-sm);
+  background: none;
+  color: var(--bp-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bp_view_choice:hover,
+.bp_view_choice:focus-visible {
+  background: var(--bp-color-surface-subtle);
+}
+
+.bp_view_choice[aria-checked="true"] {
+  background: var(--bp-color-surface-muted);
+}
+
+.bp_view_choice[aria-checked="true"] .bp_view_choice_check::before {
+  content: "✓";
+  color: var(--bp-color-link);
+  font-weight: 700;
+}
+
+.bp_view_choice_name {
+  font-weight: 700;
+  color: var(--bp-color-text-strong);
+}
+
+.bp_view_choice_source {
+  overflow: hidden;
+  color: var(--bp-color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bp_view_choice_source code {
+  font-size: 0.8rem;
+}
+
+.bp_view_menu_footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.5rem 0.1rem;
+  border-top: 1px solid var(--bp-color-border-soft);
+  font-size: 0.8125rem;
+}
+
+.bp_view_everywhere {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.bp_view_menu_note {
+  color: var(--bp-color-text-faint);
+}
+
+/* A view's part replaces the Lean code: its content, requirements and links. */
+.bp_realization_view_wrapper {
+  background: var(--bp-color-surface-muted);
+}
+
+.bp_realization_view {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  font-size: 0.875rem;
+}
+
+.bp_realization_view_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+}
+
+.bp_realization_view_statuses {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  margin-left: auto;
+}
+
+.bp_realization_view_content .bp_comparison_document {
+  margin: 0;
+}
+
+.bp_view_also_row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--bp-color-border-soft);
+  color: var(--bp-color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.bp_view_also {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bp-color-text-strong);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bp_view_also:hover {
+  text-decoration: underline;
+}
+
+/* A node with no realization in the page's view says so instead of falling back. */
+.bp_view_missing_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  border-style: dashed;
+  color: var(--bp-color-text-muted);
+  font-size: 0.875rem;
+}
+
+.bp_view_missing_text {
+  flex: 1 1 auto;
+}
+
+/* The page-wide control, under the page title, kept in view below Verso's bar. */
+.bp_view_bar {
+  position: sticky;
+  top: var(--verso-header-height, 0px);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0.45rem 0;
+  background: var(--bp-color-surface);
+}
+
+.bp_view_bar_control {
+  display: inline-flex;
+  align-self: flex-start;
+  overflow: hidden;
+  border: 1px solid var(--bp-color-border);
+  border-radius: var(--bp-radius-md);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.bp_view_bar_label {
+  padding: 0.3rem 0.6rem;
+  border-right: 1px solid var(--bp-color-border-soft);
+  color: var(--bp-color-text-faint);
+  font-weight: 500;
+}
+
+.bp_view_bar_control button {
+  min-height: 1.9rem;
+  padding: 0.2rem 0.75rem;
+  border: 0;
+  border-right: 1px solid var(--bp-color-border-soft);
+  background: var(--bp-color-surface);
+  color: var(--bp-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.bp_view_bar_control button:last-child {
+  border-right: 0;
+}
+
+.bp_view_bar_control button[aria-checked="true"] {
+  background: var(--bp-color-text-strong);
+  color: var(--bp-color-surface);
+}
+
+.bp_view_bar_summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1.1rem;
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--bp-radius-sm);
+  background: var(--bp-color-surface-muted);
+  color: var(--bp-color-text);
+  font-size: 0.8125rem;
+}
+
+.bp_view_bar_note {
+  margin-left: auto;
+  color: var(--bp-color-text-faint);
 }
 
 .bp_comparison {
@@ -3822,6 +3401,751 @@ div.theorem-style-definition div[class$="_thmheading"] {
     box-shadow: 0 0 0 0.18rem var(--bp-color-target-ring);
   }
 }
+</style><style>
+
+.hl.lean {
+  white-space: pre;
+  font-weight: normal;
+  font-style: normal;
+  font-size: inherit;
+}
+
+.hl.lean .keyword {
+  color: var(--verso-code-keyword-color,);
+  font-weight: var(--verso-code-keyword-weight, bold);
+  font-style: var(--verso-code-keyword-style, normal);
+  font-family: var(--verso-code-keyword-font-family,);
+}
+
+.hl.lean .const {
+  color: var(--verso-code-const-color,);
+  font-weight: var(--verso-code-const-weight, normal);
+  font-style: var(--verso-code-const-style, normal);
+  font-family: var(--verso-code-const-font-family,);
+}
+
+.hl.lean .var {
+  color: var(--verso-code-var-color,);
+  font-weight: var(--verso-code-var-weight, normal);
+  font-style: var(--verso-code-var-style, italic);
+  font-family: var(--verso-code-var-font-family,);
+
+  position: relative;
+}
+
+.hl.lean .literal, .hl.lean .unknown {
+  color: var(--verso-code-color,);
+  font-weight: normal;
+  font-style: normal;
+  font-family: var(--verso-code-font-family,);
+}
+
+/* These lexically-classified token kinds default to the `.unknown` appearance. The rule follows
+   `.const` so it wins for the `anon-ctor` tokens, which also carry the `const` class. */
+.hl.lean .anon-ctor,
+.hl.lean .number,
+.hl.lean .char,
+.hl.lean .comment,
+.hl.lean .punctuation,
+.hl.lean .delim,
+.hl.lean .wildcard {
+  color: var(--verso-code-color,);
+  font-weight: normal;
+  font-style: normal;
+  font-family: var(--verso-code-font-family,);
+}
+
+.hover-container {
+  width: 0;
+  height: 0;
+  position: relative;
+  display: inline;
+}
+
+.hl.lean a {
+  color: inherit;
+  text-decoration: currentcolor underline dotted;
+}
+
+.hl.lean a:hover {
+  text-decoration: currentcolor underline solid;
+}
+
+/* Links inside tooltips show their underline only when hovered. */
+.tippy-box .hl.lean a {
+  text-decoration: none;
+}
+
+.hl.lean .hover-info {
+  white-space: normal;
+}
+
+.hl.lean .token .hover-info {
+  display: none;
+  position: absolute;
+  color: var(--verso-tooltip-color, black);
+  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+  padding: 0.5rem;
+  z-index: 300;
+}
+
+.hl.lean .hover-info.messages {
+  max-height: 10rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding: 0 0.5rem 0 0;
+  display: block;
+}
+
+.hl.lean .hover-info code {
+  white-space: pre-wrap;
+  background: none;
+}
+
+.hl.lean .hover-info code:not(.verso-message) {
+  color: var(--verso-tooltip-color, black);
+}
+
+.hl.lean .hover-info.messages > code {
+  padding: 0.5rem;
+  display: block;
+  width: fit-content;
+}
+
+.hl.lean .hover-info.messages > code:only-child {
+  margin: 0;
+}
+
+.hl.lean .hover-info.messages > code {
+  margin: 0.1rem;
+}
+
+.hl.lean .hover-info.messages > code:not(:first-child) {
+  margin-top: 0rem;
+}
+
+.hl.lean {
+}
+
+.hl.lean.block {
+  display: block;
+}
+
+.hl.lean.inline {
+  display: inline;
+  white-space: pre-wrap;
+}
+
+.hl.lean * {
+}
+
+.hl.lean .token {
+  transition: all 0.25s; /* Slight fade for highlights */
+}
+
+@media (hover: hover) {
+  /* Hovered content nested in a collapsed tactic region keeps its plain background: the
+     region's proof state is the tooltip that appears there, and its label is what
+     highlights. `:where` keeps the exclusion out of the specificity computation. */
+  .hl.lean .token.binding-hl,
+  .hl.lean :is(.literal, .token.typed, .token[data-verso-hover]):hover:not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
+    background-color: var(--verso-code-hover-bg-color, #eeeeee);
+    border-radius: 2px;
+    transition: none;
+  }
+
+  /* Within a hovered message span, token hover backgrounds are removed so the span's own
+     hover background shows across the whole span. The exception is a hovered documented
+     token, which keeps its background because its tooltip is the one shown. */
+  .hl.lean .has-info:hover .token.binding-hl:not(:hover),
+  .hl.lean .has-info:hover .token.binding-hl:not([data-verso-hover]),
+  .hl.lean .has-info:hover .literal:hover:not([data-verso-hover]),
+  .hl.lean .has-info:hover .token.typed:hover:not([data-verso-hover]) {
+    background-color: transparent;
+  }
+}
+
+
+.hl.lean .has-info .token:not(.tactic-state):not(.tactic-state *), .hl.lean .has-info .inter-text:not(.tactic-state):not(.tactic-state *) {
+  text-decoration-style: wavy;
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+  text-decoration-skip-ink: none;
+}
+
+/*
+The underline color comes from the nearest enclosing message span: each severity's span rule
+sets `--verso--region-indicator-color`, which inherits, so a region nested inside one of
+another severity keeps its own indicator color.
+*/
+.hl.lean .has-info :not(.tactic-state):not(.tactic-state *) {
+  text-decoration-color: var(--verso--region-indicator-color);
+}
+
+.hl.lean .has-info .hover-info {
+  display: none;
+  position: absolute;
+  transform: translate(0.25rem, 0.3rem);
+  color: var(--verso-tooltip-color, black);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+  padding: 0.5rem;
+  z-index: 400;
+  text-align: left;
+}
+
+.hl.lean .has-info.error {
+  --verso--region-indicator-color: var(--verso-error-indicator-color, #ff0000);
+  --verso--region-hover-color: var(--verso-code-error-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-error-hover-bg-color, #ffb3b3);
+  color: var(--verso-code-error-color, currentcolor);
+  background-color: var(--verso-code-error-bg-color, transparent);
+}
+
+/*
+The hover highlight follows the tooltip: a message span highlights only when its own tooltip
+is the one that appears. When a hovered nested message span, a hovered documented token, or
+a hovered collapsed tactic label shows its own tooltip instead, the message span does not
+highlight. A span nested in a collapsed tactic region likewise stays plain, because hovering
+it shows the region's proof state; `:where` keeps that exclusion out of the specificity
+computation.
+
+The hover colors come from `--verso--region-hover-color` and `--verso--region-hover-bg-color`,
+which each severity's span rule sets. This keeps the hover conditions in this one rule, and
+because the properties inherit, a region nested inside one of another severity keeps its own
+hover colors.
+*/
+@media (hover: hover) {
+  .hl.lean .has-info:hover:not(:has(.has-info:hover)):not(:has([data-verso-hover]:hover)):not(:has(.tactic > label:hover + .tactic-toggle:not(:checked))):not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
+    color: var(--verso--region-hover-color, currentcolor);
+    background-color: var(--verso--region-hover-bg-color, transparent);
+  }
+}
+
+.hl.lean .hover-info.messages > code.error {
+  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-error-border-color, #ffb3b3);
+}
+
+/*
+A tooltip that shows only messages of the box's own severity leaves severity styling to the
+box itself. When messages of several severities share the tooltip, or a `mixed` tooltip
+combines messages with other content (such as documentation), each message keeps its
+severity accent to distinguish them.
+*/
+.tippy-box .hl.lean.mixed > .hover-info.messages {
+  margin-bottom: 0.5rem;
+}
+
+.tippy-box[data-theme~='error'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.warning)):not(:has(> code.information)) > code.error {
+  background: none;
+  border: none;
+}
+
+.error .verso-message, .error .verso-message .token, .error .verso-message label {
+  color: var(--verso-message-error-color, #cc0000);
+}
+
+.error .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-error-color, #cc0000) !important;
+}
+
+.hl.lean .has-info.warning {
+  --verso--region-indicator-color: var(--verso-warning-indicator-color, #e7a71d);
+  --verso--region-hover-color: var(--verso-code-warning-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-warning-hover-bg-color, #ffd580);
+  color: var(--verso-code-warning-color, currentcolor);
+  background-color: var(--verso-code-warning-bg-color, transparent);
+}
+
+.hl.lean .hover-info.messages > code.warning {
+  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-warning-border-color, #ffd580);
+}
+
+.lean-output {
+  border-left: 0.2em solid transparent;
+  padding: 0 0 0 0.5em;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.lean-output.error {
+  border-color: var(--verso-output-error-color, var(--verso-error-indicator-color, #ff0000));
+}
+
+.lean-output.information {
+  border-color: var(--verso-output-info-color, var(--verso-info-indicator-color, #4777ff));
+}
+
+.lean-output.warning {
+  border-color: var(--verso-output-warning-color, var(--verso-warning-indicator-color, #e7a71d));
+}
+
+.tippy-box[data-theme~='warning'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.information)) > code.warning {
+  background: none;
+  border: none;
+}
+
+.warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
+  color: var(--verso-message-warning-color, currentcolor);
+}
+
+.warning .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-warning-color, currentcolor) !important;
+}
+
+
+.hl.lean .has-info.information {
+  --verso--region-indicator-color: var(--verso-info-indicator-color, #4777ff);
+  --verso--region-hover-color: var(--verso-code-info-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-info-hover-bg-color, #4777ff);
+  color: var(--verso-code-info-color, currentcolor);
+  background-color: var(--verso-code-info-bg-color, transparent);
+}
+
+
+.hl.lean .hover-info.messages > code.information {
+  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-info-border-color, #4777ff);
+}
+
+.tippy-box[data-theme~='info'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.warning)) > code.information {
+  background: none;
+  border: none;
+}
+
+.information .verso-message, .information .verso-message .token, .information .verso-message label {
+  color: var(--verso-message-info-color, currentcolor);
+}
+
+.information .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-info-color, currentcolor) !important;
+}
+
+.hl.lean div.docstring {
+  font-family: var(--verso-text-font-family, sans-serif);
+  white-space: normal;
+  max-width: calc(min(40rem, 90vw));
+  width: max-content;
+}
+
+.hl.lean div.docstring > :last-child {
+  margin-bottom: 0;
+}
+
+.hl.lean div.docstring > :first-child {
+  margin-top: 0;
+}
+
+.hl.lean .hover-info .sep {
+  display: block;
+  width: auto;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  height: 1px;
+  border-top: 1px solid var(--verso-tooltip-separator-color, #ccc);
+}
+
+.hl.lean code {
+  font-family: var(--verso-code-font-family);
+}
+
+.hl.lean .tactic-state {
+  display: none;
+  position: relative;
+  width: fit-content;
+  border: 1px solid var(--verso-tactic-state-border-color, #888888);
+  border-radius: 0.1rem;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  color: var(--verso-tactic-state-color, black);
+  background-color: var(--verso-tactic-state-bg-color, white);
+}
+
+.hl.lean.popup .tactic-state {
+  position: static;
+  display: block;
+  width: auto;
+  border: none;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  background-color: var(--verso-tactic-state-bg-color, white);
+}
+
+
+.hl.lean .tactic {
+  position: relative;
+  display: inline;
+  vertical-align: top;
+  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.hl.lean .tactic:has(> .tactic-toggle:checked) {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+}
+
+.hl.lean .tactic-toggle:checked ~ .tactic-state {
+  display: inline-block;
+  vertical-align: top;
+  grid-row: 2;
+  justify-self: start;
+}
+
+.hl.lean .tactic > label {
+  position: relative;
+  grid-row: 1;
+  display: inline;
+}
+
+@media (hover: hover) {
+  /* Highlight a region on hover only when its own toggle is unchecked, and only the innermost
+     hovered region: `label:hover` bubbles to ancestor labels, so suppress the highlight on a region
+     whose label contains a more deeply nested hovered tactic label. The region's proof state is the
+     tooltip for everything else in its label, so the label keeps its highlight while any of that
+     content is hovered. */
+  .hl.lean .tactic:has(> .tactic-toggle:not(:checked)) > label:hover:not(:has(.tactic > label:hover)) {
+    background-color: var(--verso-code-hover-bg-color, #eeeeee);
+  }
+}
+
+.hl.lean .tactic-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .tactic > label::after {
+  content: "";
+  border: 1px solid var(--verso-tactic-toggle-color, #bbbbbb);
+  /* These need to be em, not rem, to scale with the font */
+  border-radius: 1em;
+  height: 0.25em;
+  vertical-align: middle;
+  width: 0.6em;
+  margin-left: 0.1em;
+  margin-right: 0.1em;
+  display: inline-block;
+  transition: all 0.5s;
+}
+
+/*
+@media (hover: hover) {
+  .hl.lean .tactic > label:hover::after {
+    border: 1px solid #aaaaaa;
+    background-color: #aaaaaa;
+    transition: all 0.5s;
+  }
+}
+*/
+
+.hl.lean .tactic > label:has(+ .tactic-toggle:checked)::after {
+  border: 1px solid var(--verso-tactic-toggle-checked-color, #999999);
+  background-color: var(--verso-tactic-toggle-checked-color, #999999);
+  transition: all 0.5s;
+}
+
+.hl.lean .tactic-state .goal + .goal {
+  margin-top: 1.5em;
+}
+
+/*
+Some CSS frameworks customize details/summary in ways not compatible with Verso's output.
+*/
+
+.hl.lean details {
+  display: block !important;
+  margin: 0;
+}
+
+.hl.lean details summary {
+  display: list-item !important;
+  margin: 0;
+}
+
+.hl.lean details summary:focus {
+  outline: none;
+  outline-offset: none;
+  color: inherit;
+}
+
+.hl.lean ul > li {
+  margin-bottom: 0;
+}
+
+.hl.lean details summary::marker {
+  display: inline !important;
+}
+
+.hl.lean details > summary:first-of-type {
+  list-style-type: disclosure-closed;
+  list-style-position: inside;
+}
+
+.hl.lean details[open] > summary:first-of-type {
+  list-style-type: disclosure-open;
+}
+
+.hl.lean details summary::before, .hl.lean details summary::after {
+  content: "" !important;
+  background: none;
+  display: none;
+}
+
+.hl.lean .tactic-state summary {
+  /* These need to be em, not rem, to scale with the font */
+  margin-left: -0.5em;
+}
+
+.hl.lean .tactic-state details {
+  /* These need to be em, not rem, to scale with the font */
+  padding-left: 0.5em;
+}
+
+.hl.lean .case-label {
+  display: block;
+  position: relative;
+}
+
+.hl.lean .case-label input[type="checkbox"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"])::before {
+  display: inline-block;
+  background-color: currentcolor;
+  content: ' ';
+  transition: ease 0.2s;
+  margin-right: 0.7em;
+  clip-path: polygon(100% 0, 0 0, 50% 100%);
+  width: 0.6em;
+  height: 0.6em;
+  vertical-align: middle;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:not(:checked))::before {
+  transform: rotate(-90deg);
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]) {
+
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:checked) {
+
+}
+
+
+.hl.lean .labeled-case > :not(:first-child) {
+  max-height: 0px;
+  display: block;
+  overflow: hidden;
+  transition: max-height 0.1s ease-in;
+  /* These need to be em, not rem, to scale with the font */
+  margin-left: 0.5em;
+  margin-top: 0.1em;
+}
+
+.hl.lean .labeled-case:has(.case-label input[type="checkbox"]:checked) > :not(:first-child) {
+  max-height: 100%;
+}
+
+
+.hl.lean .goal-name::before {
+  font-style: normal;
+  content: "case ";
+}
+
+.hl.lean .goal-name {
+  font-style: italic;
+  font-family: var(--verso-code-font-family);
+  color: inherit;
+}
+
+.hl.lean .hypotheses {
+  display: table;
+}
+
+.hl.lean .hypothesis {
+  display: table-row;
+}
+
+.hl.lean .hypothesis > * {
+  display: table-cell;
+}
+
+
+.hl.lean .hypotheses .colon {
+  text-align: center;
+  /* This needs to be em, not rem, to scale with the font */
+  min-width: 1em;
+}
+
+.hl.lean .hypotheses .name {
+  text-align: right;
+}
+
+.hl.lean .hypotheses .name,
+.hl.lean .hypotheses .type,
+.hl.lean .conclusion .type {
+  font-family: var(--verso-code-font-family);
+}
+
+.tippy-box {
+  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/*
+Tippy's stylesheet paints each arrow's fill triangle with the arrow element's `color` (its
+placement-specific `::before` rules use `border-color: initial`, which is `currentcolor`),
+and its border extension paints the outline triangle with the box's border color. Setting
+`color` on the arrow therefore matches it to the tooltip background for every placement.
+*/
+.tippy-box[data-theme~='lean'] {
+  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-color, black);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+}
+.tippy-box[data-theme~='lean'] > .tippy-arrow {
+  color: var(--verso-tooltip-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::before {
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::after {
+  bottom: -11px;
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::before {
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::after {
+  top: -11px;
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::before {
+  border-width: 11px 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::after {
+  right: -11px;
+  border-width: 11px 0 11px 11px;
+}
+
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::before {
+  border-width: 11px 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::after {
+  left: -11px;
+  border-width: 11px 11px 11px 0;
+}
+
+
+
+.tippy-box[data-theme~='warning'] {
+  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-warning-color, black);
+  border: 3px solid var(--verso-tooltip-warning-border-color, #ffd580);
+}
+.tippy-box[data-theme~='warning'] > .tippy-arrow {
+  color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='error'] {
+  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-error-color, black);
+  border: 3px solid var(--verso-tooltip-error-border-color, #ffb3b3);
+}
+.tippy-box[data-theme~='error'] > .tippy-arrow {
+  color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='info'] {
+  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-info-color, black);
+  border: 3px solid var(--verso-tooltip-info-border-color, #4777ff);
+}
+.tippy-box[data-theme~='info'] > .tippy-arrow {
+  color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='tactic'] {
+  background-color: var(--verso-tactic-state-bg-color, white);
+  color: var(--verso-tactic-state-color, black);
+  border: 1px solid var(--verso-tactic-state-border-color, #888888);
+}
+.tippy-box[data-theme~='tactic'] > .tippy-arrow {
+  color: var(--verso-tactic-state-bg-color, white);
+}
+
+.extra-doc-links {
+  list-style-type: none;
+  margin-left: 0;
+  padding: 0;
+}
+
+.extra-doc-links > li {
+  display: inline-block;
+}
+
+.extra-doc-links > li:not(:last-child)::after {
+  content: '|';
+  display: inline-block;
+  margin: 0 0.25em;
+}
+
+.verso-message .trace {
+  display: block;
+}
+
+.verso-message .trace > summary::marker {
+  color: var(--verso-text-color, black);
+}
+
+.verso-message .trace-children {
+  margin: 0;
+  padding: 0;
+}
+
+.verso-message .trace-children > li {
+  list-style-type: none;
+  margin-left: 1.5em;
+}
+
+.verso-message .trace-children > li:not(:has(.trace)) {
+  margin-left: 0;
+}
+
+.verso-message .trace-class {
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+}
+
+.verso-message .text {
+  white-space: pre-wrap;
+}
+
 </style><style>
 .grh-figure {
   max-inline-size: min(100%, 30rem);
@@ -6746,6 +7070,330 @@ body {
   font-size: 0.85rem;
 }
 
+/* Views (realization-views.mjs). A card shows one realization language at a time;
+   parts of other views are hidden. The heading's switcher names the view shown. */
+[data-bp-view-hidden],
+.bp_view_mark[hidden],
+.bp_view_bar_summary[hidden] {
+  display: none !important;
+}
+
+.bp_view_switcher {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-left: 0.35rem;
+}
+
+.bp_view_mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-weight: 700;
+  color: var(--bp-color-text-strong);
+}
+
+.bp_view_mark .bp_view_mark_symbol {
+  font-weight: 700;
+}
+
+.bp_view_mark.bp_realization_status_complete .bp_view_mark_symbol {
+  color: var(--bp-color-status-success-text);
+}
+
+.bp_view_mark.bp_realization_status_open .bp_view_mark_symbol,
+.bp_view_mark.bp_realization_status_unfinished .bp_view_mark_symbol {
+  color: var(--bp-color-status-warning-text);
+}
+
+.bp_view_mark.bp_realization_status_unassessed .bp_view_mark_symbol,
+.bp_view_mark_missing {
+  color: var(--bp-color-text-faint);
+}
+
+.bp_view_switcher_button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 1.5rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--bp-color-border-soft);
+  border-radius: var(--bp-radius-sm);
+  background: var(--bp-color-surface);
+  color: var(--bp-color-text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bp_view_switcher_button:hover,
+.bp_view_switcher_button[aria-expanded="true"] {
+  border-color: var(--bp-color-border-strong);
+  color: var(--bp-color-text-strong);
+}
+
+/* Another view than the document's is tinted, so a switched card stands out. */
+.bp_view_switcher[data-bp-view-switched] {
+  padding: 0 0.1rem 0 0.4rem;
+  border-radius: var(--bp-radius-sm);
+  background: var(--bp-color-status-warning-surface);
+}
+
+.bp_view_banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--bp-radius-sm);
+  background: var(--bp-color-status-warning-surface);
+  color: var(--bp-color-text);
+  font-size: 0.85rem;
+}
+
+.bp_view_banner > span {
+  flex: 1 1 auto;
+}
+
+.bp_view_back {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bp-color-link);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bp_view_back:hover {
+  text-decoration: underline;
+}
+
+.bp_preview_panel.bp_view_menu_panel {
+  position: fixed;
+  z-index: 60;
+  width: min(26rem, calc(100vw - 1.5rem));
+}
+
+.bp_view_menu_panel:not([data-bp-placed]) {
+  visibility: hidden;
+}
+
+.bp_view_menu {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+}
+
+.bp_view_choice {
+  display: grid;
+  grid-template-columns: 1rem 3.75rem minmax(0, 1fr) auto;
+  column-gap: 0.5rem;
+  align-items: baseline;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  border-radius: var(--bp-radius-sm);
+  background: none;
+  color: var(--bp-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bp_view_choice:hover,
+.bp_view_choice:focus-visible {
+  background: var(--bp-color-surface-subtle);
+}
+
+.bp_view_choice[aria-checked="true"] {
+  background: var(--bp-color-surface-muted);
+}
+
+.bp_view_choice[aria-checked="true"] .bp_view_choice_check::before {
+  content: "✓";
+  color: var(--bp-color-link);
+  font-weight: 700;
+}
+
+.bp_view_choice_name {
+  font-weight: 700;
+  color: var(--bp-color-text-strong);
+}
+
+.bp_view_choice_source {
+  overflow: hidden;
+  color: var(--bp-color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bp_view_choice_source code {
+  font-size: 0.8rem;
+}
+
+.bp_view_menu_footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.5rem 0.1rem;
+  border-top: 1px solid var(--bp-color-border-soft);
+  font-size: 0.8125rem;
+}
+
+.bp_view_everywhere {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.bp_view_menu_note {
+  color: var(--bp-color-text-faint);
+}
+
+/* A view's part replaces the Lean code: its content, requirements and links. */
+.bp_realization_view_wrapper {
+  background: var(--bp-color-surface-muted);
+}
+
+.bp_realization_view {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  font-size: 0.875rem;
+}
+
+.bp_realization_view_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+}
+
+.bp_realization_view_statuses {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  margin-left: auto;
+}
+
+.bp_realization_view_content .bp_comparison_document {
+  margin: 0;
+}
+
+.bp_view_also_row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--bp-color-border-soft);
+  color: var(--bp-color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.bp_view_also {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bp-color-text-strong);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bp_view_also:hover {
+  text-decoration: underline;
+}
+
+/* A node with no realization in the page's view says so instead of falling back. */
+.bp_view_missing_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  border-style: dashed;
+  color: var(--bp-color-text-muted);
+  font-size: 0.875rem;
+}
+
+.bp_view_missing_text {
+  flex: 1 1 auto;
+}
+
+/* The page-wide control, under the page title, kept in view below Verso's bar. */
+.bp_view_bar {
+  position: sticky;
+  top: var(--verso-header-height, 0px);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0.45rem 0;
+  background: var(--bp-color-surface);
+}
+
+.bp_view_bar_control {
+  display: inline-flex;
+  align-self: flex-start;
+  overflow: hidden;
+  border: 1px solid var(--bp-color-border);
+  border-radius: var(--bp-radius-md);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.bp_view_bar_label {
+  padding: 0.3rem 0.6rem;
+  border-right: 1px solid var(--bp-color-border-soft);
+  color: var(--bp-color-text-faint);
+  font-weight: 500;
+}
+
+.bp_view_bar_control button {
+  min-height: 1.9rem;
+  padding: 0.2rem 0.75rem;
+  border: 0;
+  border-right: 1px solid var(--bp-color-border-soft);
+  background: var(--bp-color-surface);
+  color: var(--bp-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.bp_view_bar_control button:last-child {
+  border-right: 0;
+}
+
+.bp_view_bar_control button[aria-checked="true"] {
+  background: var(--bp-color-text-strong);
+  color: var(--bp-color-surface);
+}
+
+.bp_view_bar_summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1.1rem;
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--bp-radius-sm);
+  background: var(--bp-color-surface-muted);
+  color: var(--bp-color-text);
+  font-size: 0.8125rem;
+}
+
+.bp_view_bar_note {
+  margin-left: auto;
+  color: var(--bp-color-text-faint);
+}
+
 .bp_comparison {
   display: flex;
   flex-direction: column;
@@ -8720,7 +9368,7 @@ estimate controls the determinant ratio. Both enter the
 <code>∑ δ_l log l ≤ δ</code> such that for each <code>ι</code> an <code>ι</code>-integral matrix, with determinant of valuation at
 most <code>δ_l</code>, takes <code>y</code> to forms integral at <code>ι</code>. Suppose that <code>y</code> has covolume at most <code>c</code>: the Gram
 determinant of every conjugate of the untwisted lift <code>D.Θ 1 y</code> is at most <code>exp c</code> in absolute value.
-Then <code>c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)</code>.</p></div></div><div class="bp_wrapper bp_code_panel_wrapper" data-bp-owner="long_forms"><details class="bp_code_block bp_code_panel" open="open"><summary class="bp_heading lemma_thmheading" title="Lean declaration display for long_forms: Lean declarations (all present: 1/1)"><span class="bp_heading_title_row"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Lean<span class="bp_code_for"> code for Theorem 7.1</span></span></span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root" data-bp-template-preview-root="true" data-bp-template-preview-panel-class="bp_code_summary_preview_panel" data-bp-template-preview-template-selector="template.bp_code_summary_preview_tpl[data-bp-preview-id]" data-bp-template-preview-trigger-selector=".bp_code_summary_preview_wrap_active[data-bp-preview-id]" data-bp-template-preview-key-attr="data-bp-preview-id" data-bp-template-preview-title-attr="data-bp-preview-title" data-bp-template-preview-trigger-bound-attr="data-bp-bound" data-bp-template-preview-mode="hover" data-bp-template-preview-placement="anchored" data-bp-template-preview-close-label="Close Lean code preview" data-bp-template-preview-eyebrow="Lean code"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="long_forms" tabindex="0" role="button" aria-label="Lean declaration display for long_forms: Lean declarations (all present: 1/1)"><span class="bp_code_panel_summary"><span class="bp_code_panel_decls"><code>New.Data.integral_forms_long</code></span><span class="bp_code_panel_status bp_code_link_status_proved"><span class="bp_code_status_symbol">✓</span>complete</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content"><ul class="bp_code_decl_list"><li class="bp_code_decl_item"><span class="bp_code_decl_mark bp_code_link_status_proved" aria-hidden="true"><span class="bp_code_status_symbol">✓</span></span><span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002ENew-002EData-002Eintegral-005Fforms-005Flong" data-bp-preview-title="New.Data.integral_forms_long" data-bp-preview-key="Informal.LeanCodePreview.New.Data.integral_forms_long" data-bp-preview-eyebrow="Lean declaration"><a href="Integral-forms-are-long/#--informal-external-decl-840-New___Data___integral_forms_long"><code>New.Data.integral_forms_long</code></a></span></span><span class="bp_code_decl_kind">theorem</span><span class="bp_code_decl_status bp_code_decl_status_ok">complete</span></li></ul></div></template></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list"><li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-840-New___Data___integral_forms_long"><div class="bp_external_decl_rendered"><div class="declaration decl theorem" data-decl="New.Data.integral_forms_long" data-kind="theorem"><div class="bp_external_decl_kicker"><div class="bp_external_decl_kicker_main"><span class="bp_external_decl_kind">theorem</span><span class="bp_external_decl_source">defined in <a class="bp_external_decl_source_path" href="https://github.com/leanprover-community/riemann-hypothesis/blob/cebbd89278ddbc159aa0b878fbd4061705b62c22/src/New/Determinant/Twist/LongForms.lean#L271-L289">New/Determinant/Twist/LongForms.lean</a></span></div><div class="bp_external_decl_kicker_status"><span class="bp_external_status_badge bp_external_decl_header_status bp_external_decl_ok">complete</span></div></div><div class="bp_external_decl_signature_wrap"><div class="wide-only"><pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="inter-text"></span><span class="const token" data-binding="const-New.Data.integral_forms_long" data-verso-hover="411">New.Data.integral_forms_long</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.390" data-verso-hover="14">P</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-New.Parameters" data-verso-hover="15">New.Parameters</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.392" data-verso-hover="16">D</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-New.Data" data-verso-hover="17">New.Data</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.390" data-verso-hover="14">P</span><span class="unknown token" data-binding>}</span><span class="inter-text">
+Then <code>c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)</code>.</p></div></div><div class="bp_wrapper bp_code_panel_wrapper" data-bp-owner="long_forms"><details class="bp_code_block bp_code_panel" open="open"><summary class="bp_heading lemma_thmheading" title="Lean declaration display for long_forms: Lean declarations (all present: 1/1)"><span class="bp_heading_title_row"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Lean<span class="bp_code_for"> code for Theorem 7.1</span></span></span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root" data-bp-template-preview-root="true" data-bp-template-preview-panel-class="bp_code_summary_preview_panel" data-bp-template-preview-template-selector="template.bp_code_summary_preview_tpl[data-bp-preview-id]" data-bp-template-preview-trigger-selector=".bp_code_summary_preview_wrap_active[data-bp-preview-id]" data-bp-template-preview-key-attr="data-bp-preview-id" data-bp-template-preview-title-attr="data-bp-preview-title" data-bp-template-preview-trigger-bound-attr="data-bp-bound" data-bp-template-preview-mode="hover" data-bp-template-preview-placement="anchored" data-bp-template-preview-close-label="Close Lean code preview" data-bp-template-preview-eyebrow="Lean code"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="long_forms" tabindex="0" role="button" aria-label="Lean declaration display for long_forms: Lean declarations (all present: 1/1)"><span class="bp_code_panel_summary"><span class="bp_code_panel_decls"><code>New.Data.integral_forms_long</code></span><span class="bp_code_panel_status bp_code_link_status_proved"><span class="bp_code_status_symbol">✓</span>complete</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content"><ul class="bp_code_decl_list"><li class="bp_code_decl_item"><span class="bp_code_decl_mark bp_code_link_status_proved" aria-hidden="true"><span class="bp_code_status_symbol">✓</span></span><span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002ENew-002EData-002Eintegral-005Fforms-005Flong" data-bp-preview-title="New.Data.integral_forms_long" data-bp-preview-key="Informal.LeanCodePreview.New.Data.integral_forms_long" data-bp-preview-eyebrow="Lean declaration"><a href="Integral-forms-are-long/#--informal-external-decl-840-New___Data___integral_forms_long"><code>New.Data.integral_forms_long</code></a></span></span><span class="bp_code_decl_kind">theorem</span><span class="bp_code_decl_status bp_code_decl_status_ok">complete</span></li></ul></div></template></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list"><li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-840-New___Data___integral_forms_long"><div class="bp_external_decl_rendered"><div class="declaration decl theorem" data-decl="New.Data.integral_forms_long" data-kind="theorem"><div class="bp_external_decl_kicker"><div class="bp_external_decl_kicker_main"><span class="bp_external_decl_kind">theorem</span><span class="bp_external_decl_source">defined in <a class="bp_external_decl_source_path" href="https://github.com/leanprover-community/riemann-hypothesis/blob/ae94e16db199537210ca3ac4a6937a8fd89b0e50/src/New/Determinant/Twist/LongForms.lean#L271-L289">New/Determinant/Twist/LongForms.lean</a></span></div><div class="bp_external_decl_kicker_status"><span class="bp_external_status_badge bp_external_decl_header_status bp_external_decl_ok">complete</span></div></div><div class="bp_external_decl_signature_wrap"><div class="wide-only"><pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="inter-text"></span><span class="const token" data-binding="const-New.Data.integral_forms_long" data-verso-hover="411">New.Data.integral_forms_long</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.390" data-verso-hover="14">P</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-New.Parameters" data-verso-hover="15">New.Parameters</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.392" data-verso-hover="16">D</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-New.Data" data-verso-hover="17">New.Data</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.390" data-verso-hover="14">P</span><span class="unknown token" data-binding>}</span><span class="inter-text">
   </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.393" data-verso-hover="39">n</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="40">ℕ</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.398" data-verso-hover="101">y</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Fin" data-verso-hover="102">Fin</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.393" data-verso-hover="39">n</span><span class="inter-text"> </span><span class="unknown token" data-binding>→</span><span class="inter-text"> </span><span class="unknown token" data-binding>↥</span><span class="var token" data-binding="var-_uniq.392" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetForms" data-verso-hover="103">targetForms</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.399" data-verso-hover="33">δ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.400" data-verso-hover="33">c</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Real" data-verso-hover="34">ℝ</span><span class="unknown token" data-binding>}</span><span class="inter-text">
   </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.401" data-verso-hover="412">hy</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-LinearIndependent" data-verso-hover="413">LinearIndependent</span><span class="inter-text"> </span><span class="const token" data-binding="const-Complex" data-verso-hover="70">ℂ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.398" data-verso-hover="101">y</span><span class="unknown token" data-binding>)</span><span class="inter-text">
   </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.408" data-verso-hover="414">hn</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">(</span><span class="unknown token" data-binding>1</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">-</span><span class="inter-text"> </span><span class="unknown token" data-binding>4</span><span class="inter-text"> </span><span class="const token" data-binding="const-HDiv.hDiv" data-verso-hover="27">/</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.392" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.b" data-verso-hover="116">b</span><span class="inter-text"> </span><span class="const token" data-binding="const-HPow.hPow" data-verso-hover="26">^</span><span class="inter-text"> </span><span class="unknown token" data-binding>2</span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.392" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetDim" data-verso-hover="114">targetDim</span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le" data-verso-hover="22">≤</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.393" data-verso-hover="39">n</span><span class="unknown token" data-binding>)</span><span class="inter-text">
