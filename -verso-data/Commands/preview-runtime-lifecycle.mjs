@@ -243,18 +243,24 @@ import { normalizePanelBehavior, readElementOption, readFunctionOption, readNumb
     return keys.reduce(function (sum, key) { return sum + (parseFloat(style[key]) || 0); }, 0);
   }
 
+  // A cap also lifts the panel's CSS minimum: a panel kept wider than its room would
+  // be pushed back over its own anchor.
   function capPanelSize(panel, vertical, limit) {
     const frame = boxFrame(getComputedStyle(panel), vertical);
     if (vertical) {
+      panel.style.minHeight = "0";
       panel.style.maxHeight = Math.max(0, limit - frame) + "px";
       panel.style.overflowY = "auto";
     } else {
+      panel.style.minWidth = "0";
       panel.style.maxWidth = Math.max(0, limit - frame) + "px";
     }
     return panel.getBoundingClientRect();
   }
 
   function clearPanelSizeCaps(panel) {
+    panel.style.minWidth = "";
+    panel.style.minHeight = "";
     panel.style.maxWidth = "";
     panel.style.maxHeight = "";
     panel.style.overflowY = "";
@@ -292,7 +298,11 @@ import { normalizePanelBehavior, readElementOption, readFunctionOption, readNumb
     const room = Math.max(0, useAfter ? after : before);
     if (mainSize() > room) size = capPanelSize(panel, vertical, room);
     if (!vertical && size.height > bounds.bottom - bounds.top) size = capPanelSize(panel, true, bounds.bottom - bounds.top);
-    const main = useAfter ? end + offset : start - offset - mainSize();
+    // Kept inside the bounds even when the anchor has scrolled out of them, so a
+    // pinned panel stays reachable, close button included.
+    const mainLow = vertical ? bounds.top : bounds.left;
+    const mainHigh = (vertical ? bounds.bottom : bounds.right) - mainSize();
+    const main = Math.max(mainLow, Math.min(useAfter ? end + offset : start - offset - mainSize(), mainHigh));
     let left;
     let top;
     if (vertical) {

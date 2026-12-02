@@ -69,12 +69,25 @@ import { bindCloseOnce, bindDismissHandlers, bindPanelRepositioner, bindPreviewT
     placeAnchoredPanel(panel, null);
   }
 
+  // Each surface's own close, so closing it from outside also runs its owner's
+  // cleanup (expanded state, document listeners).
+  const surfaceDismissers = new WeakMap();
+
+  /**
+   * Close every preview panel under `root`. A panel with a surface closes through it,
+   * hidden or not, so content its owner is still waiting for is cancelled too.
+   */
   export function hidePreviewSurfaces(root) {
     const scope = root instanceof Element || root instanceof Document ? root : document;
     const selector = ".bp_preview_panel";
     const hidePanel = function (panel) {
       if (!(panel instanceof HTMLElement)) return;
-      panel.hidden = true;
+      const dismiss = surfaceDismissers.get(panel);
+      if (dismiss) {
+        dismiss();
+      } else {
+        panel.hidden = true;
+      }
       resetPanelPosition(panel);
     };
     if (scope instanceof Element && scope.matches(selector)) {
@@ -416,6 +429,15 @@ import { bindCloseOnce, bindDismissHandlers, bindPanelRepositioner, bindPreviewT
     };
 
     surface.setBehavior(surface.behavior);
+    // Runs even for a hidden panel: its owner may be waiting on content, and its
+    // close cancels that, so the content cannot appear after the dismissal.
+    surfaceDismissers.set(panel, function () {
+      if (onClose) {
+        onClose(surface, null);
+      } else {
+        surface.hideContent();
+      }
+    });
     return surface;
   }
 
