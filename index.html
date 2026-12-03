@@ -175,6 +175,41 @@
 body {
   font-family: var(--verso-structure-font-family, sans-serif);
 }
+</style><style>
+.grh-figure {
+  max-inline-size: min(100%, 30rem);
+  margin-block: 1.75rem;
+  margin-inline: auto;
+}
+.grh-figure > svg {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  background: var(--bp-color-surface, #ffffff);
+  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
+  border-radius: var(--bp-radius-lg, 0.5rem);
+}
+/* Keep the exchange title below the view controls after a fragment jump. */
+#grh-figure-exchange {
+  scroll-margin-top: max(8rem, calc(64rem - 100dvh));
+}
+#grh-figure-spine .grh-spine-link {
+  cursor: pointer;
+}
+#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
+  text-decoration: underline;
+}
+#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
+  stroke: #18263b;
+  stroke-width: 5;
+}
+.grh-figure > figcaption {
+  color: var(--bp-color-text-muted, #334155);
+  margin-block-start: .65rem;
+  line-height: 1.5;
+  font-size: .95em;
+}
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
 .bp_external_markup_node .bp_external_markup_notice {
@@ -976,6 +1011,777 @@ body {
 }
 .namedocs:has(input[data-parent-idx="49"]:checked):has(.inheritance[data-inherited-from="49"]:hover) [data-inherited-from]:not([data-inherited-from="49"]) {
   opacity: 0.5;
+}
+</style><style>
+
+.hl.lean {
+  white-space: pre;
+  font-weight: normal;
+  font-style: normal;
+  font-size: inherit;
+}
+
+.hl.lean .keyword {
+  color: var(--verso-code-keyword-color,);
+  font-weight: var(--verso-code-keyword-weight, bold);
+  font-style: var(--verso-code-keyword-style, normal);
+  font-family: var(--verso-code-keyword-font-family,);
+}
+
+.hl.lean .const {
+  color: var(--verso-code-const-color,);
+  font-weight: var(--verso-code-const-weight, normal);
+  font-style: var(--verso-code-const-style, normal);
+  font-family: var(--verso-code-const-font-family,);
+}
+
+.hl.lean .var {
+  color: var(--verso-code-var-color,);
+  font-weight: var(--verso-code-var-weight, normal);
+  font-style: var(--verso-code-var-style, italic);
+  font-family: var(--verso-code-var-font-family,);
+
+  position: relative;
+}
+
+.hl.lean .literal, .hl.lean .unknown {
+  color: var(--verso-code-color,);
+  font-weight: normal;
+  font-style: normal;
+  font-family: var(--verso-code-font-family,);
+}
+
+/* These lexically-classified token kinds default to the `.unknown` appearance. The rule follows
+   `.const` so it wins for the `anon-ctor` tokens, which also carry the `const` class. */
+.hl.lean .anon-ctor,
+.hl.lean .number,
+.hl.lean .char,
+.hl.lean .comment,
+.hl.lean .punctuation,
+.hl.lean .delim,
+.hl.lean .wildcard {
+  color: var(--verso-code-color,);
+  font-weight: normal;
+  font-style: normal;
+  font-family: var(--verso-code-font-family,);
+}
+
+.hover-container {
+  width: 0;
+  height: 0;
+  position: relative;
+  display: inline;
+}
+
+.hl.lean a {
+  color: inherit;
+  text-decoration: currentcolor underline dotted;
+}
+
+.hl.lean a:hover {
+  text-decoration: currentcolor underline solid;
+}
+
+/* Links inside tooltips show their underline only when hovered. */
+.tippy-box .hl.lean a {
+  text-decoration: none;
+}
+
+.hl.lean .hover-info {
+  white-space: normal;
+}
+
+.hl.lean .token .hover-info {
+  display: none;
+  position: absolute;
+  color: var(--verso-tooltip-color, black);
+  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+  padding: 0.5rem;
+  z-index: 300;
+}
+
+.hl.lean .hover-info.messages {
+  max-height: 10rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding: 0 0.5rem 0 0;
+  display: block;
+}
+
+.hl.lean .hover-info code {
+  white-space: pre-wrap;
+  background: none;
+}
+
+.hl.lean .hover-info code:not(.verso-message) {
+  color: var(--verso-tooltip-color, black);
+}
+
+.hl.lean .hover-info.messages > code {
+  padding: 0.5rem;
+  display: block;
+  width: fit-content;
+}
+
+.hl.lean .hover-info.messages > code:only-child {
+  margin: 0;
+}
+
+.hl.lean .hover-info.messages > code {
+  margin: 0.1rem;
+}
+
+.hl.lean .hover-info.messages > code:not(:first-child) {
+  margin-top: 0rem;
+}
+
+.hl.lean {
+}
+
+.hl.lean.block {
+  display: block;
+}
+
+.hl.lean.inline {
+  display: inline;
+  white-space: pre-wrap;
+}
+
+.hl.lean * {
+}
+
+.hl.lean .token {
+  transition: all 0.25s; /* Slight fade for highlights */
+}
+
+@media (hover: hover) {
+  /* Hovered content nested in a collapsed tactic region keeps its plain background: the
+     region's proof state is the tooltip that appears there, and its label is what
+     highlights. `:where` keeps the exclusion out of the specificity computation. */
+  .hl.lean .token.binding-hl,
+  .hl.lean :is(.literal, .token.typed, .token[data-verso-hover]):hover:not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
+    background-color: var(--verso-code-hover-bg-color, #eeeeee);
+    border-radius: 2px;
+    transition: none;
+  }
+
+  /* Within a hovered message span, token hover backgrounds are removed so the span's own
+     hover background shows across the whole span. The exception is a hovered documented
+     token, which keeps its background because its tooltip is the one shown. */
+  .hl.lean .has-info:hover .token.binding-hl:not(:hover),
+  .hl.lean .has-info:hover .token.binding-hl:not([data-verso-hover]),
+  .hl.lean .has-info:hover .literal:hover:not([data-verso-hover]),
+  .hl.lean .has-info:hover .token.typed:hover:not([data-verso-hover]) {
+    background-color: transparent;
+  }
+}
+
+
+.hl.lean .has-info .token:not(.tactic-state):not(.tactic-state *), .hl.lean .has-info .inter-text:not(.tactic-state):not(.tactic-state *) {
+  text-decoration-style: wavy;
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+  text-decoration-skip-ink: none;
+}
+
+/*
+The underline color comes from the nearest enclosing message span: each severity's span rule
+sets `--verso--region-indicator-color`, which inherits, so a region nested inside one of
+another severity keeps its own indicator color.
+*/
+.hl.lean .has-info :not(.tactic-state):not(.tactic-state *) {
+  text-decoration-color: var(--verso--region-indicator-color);
+}
+
+.hl.lean .has-info .hover-info {
+  display: none;
+  position: absolute;
+  transform: translate(0.25rem, 0.3rem);
+  color: var(--verso-tooltip-color, black);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+  padding: 0.5rem;
+  z-index: 400;
+  text-align: left;
+}
+
+.hl.lean .has-info.error {
+  --verso--region-indicator-color: var(--verso-error-indicator-color, #ff0000);
+  --verso--region-hover-color: var(--verso-code-error-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-error-hover-bg-color, #ffb3b3);
+  color: var(--verso-code-error-color, currentcolor);
+  background-color: var(--verso-code-error-bg-color, transparent);
+}
+
+/*
+The hover highlight follows the tooltip: a message span highlights only when its own tooltip
+is the one that appears. When a hovered nested message span, a hovered documented token, or
+a hovered collapsed tactic label shows its own tooltip instead, the message span does not
+highlight. A span nested in a collapsed tactic region likewise stays plain, because hovering
+it shows the region's proof state; `:where` keeps that exclusion out of the specificity
+computation.
+
+The hover colors come from `--verso--region-hover-color` and `--verso--region-hover-bg-color`,
+which each severity's span rule sets. This keeps the hover conditions in this one rule, and
+because the properties inherit, a region nested inside one of another severity keeps its own
+hover colors.
+*/
+@media (hover: hover) {
+  .hl.lean .has-info:hover:not(:has(.has-info:hover)):not(:has([data-verso-hover]:hover)):not(:has(.tactic > label:hover + .tactic-toggle:not(:checked))):not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
+    color: var(--verso--region-hover-color, currentcolor);
+    background-color: var(--verso--region-hover-bg-color, transparent);
+  }
+}
+
+.hl.lean .hover-info.messages > code.error {
+  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-error-border-color, #ffb3b3);
+}
+
+/*
+A tooltip that shows only messages of the box's own severity leaves severity styling to the
+box itself. When messages of several severities share the tooltip, or a `mixed` tooltip
+combines messages with other content (such as documentation), each message keeps its
+severity accent to distinguish them.
+*/
+.tippy-box .hl.lean.mixed > .hover-info.messages {
+  margin-bottom: 0.5rem;
+}
+
+.tippy-box[data-theme~='error'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.warning)):not(:has(> code.information)) > code.error {
+  background: none;
+  border: none;
+}
+
+.error .verso-message, .error .verso-message .token, .error .verso-message label {
+  color: var(--verso-message-error-color, #cc0000);
+}
+
+.error .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-error-color, #cc0000) !important;
+}
+
+.hl.lean .has-info.warning {
+  --verso--region-indicator-color: var(--verso-warning-indicator-color, #e7a71d);
+  --verso--region-hover-color: var(--verso-code-warning-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-warning-hover-bg-color, #ffd580);
+  color: var(--verso-code-warning-color, currentcolor);
+  background-color: var(--verso-code-warning-bg-color, transparent);
+}
+
+.hl.lean .hover-info.messages > code.warning {
+  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-warning-border-color, #ffd580);
+}
+
+.lean-output {
+  border-left: 0.2em solid transparent;
+  padding: 0 0 0 0.5em;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.lean-output.error {
+  border-color: var(--verso-output-error-color, var(--verso-error-indicator-color, #ff0000));
+}
+
+.lean-output.information {
+  border-color: var(--verso-output-info-color, var(--verso-info-indicator-color, #4777ff));
+}
+
+.lean-output.warning {
+  border-color: var(--verso-output-warning-color, var(--verso-warning-indicator-color, #e7a71d));
+}
+
+.tippy-box[data-theme~='warning'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.information)) > code.warning {
+  background: none;
+  border: none;
+}
+
+.warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
+  color: var(--verso-message-warning-color, currentcolor);
+}
+
+.warning .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-warning-color, currentcolor) !important;
+}
+
+
+.hl.lean .has-info.information {
+  --verso--region-indicator-color: var(--verso-info-indicator-color, #4777ff);
+  --verso--region-hover-color: var(--verso-code-info-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-info-hover-bg-color, #4777ff);
+  color: var(--verso-code-info-color, currentcolor);
+  background-color: var(--verso-code-info-bg-color, transparent);
+}
+
+
+.hl.lean .hover-info.messages > code.information {
+  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-info-border-color, #4777ff);
+}
+
+.tippy-box[data-theme~='info'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.warning)) > code.information {
+  background: none;
+  border: none;
+}
+
+.information .verso-message, .information .verso-message .token, .information .verso-message label {
+  color: var(--verso-message-info-color, currentcolor);
+}
+
+.information .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-info-color, currentcolor) !important;
+}
+
+.hl.lean div.docstring {
+  font-family: var(--verso-text-font-family, sans-serif);
+  white-space: normal;
+  max-width: calc(min(40rem, 90vw));
+  width: max-content;
+}
+
+.hl.lean div.docstring > :last-child {
+  margin-bottom: 0;
+}
+
+.hl.lean div.docstring > :first-child {
+  margin-top: 0;
+}
+
+.hl.lean .hover-info .sep {
+  display: block;
+  width: auto;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  height: 1px;
+  border-top: 1px solid var(--verso-tooltip-separator-color, #ccc);
+}
+
+.hl.lean code {
+  font-family: var(--verso-code-font-family);
+}
+
+.hl.lean .tactic-state {
+  display: none;
+  position: relative;
+  width: fit-content;
+  border: 1px solid var(--verso-tactic-state-border-color, #888888);
+  border-radius: 0.1rem;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  color: var(--verso-tactic-state-color, black);
+  background-color: var(--verso-tactic-state-bg-color, white);
+}
+
+.hl.lean.popup .tactic-state {
+  position: static;
+  display: block;
+  width: auto;
+  border: none;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  background-color: var(--verso-tactic-state-bg-color, white);
+}
+
+
+.hl.lean .tactic {
+  position: relative;
+  display: inline;
+  vertical-align: top;
+  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.hl.lean .tactic:has(> .tactic-toggle:checked) {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+}
+
+.hl.lean .tactic-toggle:checked ~ .tactic-state {
+  display: inline-block;
+  vertical-align: top;
+  grid-row: 2;
+  justify-self: start;
+}
+
+.hl.lean .tactic > label {
+  position: relative;
+  grid-row: 1;
+  display: inline;
+}
+
+@media (hover: hover) {
+  /* Highlight a region on hover only when its own toggle is unchecked, and only the innermost
+     hovered region: `label:hover` bubbles to ancestor labels, so suppress the highlight on a region
+     whose label contains a more deeply nested hovered tactic label. The region's proof state is the
+     tooltip for everything else in its label, so the label keeps its highlight while any of that
+     content is hovered. */
+  .hl.lean .tactic:has(> .tactic-toggle:not(:checked)) > label:hover:not(:has(.tactic > label:hover)) {
+    background-color: var(--verso-code-hover-bg-color, #eeeeee);
+  }
+}
+
+.hl.lean .tactic-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .tactic > label::after {
+  content: "";
+  border: 1px solid var(--verso-tactic-toggle-color, #bbbbbb);
+  /* These need to be em, not rem, to scale with the font */
+  border-radius: 1em;
+  height: 0.25em;
+  vertical-align: middle;
+  width: 0.6em;
+  margin-left: 0.1em;
+  margin-right: 0.1em;
+  display: inline-block;
+  transition: all 0.5s;
+}
+
+/*
+@media (hover: hover) {
+  .hl.lean .tactic > label:hover::after {
+    border: 1px solid #aaaaaa;
+    background-color: #aaaaaa;
+    transition: all 0.5s;
+  }
+}
+*/
+
+.hl.lean .tactic > label:has(+ .tactic-toggle:checked)::after {
+  border: 1px solid var(--verso-tactic-toggle-checked-color, #999999);
+  background-color: var(--verso-tactic-toggle-checked-color, #999999);
+  transition: all 0.5s;
+}
+
+.hl.lean .tactic-state .goal + .goal {
+  margin-top: 1.5em;
+}
+
+/*
+Some CSS frameworks customize details/summary in ways not compatible with Verso's output.
+*/
+
+.hl.lean details {
+  display: block !important;
+  margin: 0;
+}
+
+.hl.lean details summary {
+  display: list-item !important;
+  margin: 0;
+}
+
+.hl.lean details summary:focus {
+  outline: none;
+  outline-offset: none;
+  color: inherit;
+}
+
+.hl.lean ul > li {
+  margin-bottom: 0;
+}
+
+.hl.lean details summary::marker {
+  display: inline !important;
+}
+
+.hl.lean details > summary:first-of-type {
+  list-style-type: disclosure-closed;
+  list-style-position: inside;
+}
+
+.hl.lean details[open] > summary:first-of-type {
+  list-style-type: disclosure-open;
+}
+
+.hl.lean details summary::before, .hl.lean details summary::after {
+  content: "" !important;
+  background: none;
+  display: none;
+}
+
+.hl.lean .tactic-state summary {
+  /* These need to be em, not rem, to scale with the font */
+  margin-left: -0.5em;
+}
+
+.hl.lean .tactic-state details {
+  /* These need to be em, not rem, to scale with the font */
+  padding-left: 0.5em;
+}
+
+.hl.lean .case-label {
+  display: block;
+  position: relative;
+}
+
+.hl.lean .case-label input[type="checkbox"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"])::before {
+  display: inline-block;
+  background-color: currentcolor;
+  content: ' ';
+  transition: ease 0.2s;
+  margin-right: 0.7em;
+  clip-path: polygon(100% 0, 0 0, 50% 100%);
+  width: 0.6em;
+  height: 0.6em;
+  vertical-align: middle;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:not(:checked))::before {
+  transform: rotate(-90deg);
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]) {
+
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:checked) {
+
+}
+
+
+.hl.lean .labeled-case > :not(:first-child) {
+  max-height: 0px;
+  display: block;
+  overflow: hidden;
+  transition: max-height 0.1s ease-in;
+  /* These need to be em, not rem, to scale with the font */
+  margin-left: 0.5em;
+  margin-top: 0.1em;
+}
+
+.hl.lean .labeled-case:has(.case-label input[type="checkbox"]:checked) > :not(:first-child) {
+  max-height: 100%;
+}
+
+
+.hl.lean .goal-name::before {
+  font-style: normal;
+  content: "case ";
+}
+
+.hl.lean .goal-name {
+  font-style: italic;
+  font-family: var(--verso-code-font-family);
+  color: inherit;
+}
+
+.hl.lean .hypotheses {
+  display: table;
+}
+
+.hl.lean .hypothesis {
+  display: table-row;
+}
+
+.hl.lean .hypothesis > * {
+  display: table-cell;
+}
+
+
+.hl.lean .hypotheses .colon {
+  text-align: center;
+  /* This needs to be em, not rem, to scale with the font */
+  min-width: 1em;
+}
+
+.hl.lean .hypotheses .name {
+  text-align: right;
+}
+
+.hl.lean .hypotheses .name,
+.hl.lean .hypotheses .type,
+.hl.lean .conclusion .type {
+  font-family: var(--verso-code-font-family);
+}
+
+.tippy-box {
+  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/*
+Tippy's stylesheet paints each arrow's fill triangle with the arrow element's `color` (its
+placement-specific `::before` rules use `border-color: initial`, which is `currentcolor`),
+and its border extension paints the outline triangle with the box's border color. Setting
+`color` on the arrow therefore matches it to the tooltip background for every placement.
+*/
+.tippy-box[data-theme~='lean'] {
+  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-color, black);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+}
+.tippy-box[data-theme~='lean'] > .tippy-arrow {
+  color: var(--verso-tooltip-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::before {
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::after {
+  bottom: -11px;
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::before {
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::after {
+  top: -11px;
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::before {
+  border-width: 11px 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::after {
+  right: -11px;
+  border-width: 11px 0 11px 11px;
+}
+
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::before {
+  border-width: 11px 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::after {
+  left: -11px;
+  border-width: 11px 11px 11px 0;
+}
+
+
+
+.tippy-box[data-theme~='warning'] {
+  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-warning-color, black);
+  border: 3px solid var(--verso-tooltip-warning-border-color, #ffd580);
+}
+.tippy-box[data-theme~='warning'] > .tippy-arrow {
+  color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='error'] {
+  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-error-color, black);
+  border: 3px solid var(--verso-tooltip-error-border-color, #ffb3b3);
+}
+.tippy-box[data-theme~='error'] > .tippy-arrow {
+  color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='info'] {
+  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-info-color, black);
+  border: 3px solid var(--verso-tooltip-info-border-color, #4777ff);
+}
+.tippy-box[data-theme~='info'] > .tippy-arrow {
+  color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='tactic'] {
+  background-color: var(--verso-tactic-state-bg-color, white);
+  color: var(--verso-tactic-state-color, black);
+  border: 1px solid var(--verso-tactic-state-border-color, #888888);
+}
+.tippy-box[data-theme~='tactic'] > .tippy-arrow {
+  color: var(--verso-tactic-state-bg-color, white);
+}
+
+.extra-doc-links {
+  list-style-type: none;
+  margin-left: 0;
+  padding: 0;
+}
+
+.extra-doc-links > li {
+  display: inline-block;
+}
+
+.extra-doc-links > li:not(:last-child)::after {
+  content: '|';
+  display: inline-block;
+  margin: 0 0.25em;
+}
+
+.verso-message .trace {
+  display: block;
+}
+
+.verso-message .trace > summary::marker {
+  color: var(--verso-text-color, black);
+}
+
+.verso-message .trace-children {
+  margin: 0;
+  padding: 0;
+}
+
+.verso-message .trace-children > li {
+  list-style-type: none;
+  margin-left: 1.5em;
+}
+
+.verso-message .trace-children > li:not(:has(.trace)) {
+  margin-left: 0;
+}
+
+.verso-message .trace-class {
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+}
+
+.verso-message .text {
+  white-space: pre-wrap;
+}
+
+</style><style>
+table.tabular {
+  margin: auto;
+  border-spacing: 1rem;
+}
+table.tabular.left-align {
+  margin-right: auto;
+  margin-left: 0;
+}
+table.tabular.center-align {
+  margin: auto;
+}
+table.tabular.right-align {
+  margin-left auto;
+  margin-right: 0;
+}
+table.tabular td, table.tabular th {
+  text-align: left;
+  vertical-align: top;
+}
+table.tabular td > p:first-child, table.tabular th > p:first-child {
+  margin-top: 0;
+}
+table.tabular td > p:last-child, table.tabular th > p:first-child {
+  margin-bottom: 0;
 }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
@@ -1823,6 +2629,140 @@ body {
   font-size: 0.85rem;
 }
 
+/* "Why not complete?": the requirements still open, the one to act on first at
+   the top, each with its reasons in the registry's codes and what it waits on. */
+.bp_explain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bp_explain_lead,
+.bp_explain_note,
+.bp_explain_cycle {
+  margin: 0;
+  color: var(--bp-color-text-muted);
+}
+
+.bp_explain_steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bp_explain_step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--bp-color-border-soft);
+  border-radius: var(--bp-radius-sm);
+}
+
+.bp_explain_first {
+  border-color: var(--bp-color-status-warning-border);
+  background: var(--bp-color-status-warning-surface);
+}
+
+.bp_explain_first_label {
+  color: var(--bp-color-status-warning-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bp_explain_step_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.9rem;
+}
+
+.bp_explain_where {
+  color: var(--bp-color-text-faint);
+  font-size: 0.8125rem;
+}
+
+.bp_explain_reasons,
+.bp_explain_waits ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--bp-color-text-muted);
+  font-size: 0.85rem;
+}
+
+.bp_explain_reasons code,
+.bp_explain_note code {
+  color: var(--bp-color-text-strong);
+  font-size: 0.8rem;
+}
+
+.bp_explain_waits {
+  font-size: 0.85rem;
+}
+
+/* What was recorded for a requirement: reviews and the axioms a proof relies on. */
+.bp_evidence_list {
+  flex-basis: 100%;
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--bp-color-text-muted);
+  font-size: 0.85rem;
+  list-style: "– ";
+}
+
+.bp_evidence code {
+  color: var(--bp-color-text-strong);
+  font-size: 0.8rem;
+}
+
+.bp_evidence_selected {
+  color: var(--bp-color-text-strong);
+}
+
+.bp_evidence_note {
+  display: block;
+  font-style: italic;
+}
+
+.bp_contract {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.bp_explain_waits > span {
+  color: var(--bp-color-text-muted);
+  font-weight: 600;
+}
+
+.bp_explain_group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bp_explain_group_label {
+  color: var(--bp-color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.bp_explain_of {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bp_explain_of_name {
+  font-weight: 600;
+  color: var(--bp-color-text-strong);
+}
+
 /* Views (realization-views.mjs). A card shows one realization language at a time;
    parts of other views are hidden. The heading's switcher names the view shown. */
 [data-bp-view-hidden],
@@ -2145,6 +3085,73 @@ body {
 .bp_view_bar_note {
   margin-left: auto;
   color: var(--bp-color-text-faint);
+}
+
+/* Narrow screens: a row of the card's views replaces the menu button, and the
+   page control's choices grow to touch size. */
+.bp_view_segments {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .bp_view_switcher_button {
+    display: none;
+  }
+
+  .bp_view_segments {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 0.4rem 0 0.3rem;
+    overflow: hidden;
+    border: 1px solid var(--bp-color-border);
+    border-radius: var(--bp-radius-md);
+  }
+
+  .bp_view_segments button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.05rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.3rem;
+    border: 0;
+    border-right: 1px solid var(--bp-color-border-soft);
+    background: var(--bp-color-surface);
+    color: var(--bp-color-text-strong);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .bp_view_segments button:last-child {
+    border-right: 0;
+  }
+
+  .bp_view_segment_status {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bp_view_segments button[aria-checked="true"] {
+    background: var(--bp-color-text-strong);
+    color: var(--bp-color-surface);
+  }
+
+  .bp_view_segments button[aria-checked="true"] .bp_view_segment_status {
+    color: var(--bp-color-surface);
+  }
+
+  .bp_view_bar_control button {
+    min-height: 2.75rem;
+  }
 }
 
 .bp_comparison {
@@ -3400,808 +4407,6 @@ div.theorem-style-definition div[class$="_thmheading"] {
     background-color: transparent;
     box-shadow: 0 0 0 0.18rem var(--bp-color-target-ring);
   }
-}
-</style><style>
-
-.hl.lean {
-  white-space: pre;
-  font-weight: normal;
-  font-style: normal;
-  font-size: inherit;
-}
-
-.hl.lean .keyword {
-  color: var(--verso-code-keyword-color,);
-  font-weight: var(--verso-code-keyword-weight, bold);
-  font-style: var(--verso-code-keyword-style, normal);
-  font-family: var(--verso-code-keyword-font-family,);
-}
-
-.hl.lean .const {
-  color: var(--verso-code-const-color,);
-  font-weight: var(--verso-code-const-weight, normal);
-  font-style: var(--verso-code-const-style, normal);
-  font-family: var(--verso-code-const-font-family,);
-}
-
-.hl.lean .var {
-  color: var(--verso-code-var-color,);
-  font-weight: var(--verso-code-var-weight, normal);
-  font-style: var(--verso-code-var-style, italic);
-  font-family: var(--verso-code-var-font-family,);
-
-  position: relative;
-}
-
-.hl.lean .literal, .hl.lean .unknown {
-  color: var(--verso-code-color,);
-  font-weight: normal;
-  font-style: normal;
-  font-family: var(--verso-code-font-family,);
-}
-
-/* These lexically-classified token kinds default to the `.unknown` appearance. The rule follows
-   `.const` so it wins for the `anon-ctor` tokens, which also carry the `const` class. */
-.hl.lean .anon-ctor,
-.hl.lean .number,
-.hl.lean .char,
-.hl.lean .comment,
-.hl.lean .punctuation,
-.hl.lean .delim,
-.hl.lean .wildcard {
-  color: var(--verso-code-color,);
-  font-weight: normal;
-  font-style: normal;
-  font-family: var(--verso-code-font-family,);
-}
-
-.hover-container {
-  width: 0;
-  height: 0;
-  position: relative;
-  display: inline;
-}
-
-.hl.lean a {
-  color: inherit;
-  text-decoration: currentcolor underline dotted;
-}
-
-.hl.lean a:hover {
-  text-decoration: currentcolor underline solid;
-}
-
-/* Links inside tooltips show their underline only when hovered. */
-.tippy-box .hl.lean a {
-  text-decoration: none;
-}
-
-.hl.lean .hover-info {
-  white-space: normal;
-}
-
-.hl.lean .token .hover-info {
-  display: none;
-  position: absolute;
-  color: var(--verso-tooltip-color, black);
-  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-  padding: 0.5rem;
-  z-index: 300;
-}
-
-.hl.lean .hover-info.messages {
-  max-height: 10rem;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
-  padding: 0 0.5rem 0 0;
-  display: block;
-}
-
-.hl.lean .hover-info code {
-  white-space: pre-wrap;
-  background: none;
-}
-
-.hl.lean .hover-info code:not(.verso-message) {
-  color: var(--verso-tooltip-color, black);
-}
-
-.hl.lean .hover-info.messages > code {
-  padding: 0.5rem;
-  display: block;
-  width: fit-content;
-}
-
-.hl.lean .hover-info.messages > code:only-child {
-  margin: 0;
-}
-
-.hl.lean .hover-info.messages > code {
-  margin: 0.1rem;
-}
-
-.hl.lean .hover-info.messages > code:not(:first-child) {
-  margin-top: 0rem;
-}
-
-.hl.lean {
-}
-
-.hl.lean.block {
-  display: block;
-}
-
-.hl.lean.inline {
-  display: inline;
-  white-space: pre-wrap;
-}
-
-.hl.lean * {
-}
-
-.hl.lean .token {
-  transition: all 0.25s; /* Slight fade for highlights */
-}
-
-@media (hover: hover) {
-  /* Hovered content nested in a collapsed tactic region keeps its plain background: the
-     region's proof state is the tooltip that appears there, and its label is what
-     highlights. `:where` keeps the exclusion out of the specificity computation. */
-  .hl.lean .token.binding-hl,
-  .hl.lean :is(.literal, .token.typed, .token[data-verso-hover]):hover:not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
-    background-color: var(--verso-code-hover-bg-color, #eeeeee);
-    border-radius: 2px;
-    transition: none;
-  }
-
-  /* Within a hovered message span, token hover backgrounds are removed so the span's own
-     hover background shows across the whole span. The exception is a hovered documented
-     token, which keeps its background because its tooltip is the one shown. */
-  .hl.lean .has-info:hover .token.binding-hl:not(:hover),
-  .hl.lean .has-info:hover .token.binding-hl:not([data-verso-hover]),
-  .hl.lean .has-info:hover .literal:hover:not([data-verso-hover]),
-  .hl.lean .has-info:hover .token.typed:hover:not([data-verso-hover]) {
-    background-color: transparent;
-  }
-}
-
-
-.hl.lean .has-info .token:not(.tactic-state):not(.tactic-state *), .hl.lean .has-info .inter-text:not(.tactic-state):not(.tactic-state *) {
-  text-decoration-style: wavy;
-  text-decoration-line: underline;
-  text-decoration-thickness: from-font;
-  text-decoration-skip-ink: none;
-}
-
-/*
-The underline color comes from the nearest enclosing message span: each severity's span rule
-sets `--verso--region-indicator-color`, which inherits, so a region nested inside one of
-another severity keeps its own indicator color.
-*/
-.hl.lean .has-info :not(.tactic-state):not(.tactic-state *) {
-  text-decoration-color: var(--verso--region-indicator-color);
-}
-
-.hl.lean .has-info .hover-info {
-  display: none;
-  position: absolute;
-  transform: translate(0.25rem, 0.3rem);
-  color: var(--verso-tooltip-color, black);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-  padding: 0.5rem;
-  z-index: 400;
-  text-align: left;
-}
-
-.hl.lean .has-info.error {
-  --verso--region-indicator-color: var(--verso-error-indicator-color, #ff0000);
-  --verso--region-hover-color: var(--verso-code-error-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-error-hover-bg-color, #ffb3b3);
-  color: var(--verso-code-error-color, currentcolor);
-  background-color: var(--verso-code-error-bg-color, transparent);
-}
-
-/*
-The hover highlight follows the tooltip: a message span highlights only when its own tooltip
-is the one that appears. When a hovered nested message span, a hovered documented token, or
-a hovered collapsed tactic label shows its own tooltip instead, the message span does not
-highlight. A span nested in a collapsed tactic region likewise stays plain, because hovering
-it shows the region's proof state; `:where` keeps that exclusion out of the specificity
-computation.
-
-The hover colors come from `--verso--region-hover-color` and `--verso--region-hover-bg-color`,
-which each severity's span rule sets. This keeps the hover conditions in this one rule, and
-because the properties inherit, a region nested inside one of another severity keeps its own
-hover colors.
-*/
-@media (hover: hover) {
-  .hl.lean .has-info:hover:not(:has(.has-info:hover)):not(:has([data-verso-hover]:hover)):not(:has(.tactic > label:hover + .tactic-toggle:not(:checked))):not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
-    color: var(--verso--region-hover-color, currentcolor);
-    background-color: var(--verso--region-hover-bg-color, transparent);
-  }
-}
-
-.hl.lean .hover-info.messages > code.error {
-  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-error-border-color, #ffb3b3);
-}
-
-/*
-A tooltip that shows only messages of the box's own severity leaves severity styling to the
-box itself. When messages of several severities share the tooltip, or a `mixed` tooltip
-combines messages with other content (such as documentation), each message keeps its
-severity accent to distinguish them.
-*/
-.tippy-box .hl.lean.mixed > .hover-info.messages {
-  margin-bottom: 0.5rem;
-}
-
-.tippy-box[data-theme~='error'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.warning)):not(:has(> code.information)) > code.error {
-  background: none;
-  border: none;
-}
-
-.error .verso-message, .error .verso-message .token, .error .verso-message label {
-  color: var(--verso-message-error-color, #cc0000);
-}
-
-.error .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-error-color, #cc0000) !important;
-}
-
-.hl.lean .has-info.warning {
-  --verso--region-indicator-color: var(--verso-warning-indicator-color, #e7a71d);
-  --verso--region-hover-color: var(--verso-code-warning-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-warning-hover-bg-color, #ffd580);
-  color: var(--verso-code-warning-color, currentcolor);
-  background-color: var(--verso-code-warning-bg-color, transparent);
-}
-
-.hl.lean .hover-info.messages > code.warning {
-  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-warning-border-color, #ffd580);
-}
-
-.lean-output {
-  border-left: 0.2em solid transparent;
-  padding: 0 0 0 0.5em;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-
-.lean-output.error {
-  border-color: var(--verso-output-error-color, var(--verso-error-indicator-color, #ff0000));
-}
-
-.lean-output.information {
-  border-color: var(--verso-output-info-color, var(--verso-info-indicator-color, #4777ff));
-}
-
-.lean-output.warning {
-  border-color: var(--verso-output-warning-color, var(--verso-warning-indicator-color, #e7a71d));
-}
-
-.tippy-box[data-theme~='warning'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.information)) > code.warning {
-  background: none;
-  border: none;
-}
-
-.warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
-  color: var(--verso-message-warning-color, currentcolor);
-}
-
-.warning .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-warning-color, currentcolor) !important;
-}
-
-
-.hl.lean .has-info.information {
-  --verso--region-indicator-color: var(--verso-info-indicator-color, #4777ff);
-  --verso--region-hover-color: var(--verso-code-info-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-info-hover-bg-color, #4777ff);
-  color: var(--verso-code-info-color, currentcolor);
-  background-color: var(--verso-code-info-bg-color, transparent);
-}
-
-
-.hl.lean .hover-info.messages > code.information {
-  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-info-border-color, #4777ff);
-}
-
-.tippy-box[data-theme~='info'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.warning)) > code.information {
-  background: none;
-  border: none;
-}
-
-.information .verso-message, .information .verso-message .token, .information .verso-message label {
-  color: var(--verso-message-info-color, currentcolor);
-}
-
-.information .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-info-color, currentcolor) !important;
-}
-
-.hl.lean div.docstring {
-  font-family: var(--verso-text-font-family, sans-serif);
-  white-space: normal;
-  max-width: calc(min(40rem, 90vw));
-  width: max-content;
-}
-
-.hl.lean div.docstring > :last-child {
-  margin-bottom: 0;
-}
-
-.hl.lean div.docstring > :first-child {
-  margin-top: 0;
-}
-
-.hl.lean .hover-info .sep {
-  display: block;
-  width: auto;
-  margin-left: 1rem;
-  margin-right: 1rem;
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-  padding: 0;
-  height: 1px;
-  border-top: 1px solid var(--verso-tooltip-separator-color, #ccc);
-}
-
-.hl.lean code {
-  font-family: var(--verso-code-font-family);
-}
-
-.hl.lean .tactic-state {
-  display: none;
-  position: relative;
-  width: fit-content;
-  border: 1px solid var(--verso-tactic-state-border-color, #888888);
-  border-radius: 0.1rem;
-  padding: 0.5rem;
-  font-family: sans-serif;
-  color: var(--verso-tactic-state-color, black);
-  background-color: var(--verso-tactic-state-bg-color, white);
-}
-
-.hl.lean.popup .tactic-state {
-  position: static;
-  display: block;
-  width: auto;
-  border: none;
-  padding: 0.5rem;
-  font-family: sans-serif;
-  background-color: var(--verso-tactic-state-bg-color, white);
-}
-
-
-.hl.lean .tactic {
-  position: relative;
-  display: inline;
-  vertical-align: top;
-  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-.hl.lean .tactic:has(> .tactic-toggle:checked) {
-  display: inline-grid;
-  grid-template-columns: 1fr;
-}
-
-.hl.lean .tactic-toggle:checked ~ .tactic-state {
-  display: inline-block;
-  vertical-align: top;
-  grid-row: 2;
-  justify-self: start;
-}
-
-.hl.lean .tactic > label {
-  position: relative;
-  grid-row: 1;
-  display: inline;
-}
-
-@media (hover: hover) {
-  /* Highlight a region on hover only when its own toggle is unchecked, and only the innermost
-     hovered region: `label:hover` bubbles to ancestor labels, so suppress the highlight on a region
-     whose label contains a more deeply nested hovered tactic label. The region's proof state is the
-     tooltip for everything else in its label, so the label keeps its highlight while any of that
-     content is hovered. */
-  .hl.lean .tactic:has(> .tactic-toggle:not(:checked)) > label:hover:not(:has(.tactic > label:hover)) {
-    background-color: var(--verso-code-hover-bg-color, #eeeeee);
-  }
-}
-
-.hl.lean .tactic-toggle {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  height: 0;
-  width: 0;
-  z-index: -10;
-}
-
-.hl.lean .tactic > label::after {
-  content: "";
-  border: 1px solid var(--verso-tactic-toggle-color, #bbbbbb);
-  /* These need to be em, not rem, to scale with the font */
-  border-radius: 1em;
-  height: 0.25em;
-  vertical-align: middle;
-  width: 0.6em;
-  margin-left: 0.1em;
-  margin-right: 0.1em;
-  display: inline-block;
-  transition: all 0.5s;
-}
-
-/*
-@media (hover: hover) {
-  .hl.lean .tactic > label:hover::after {
-    border: 1px solid #aaaaaa;
-    background-color: #aaaaaa;
-    transition: all 0.5s;
-  }
-}
-*/
-
-.hl.lean .tactic > label:has(+ .tactic-toggle:checked)::after {
-  border: 1px solid var(--verso-tactic-toggle-checked-color, #999999);
-  background-color: var(--verso-tactic-toggle-checked-color, #999999);
-  transition: all 0.5s;
-}
-
-.hl.lean .tactic-state .goal + .goal {
-  margin-top: 1.5em;
-}
-
-/*
-Some CSS frameworks customize details/summary in ways not compatible with Verso's output.
-*/
-
-.hl.lean details {
-  display: block !important;
-  margin: 0;
-}
-
-.hl.lean details summary {
-  display: list-item !important;
-  margin: 0;
-}
-
-.hl.lean details summary:focus {
-  outline: none;
-  outline-offset: none;
-  color: inherit;
-}
-
-.hl.lean ul > li {
-  margin-bottom: 0;
-}
-
-.hl.lean details summary::marker {
-  display: inline !important;
-}
-
-.hl.lean details > summary:first-of-type {
-  list-style-type: disclosure-closed;
-  list-style-position: inside;
-}
-
-.hl.lean details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-
-.hl.lean details summary::before, .hl.lean details summary::after {
-  content: "" !important;
-  background: none;
-  display: none;
-}
-
-.hl.lean .tactic-state summary {
-  /* These need to be em, not rem, to scale with the font */
-  margin-left: -0.5em;
-}
-
-.hl.lean .tactic-state details {
-  /* These need to be em, not rem, to scale with the font */
-  padding-left: 0.5em;
-}
-
-.hl.lean .case-label {
-  display: block;
-  position: relative;
-}
-
-.hl.lean .case-label input[type="checkbox"] {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  height: 0;
-  width: 0;
-  z-index: -10;
-}
-
-.hl.lean .case-label:has(input[type="checkbox"])::before {
-  display: inline-block;
-  background-color: currentcolor;
-  content: ' ';
-  transition: ease 0.2s;
-  margin-right: 0.7em;
-  clip-path: polygon(100% 0, 0 0, 50% 100%);
-  width: 0.6em;
-  height: 0.6em;
-  vertical-align: middle;
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]:not(:checked))::before {
-  transform: rotate(-90deg);
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]) {
-
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]:checked) {
-
-}
-
-
-.hl.lean .labeled-case > :not(:first-child) {
-  max-height: 0px;
-  display: block;
-  overflow: hidden;
-  transition: max-height 0.1s ease-in;
-  /* These need to be em, not rem, to scale with the font */
-  margin-left: 0.5em;
-  margin-top: 0.1em;
-}
-
-.hl.lean .labeled-case:has(.case-label input[type="checkbox"]:checked) > :not(:first-child) {
-  max-height: 100%;
-}
-
-
-.hl.lean .goal-name::before {
-  font-style: normal;
-  content: "case ";
-}
-
-.hl.lean .goal-name {
-  font-style: italic;
-  font-family: var(--verso-code-font-family);
-  color: inherit;
-}
-
-.hl.lean .hypotheses {
-  display: table;
-}
-
-.hl.lean .hypothesis {
-  display: table-row;
-}
-
-.hl.lean .hypothesis > * {
-  display: table-cell;
-}
-
-
-.hl.lean .hypotheses .colon {
-  text-align: center;
-  /* This needs to be em, not rem, to scale with the font */
-  min-width: 1em;
-}
-
-.hl.lean .hypotheses .name {
-  text-align: right;
-}
-
-.hl.lean .hypotheses .name,
-.hl.lean .hypotheses .type,
-.hl.lean .conclusion .type {
-  font-family: var(--verso-code-font-family);
-}
-
-.tippy-box {
-  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-/*
-Tippy's stylesheet paints each arrow's fill triangle with the arrow element's `color` (its
-placement-specific `::before` rules use `border-color: initial`, which is `currentcolor`),
-and its border extension paints the outline triangle with the box's border color. Setting
-`color` on the arrow therefore matches it to the tooltip background for every placement.
-*/
-.tippy-box[data-theme~='lean'] {
-  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-color, black);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-}
-.tippy-box[data-theme~='lean'] > .tippy-arrow {
-  color: var(--verso-tooltip-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::before {
-  border-width: 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::after {
-  bottom: -11px;
-  border-width: 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::before {
-  border-width: 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::after {
-  top: -11px;
-  border-width: 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::before {
-  border-width: 11px 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::after {
-  right: -11px;
-  border-width: 11px 0 11px 11px;
-}
-
-.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::before {
-  border-width: 11px 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::after {
-  left: -11px;
-  border-width: 11px 11px 11px 0;
-}
-
-
-
-.tippy-box[data-theme~='warning'] {
-  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-warning-color, black);
-  border: 3px solid var(--verso-tooltip-warning-border-color, #ffd580);
-}
-.tippy-box[data-theme~='warning'] > .tippy-arrow {
-  color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='error'] {
-  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-error-color, black);
-  border: 3px solid var(--verso-tooltip-error-border-color, #ffb3b3);
-}
-.tippy-box[data-theme~='error'] > .tippy-arrow {
-  color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='info'] {
-  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-info-color, black);
-  border: 3px solid var(--verso-tooltip-info-border-color, #4777ff);
-}
-.tippy-box[data-theme~='info'] > .tippy-arrow {
-  color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='tactic'] {
-  background-color: var(--verso-tactic-state-bg-color, white);
-  color: var(--verso-tactic-state-color, black);
-  border: 1px solid var(--verso-tactic-state-border-color, #888888);
-}
-.tippy-box[data-theme~='tactic'] > .tippy-arrow {
-  color: var(--verso-tactic-state-bg-color, white);
-}
-
-.extra-doc-links {
-  list-style-type: none;
-  margin-left: 0;
-  padding: 0;
-}
-
-.extra-doc-links > li {
-  display: inline-block;
-}
-
-.extra-doc-links > li:not(:last-child)::after {
-  content: '|';
-  display: inline-block;
-  margin: 0 0.25em;
-}
-
-.verso-message .trace {
-  display: block;
-}
-
-.verso-message .trace > summary::marker {
-  color: var(--verso-text-color, black);
-}
-
-.verso-message .trace-children {
-  margin: 0;
-  padding: 0;
-}
-
-.verso-message .trace-children > li {
-  list-style-type: none;
-  margin-left: 1.5em;
-}
-
-.verso-message .trace-children > li:not(:has(.trace)) {
-  margin-left: 0;
-}
-
-.verso-message .trace-class {
-  color: color-mix(in srgb, currentColor 70%, transparent);
-  font-weight: bold;
-  margin: 0;
-  padding: 0;
-}
-
-.verso-message .text {
-  white-space: pre-wrap;
-}
-
-</style><style>
-table.tabular {
-  margin: auto;
-  border-spacing: 1rem;
-}
-table.tabular.left-align {
-  margin-right: auto;
-  margin-left: 0;
-}
-table.tabular.center-align {
-  margin: auto;
-}
-table.tabular.right-align {
-  margin-left auto;
-  margin-right: 0;
-}
-table.tabular td, table.tabular th {
-  text-align: left;
-  vertical-align: top;
-}
-table.tabular td > p:first-child, table.tabular th > p:first-child {
-  margin-top: 0;
-}
-table.tabular td > p:last-child, table.tabular th > p:first-child {
-  margin-bottom: 0;
-}
-</style><style>
-.grh-figure {
-  max-inline-size: min(100%, 30rem);
-  margin-block: 1.75rem;
-  margin-inline: auto;
-}
-.grh-figure > svg {
-  display: block;
-  box-sizing: border-box;
-  inline-size: 100%;
-  block-size: auto;
-  background: var(--bp-color-surface, #ffffff);
-  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
-  border-radius: var(--bp-radius-lg, 0.5rem);
-}
-#grh-figure-spine .grh-spine-link {
-  cursor: pointer;
-}
-#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
-  text-decoration: underline;
-}
-#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
-  stroke: #18263b;
-  stroke-width: 5;
-}
-.grh-figure > figcaption {
-  color: var(--bp-color-text-muted, #334155);
-  margin-block-start: .65rem;
-  line-height: 1.5;
-  font-size: .95em;
 }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
@@ -7096,6 +7301,140 @@ body {
   font-size: 0.85rem;
 }
 
+/* "Why not complete?": the requirements still open, the one to act on first at
+   the top, each with its reasons in the registry's codes and what it waits on. */
+.bp_explain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bp_explain_lead,
+.bp_explain_note,
+.bp_explain_cycle {
+  margin: 0;
+  color: var(--bp-color-text-muted);
+}
+
+.bp_explain_steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bp_explain_step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--bp-color-border-soft);
+  border-radius: var(--bp-radius-sm);
+}
+
+.bp_explain_first {
+  border-color: var(--bp-color-status-warning-border);
+  background: var(--bp-color-status-warning-surface);
+}
+
+.bp_explain_first_label {
+  color: var(--bp-color-status-warning-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bp_explain_step_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.9rem;
+}
+
+.bp_explain_where {
+  color: var(--bp-color-text-faint);
+  font-size: 0.8125rem;
+}
+
+.bp_explain_reasons,
+.bp_explain_waits ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--bp-color-text-muted);
+  font-size: 0.85rem;
+}
+
+.bp_explain_reasons code,
+.bp_explain_note code {
+  color: var(--bp-color-text-strong);
+  font-size: 0.8rem;
+}
+
+.bp_explain_waits {
+  font-size: 0.85rem;
+}
+
+/* What was recorded for a requirement: reviews and the axioms a proof relies on. */
+.bp_evidence_list {
+  flex-basis: 100%;
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--bp-color-text-muted);
+  font-size: 0.85rem;
+  list-style: "– ";
+}
+
+.bp_evidence code {
+  color: var(--bp-color-text-strong);
+  font-size: 0.8rem;
+}
+
+.bp_evidence_selected {
+  color: var(--bp-color-text-strong);
+}
+
+.bp_evidence_note {
+  display: block;
+  font-style: italic;
+}
+
+.bp_contract {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.bp_explain_waits > span {
+  color: var(--bp-color-text-muted);
+  font-weight: 600;
+}
+
+.bp_explain_group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bp_explain_group_label {
+  color: var(--bp-color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.bp_explain_of {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bp_explain_of_name {
+  font-weight: 600;
+  color: var(--bp-color-text-strong);
+}
+
 /* Views (realization-views.mjs). A card shows one realization language at a time;
    parts of other views are hidden. The heading's switcher names the view shown. */
 [data-bp-view-hidden],
@@ -7418,6 +7757,73 @@ body {
 .bp_view_bar_note {
   margin-left: auto;
   color: var(--bp-color-text-faint);
+}
+
+/* Narrow screens: a row of the card's views replaces the menu button, and the
+   page control's choices grow to touch size. */
+.bp_view_segments {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .bp_view_switcher_button {
+    display: none;
+  }
+
+  .bp_view_segments {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 0.4rem 0 0.3rem;
+    overflow: hidden;
+    border: 1px solid var(--bp-color-border);
+    border-radius: var(--bp-radius-md);
+  }
+
+  .bp_view_segments button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.05rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.3rem;
+    border: 0;
+    border-right: 1px solid var(--bp-color-border-soft);
+    background: var(--bp-color-surface);
+    color: var(--bp-color-text-strong);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .bp_view_segments button:last-child {
+    border-right: 0;
+  }
+
+  .bp_view_segment_status {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bp_view_segments button[aria-checked="true"] {
+    background: var(--bp-color-text-strong);
+    color: var(--bp-color-surface);
+  }
+
+  .bp_view_segments button[aria-checked="true"] .bp_view_segment_status {
+    color: var(--bp-color-surface);
+  }
+
+  .bp_view_bar_control button {
+    min-height: 2.75rem;
+  }
 }
 
 .bp_comparison {
@@ -9365,7 +9771,7 @@ div.theorem-style-definition div[class$="_thmheading"] {
   }
 }
 </style><script type="module" src="-verso-data/blueprint-page-runtime.mjs"></script></head><body><header><div class="header-logo-wrapper"></div><div class="header-title-wrapper"><a href class="header-title"><h1>The Generalized Riemann Hypothesis</h1></a></div></header><label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc"><div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div><nav id="toc"><input type="checkbox" id="toggle-toc"/><div class="first"><a href class="toc-title"><h1>The Generalized Riemann Hypothesis</h1></a><div class="split-tocs"><div class="split-toc book"><div class="title"><label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"/></label><span class>Table of Contents</span></div><table><tr class="numbered"><td class="num">1.</td><td><a href="Zeros-on-the-critical-line/#The-Generalized-Riemann-Hypothesis--Zeros-on-the-critical-line">Zeros on the critical line</a></td></tr><tr class="numbered"><td class="num">2.</td><td><a href="The-one-sided-bound-and-nonvanishing/#The-Generalized-Riemann-Hypothesis--The-one-sided-bound-and-nonvanishing">The one-sided bound and nonvanishing</a></td></tr><tr class="numbered"><td class="num">3.</td><td><a href="The-main-inequality/#The-Generalized-Riemann-Hypothesis--The-main-inequality">The main inequality</a></td></tr><tr class="numbered"><td class="num">4.</td><td><a href="Short-forms-and-enough-forms/#The-Generalized-Riemann-Hypothesis--Short-forms-and-enough-forms">Short forms and enough forms</a></td></tr><tr class="numbered"><td class="num">5.</td><td><a href="The-seesaw-identity-and-bounds-for-the-composite-lift/#The-Generalized-Riemann-Hypothesis--The-seesaw-identity-and-bounds-for-the-composite-lift">The seesaw identity and bounds for the composite lift</a></td></tr><tr class="numbered"><td class="num">6.</td><td><a href="Spanning-and-the-second-moment/#The-Generalized-Riemann-Hypothesis--Spanning-and-the-second-moment">Spanning and the second moment</a></td></tr><tr class="numbered"><td class="num">7.</td><td><a href="Integral-forms-are-long/#The-Generalized-Riemann-Hypothesis--Integral-forms-are-long">Integral forms are long</a></td></tr><tr class="numbered"><td class="num">8.</td><td><a href="The-determinant-lower-bound/#The-Generalized-Riemann-Hypothesis--The-determinant-lower-bound">The determinant lower bound</a></td></tr><tr class="numbered"><td class="num">9.</td><td><a href="Admissible-data-and-the-target-lattice/#The-Generalized-Riemann-Hypothesis--Admissible-data-and-the-target-lattice">Admissible data and the target lattice</a></td></tr><tr class="numbered"><td class="num">10.</td><td><a href="Prime-sums-and-the-main-amount/#The-Generalized-Riemann-Hypothesis--Prime-sums-and-the-main-amount">Prime sums and the main amount</a></td></tr><tr class="numbered"><td class="num">11.</td><td><a href="Weighted-prime-remainders-and-their-poles/#The-Generalized-Riemann-Hypothesis--Weighted-prime-remainders-and-their-poles">Weighted prime remainders and their poles</a></td></tr><tr class="numbered"><td class="num">12.</td><td><a href="Twisted-lattices/#The-Generalized-Riemann-Hypothesis--Twisted-lattices">Twisted lattices</a></td></tr><tr class="numbered"><td class="num">13.</td><td><a href="Colength-and-heights/#The-Generalized-Riemann-Hypothesis--Colength-and-heights">Colength and heights</a></td></tr><tr class="unnumbered"><td class="num"></td><td><a href="Dependency-Graph/#The-Generalized-Riemann-Hypothesis--Dependency-Graph">Dependency Graph</a></td></tr><tr class="unnumbered"><td class="num"></td><td><a href="Blueprint-Summary/#The-Generalized-Riemann-Hypothesis--Blueprint-Summary">Blueprint Summary</a></td></tr></table></div></div></div><div class="last"></div></nav><div class="toc-resize-handle"></div><main><div class="content-wrapper"><nav class="prev-next-buttons"><div></div><a class="local-button active" href="Zeros-on-the-critical-line/#The-Generalized-Riemann-Hypothesis--Zeros-on-the-critical-line" rel="next" title="1. Zeros on the critical line"><span class="where">1. Zeros on the critical line</span><span class="arrow">→</span></a></nav><section><div class="titlepage"><h1 id="The-Generalized-Riemann-Hypothesis"> The Generalized Riemann Hypothesis<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=The-Generalized-Riemann-Hypothesis" title="Permalink">🔗</a></span></h1>
-<div class="bp_build_metadata" aria-label="Build metadata"><span class="bp_build_metadata_item"><span class="bp_build_metadata_label">Compiled</span><span class="bp_build_metadata_value">2026-12-02T14:58:12Z</span></span><span class="bp_build_metadata_item"><a class="bp_build_metadata_label bp_build_metadata_link" href="https://github.com/ejgallego/verso-riemann-hypothesis">Project</a><a class="bp_build_metadata_commit_link" href="https://github.com/ejgallego/verso-riemann-hypothesis/commit/e362310f5d7c8d5950038d1beb11f329cc6aeaaa"><code class="bp_build_metadata_commit">e362310</code></a><span class="bp_build_metadata_subject">Bind Reader reviews to Lean declarations and clarify the notation guide</span></span><span class="bp_build_metadata_item"><span class="bp_build_metadata_label">Lean</span><span class="bp_build_metadata_value">leanprover/lean4:v4.37.0-rc1</span></span><span class="bp_build_metadata_item"><a class="bp_build_metadata_label bp_build_metadata_link" href="https://github.com/leanprover/verso-blueprint">VersoBlueprint</a><a class="bp_build_metadata_commit_link" href="https://github.com/leanprover/verso-blueprint/commit/8f732f632dfc8470641763498fc1ed9d48760ee3"><code class="bp_build_metadata_commit">8f732f632dfc8470641763498fc1ed9d48760ee3@8f732f632dfc</code></a></span><span class="bp_build_metadata_item"><a class="bp_build_metadata_label bp_build_metadata_link" href="https://github.com/leanprover-community/mathlib4">Mathlib</a><a class="bp_build_metadata_commit_link" href="https://github.com/leanprover-community/mathlib4/commit/31ce06eaadf4a200c0e1407c5f10953cf606b8f8"><code class="bp_build_metadata_commit">31ce06ea</code></a></span></div><div class="authors"></div><p><strong>Overview</strong></p><p>For a Dirichlet character <code class="bp_math inline">\chi</code> of modulus <code class="bp_math inline">N\ge1</code>, where can <code class="bp_math inline">L(s,\chi)</code> vanish?
+<div class="bp_build_metadata" aria-label="Build metadata"><span class="bp_build_metadata_item"><span class="bp_build_metadata_label">Compiled</span><span class="bp_build_metadata_value">2026-12-02T21:43:37Z</span></span><span class="bp_build_metadata_item"><a class="bp_build_metadata_label bp_build_metadata_link" href="https://github.com/ejgallego/verso-riemann-hypothesis">Project</a><a class="bp_build_metadata_commit_link" href="https://github.com/ejgallego/verso-riemann-hypothesis/commit/81760c3c610b6985479f713035f964bd745b3d7d"><code class="bp_build_metadata_commit">81760c3</code></a><span class="bp_build_metadata_subject">Clarify the logarithmic covolume and index bounds in two Readers</span></span><span class="bp_build_metadata_item"><span class="bp_build_metadata_label">Lean</span><span class="bp_build_metadata_value">leanprover/lean4:v4.37.0-rc1</span></span><span class="bp_build_metadata_item"><a class="bp_build_metadata_label bp_build_metadata_link" href="https://github.com/leanprover/verso-blueprint">VersoBlueprint</a><a class="bp_build_metadata_commit_link" href="https://github.com/leanprover/verso-blueprint/commit/b179ca251bc041404dba1a07b8d78dc8d480eb7d"><code class="bp_build_metadata_commit">b179ca251bc041404dba1a07b8d78dc8d480eb7d@b179ca251bc0</code></a></span><span class="bp_build_metadata_item"><a class="bp_build_metadata_label bp_build_metadata_link" href="https://github.com/leanprover-community/mathlib4">Mathlib</a><a class="bp_build_metadata_commit_link" href="https://github.com/leanprover-community/mathlib4/commit/31ce06eaadf4a200c0e1407c5f10953cf606b8f8"><code class="bp_build_metadata_commit">31ce06ea</code></a></span></div><div class="authors"></div><p><strong>Overview</strong></p><p>For a Dirichlet character <code class="bp_math inline">\chi</code> of modulus <code class="bp_math inline">N\ge1</code>, where can <code class="bp_math inline">L(s,\chi)</code> vanish?
 The <span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses-public-005Fhalf-005Fplane----statement" data-bp-preview-title="Theorem 1.3" data-bp-preview-key="public_half_plane--statement" data-bp-preview-header-label="public_half_plane" data-bp-preview-header-href="Zeros-on-the-critical-line/#--informal-preview-public_half_plane--statement" data-bp-preview-eyebrow="Reference" data-bp-preview-status-symbol="✓" data-bp-preview-status-class="proved"><a href="Zeros-on-the-critical-line/#--informal-preview-public_half_plane--statement" title="public_half_plane">half-plane theorem</a></span></span> gives nonvanishing for
 <code class="bp_math inline">\operatorname{Re}s&gt;1/2</code> whenever <code class="bp_math inline">s\ne 1</code> or <code class="bp_math inline">\chi</code> is nonprincipal.
 The principal character’s <code class="bp_math inline">L</code>-function has a pole at <code class="bp_math inline">s=1</code>.
@@ -9388,90 +9794,90 @@ Let <code class="bp_math inline">S=f a(\log b)^4</code> and <code class="bp_math
 places, <code class="bp_math inline">b</code> is a place weight, and <code class="bp_math inline">a=xb</code> is the long order. The lower and upper error
 allowances are <code class="bp_math inline">E_C=3S</code> and <code class="bp_math inline">E_{AB}=S+2I</code>.</p><p><code class="bp_math display">M-E_C\ \le\ \frac{V+2\delta}{d_T}\ \le\ M-\frac{n}{d_T}\,mR+E_{AB}.</code></p><figure id="grh-figure-cancellation" class="grh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 894" width="640" height="894" role="img" aria-labelledby="grh-figure-cancellation-title" aria-describedby="grh-figure-cancellation-desc"><title id="grh-figure-cancellation-title">Cancellation of the main amount</title><desc id="grh-figure-cancellation-desc">Theorems A and B select n independent forms in a complex target space of dimension d subscript T. The chosen upper bound V is n times the quantity M minus mR plus S. It bounds the logarithm of the squared covolume of the untwisted lifts after each field automorphism is applied to their coordinates. The chosen upper bound delta is d subscript T times I. It bounds the family's logarithmic index. Divide V plus twice delta by the target dimension. Theorem C bounds this expression below by M minus E subscript C. Theorems A and B bound it above by M minus the product of mR and n divided by the target dimension, plus E subscript AB. M is the main amount, R is the signed total remainder, and m is the number of lifts. E subscript C equals 3S, and E subscript AB equals S plus 2I. Canceling M bounds the product of mR and the dimension ratio by the sum of the two error allowances. They are nonnegative, and n is at least half the target dimension, so mR is at most twice that sum, which is at most f times a times the fifth power of log b. S is f times a times the fourth power of log b. 2I is 20 times the logarithm of one plus twice b squared, times f times a times the third power of log b.</desc><g transform="scale(1,-1)">
 <g transform="matrix(1,0,0,1,24,-31)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="32" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Cancel the common main amount</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="32" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Cancel the common main amount</text>
 </g>
 <g transform="matrix(1,0,0,1,320,-128)">
 <path d="M-284 66 L284 66 A12 12 0 0 0 296 54 L296 -54 A12 12 0 0 0 284 -66 L-284 -66 A12 12 0 0 0 -296 -54 L-296 54 A12 12 0 0 0 -284 66 Z" fill="rgb(232,244,241)" fill-opacity="1"/>
 </g>
 <g transform="matrix(1,0,0,1,44,-82)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Lower bound · Theorem C</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Lower bound · Theorem C</text>
 </g>
 <g transform="matrix(1,0,0,1,320,-122)">
-<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="system-ui, sans-serif" font-weight="bold" font-size="34" fill="rgb(24,38,59)"><tspan fill="rgb(17,107,102)">M</tspan><tspan> − E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">C</tspan></text>
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="34" fill="rgb(24,38,59)"><tspan fill="rgb(17,107,102)">M</tspan><tspan> − E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">C</tspan></text>
 
 </g>
 <g transform="matrix(1,0,0,1,320,-170)">
-<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="system-ui, sans-serif" font-weight="bold" font-size="28" fill="rgb(24,38,59)"><tspan>E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">C</tspan><tspan> = 3S</tspan></text>
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="28" fill="rgb(24,38,59)"><tspan>E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">C</tspan><tspan> = 3S</tspan></text>
 
 </g>
 <g transform="matrix(1,0,0,1,320,-215)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="29" font-weight="bold" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">≤</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="29" font-weight="bold" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">≤</text>
 </g>
 <g transform="matrix(1,0,0,1,320,-267.5)">
 <path d="M-284 31.5 L284 31.5 A12 12 0 0 0 296 19.5 L296 -19.5 A12 12 0 0 0 284 -31.5 L-284 -31.5 A12 12 0 0 0 -296 -19.5 L-296 19.5 A12 12 0 0 0 -284 31.5 Z" fill="rgb(237,243,252)" fill-opacity="1"/>
 </g>
 <g transform="matrix(1,0,0,1,320,-267)">
-<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="system-ui, sans-serif" font-weight="bold" font-size="33" fill="rgb(23,72,139)"><tspan>(V + 2δ) / d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan></text>
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="33" fill="rgb(23,72,139)"><tspan>(V + 2δ) / d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan></text>
 
 </g>
 <g transform="matrix(1,0,0,1,320,-322)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="29" font-weight="bold" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">≤</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="29" font-weight="bold" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">≤</text>
 </g>
 <g transform="matrix(1,0,0,1,320,-410)">
 <path d="M-284 66 L284 66 A12 12 0 0 0 296 54 L296 -54 A12 12 0 0 0 284 -66 L-284 -66 A12 12 0 0 0 -296 -54 L-296 54 A12 12 0 0 0 -284 66 Z" fill="rgb(232,244,241)" fill-opacity="1"/>
 </g>
 <g transform="matrix(1,0,0,1,44,-369)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Upper bound · Theorems A and B</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Upper bound · Theorems A and B</text>
 </g>
 <g transform="matrix(1,0,0,1,320,-410)">
-<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="system-ui, sans-serif" font-weight="bold" font-size="33" fill="rgb(24,38,59)"><tspan fill="rgb(17,107,102)">M</tspan><tspan fill="rgb(143,74,22)"> − (n / d</tspan><tspan fill="rgb(143,74,22)" baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan fill="rgb(143,74,22)">)mR</tspan><tspan> + E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">AB</tspan></text>
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="33" fill="rgb(24,38,59)"><tspan fill="rgb(17,107,102)">M</tspan><tspan fill="rgb(143,74,22)"> − (n / d</tspan><tspan fill="rgb(143,74,22)" baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan fill="rgb(143,74,22)">)mR</tspan><tspan> + E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">AB</tspan></text>
 
 </g>
 <g transform="matrix(1,0,0,1,320,-453)">
-<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="system-ui, sans-serif" font-weight="bold" font-size="28" fill="rgb(24,38,59)"><tspan>E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">AB</tspan><tspan> = S + 2I</tspan></text>
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="28" fill="rgb(24,38,59)"><tspan>E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">AB</tspan><tspan> = S + 2I</tspan></text>
 
 </g>
 <g transform="matrix(1,0,0,1,320,-600.5)">
 <path d="M-284 102.5 L284 102.5 A12 12 0 0 0 296 90.5 L296 -90.5 A12 12 0 0 0 284 -102.5 L-284 -102.5 A12 12 0 0 0 -296 -90.5 L-296 90.5 A12 12 0 0 0 -284 102.5 Z" fill="rgb(255,241,223)" fill-opacity="1"/>
 </g>
 <g transform="matrix(1,0,0,1,44,-524)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">After canceling M</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">After canceling M</text>
 </g>
 <g transform="matrix(1,0,0,1,320,-567)">
-<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="system-ui, sans-serif" font-weight="bold" font-size="32" fill="rgb(143,74,22)"><tspan>(n / d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>)mR ≤ E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">C</tspan><tspan> + E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">AB</tspan></text>
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="32" fill="rgb(143,74,22)"><tspan>(n / d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>)mR ≤ E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">C</tspan><tspan> + E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">AB</tspan></text>
 
 </g>
 <path d="M44 -599 L596 -599" fill="none" stroke="rgb(255,255,255)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 <g transform="matrix(1,0,0,1,320,-627)">
-<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="system-ui, sans-serif" font-weight="bold" font-size="29" fill="rgb(143,74,22)"><tspan>n ≥ d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan> / 2   ⇒</tspan></text>
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(143,74,22)"><tspan>n ≥ d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan> / 2   ⇒</tspan></text>
 
 </g>
 <g transform="matrix(1,0,0,1,320,-670)">
-<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="system-ui, sans-serif" font-weight="bold" font-size="31" fill="rgb(143,74,22)"><tspan>mR ≤ 2(E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">C</tspan><tspan> + E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">AB</tspan><tspan>) ≤ f a (log b)⁵</tspan></text>
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="31" fill="rgb(143,74,22)"><tspan>mR ≤ 2(E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">C</tspan><tspan> + E</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">AB</tspan><tspan>) ≤ f a (log b)⁵</tspan></text>
 
 </g>
 <g transform="matrix(1,0,0,1,320,-798.5)">
 <path d="M-284 76.5 L284 76.5 A12 12 0 0 0 296 64.5 L296 -64.5 A12 12 0 0 0 284 -76.5 L-284 -76.5 A12 12 0 0 0 -296 -64.5 L-296 64.5 A12 12 0 0 0 -284 76.5 Z" fill="rgb(237,243,252)" fill-opacity="1"/>
 </g>
 <g transform="matrix(1,0,0,1,44,-749)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">A(a)</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">A(a)</text>
 </g>
 <g transform="matrix(1,0,0,1,183,-749)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="25" font-weight="normal" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">S = f a (log b)⁴</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="25" font-weight="normal" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">S = f a (log b)⁴</text>
 </g>
 <path d="M44 -773 L596 -773" fill="none" stroke="rgb(255,255,255)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 <g transform="matrix(1,0,0,1,44,-798)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">A(b) + B</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">A(b) + B</text>
 </g>
 <g transform="matrix(1,0,0,1,183,-798)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="25" font-weight="normal" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">2I = 20 log(1 + 2b²) f a (log b)³</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="25" font-weight="normal" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">2I = 20 log(1 + 2b²) f a (log b)³</text>
 </g>
 <path d="M44 -823 L596 -823" fill="none" stroke="rgb(255,255,255)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 <g transform="matrix(1,0,0,1,44,-847)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">C</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">C</text>
 </g>
 <g transform="matrix(1,0,0,1,183,-847)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="25" font-weight="normal" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">3S = 3 f a (log b)⁴</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="25" font-weight="normal" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">3S = 3 f a (log b)⁴</text>
 </g>
 </g></svg><figcaption>Here m counts the lifts, M is the main amount, and R is the signed total remainder. For the same n independent target forms, choose V = n(M − mR + S) to bound the logarithm of the squared covolume of the untwisted lifts under every field automorphism. Choose δ as I times the target dimension to bound the family’s logarithmic index. Since n is at most the target dimension and M + S is nonnegative, the upper bound drops the ratio of n to that dimension from M + S and keeps it on the signed term −mR.</figcaption></figure><ul><li><p><span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses-short-005Fspan----statement" data-bp-preview-title="Theorem 4.1" data-bp-preview-key="short_span--statement" data-bp-preview-header-label="short_span" data-bp-preview-header-href="Short-forms-and-enough-forms/#--informal-preview-short_span--statement" data-bp-preview-eyebrow="Reference" data-bp-preview-status-symbol="✓" data-bp-preview-status-class="proved"><a href="Short-forms-and-enough-forms/#--informal-preview-short_span--statement" title="short_span">Theorem A(a)</a></span></span> gives integral source generators with short lifted images.
 In the size estimate, rational normalization subtracts the finite-place gains, including one copy of the
@@ -9504,7 +9910,7 @@ are checked against the pinned Lean development. Across the 116 declarations sho
 the dependency checks find zero uses of <code>sorry</code> and exactly three axioms,
 <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.</p><p><strong>Reading roadmap</strong></p><figure id="grh-figure-spine" class="grh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 783" width="640" height="783" role="group" aria-labelledby="grh-figure-spine-title" aria-describedby="grh-figure-spine-desc"><title id="grh-figure-spine-title">The proof at a glance</title><desc id="grh-figure-spine-desc">Reading down, five public results in chapter 1 follow from nonvanishing for real part greater than one half, with the principal-character pole at one excluded, and its criterion in chapter 2. The one-sided bound, also in chapter 2, supplies the estimate required by the criterion. It follows from the main inequality in chapter 3, which uses three branches. Theorem A(a) controls size in chapters 4 and 5. Theorems B and A(b) provide spanning and index bounds in chapters 4 through 6 and chapter 12. Theorem C gives the determinant lower bound in chapters 7 and 8. Data, prime sums, and remainders in chapters 9 through 11 and lattices and heights in chapters 12 and 13 feed the three branches. The data, sums, and remainders also feed the main inequality and the one-sided bound directly. Arrows lead from inputs toward conclusions.</desc><g transform="scale(1,-1)">
 <g transform="matrix(1,0,0,1,320,-34)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="32" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">The proof at a glance</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="32" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">The proof at a glance</text>
 </g>
 <a class="grh-spine-link" href="Zeros-on-the-critical-line/" aria-label="5 public results, Chapter 1">
 <g transform="matrix(1,0,0,1,320,-91.5)">
@@ -9512,10 +9918,10 @@ the dependency checks find zero uses of <code>sorry</code> and exactly three axi
 <path d="M-276 27.5 L276 27.5 A12 12 0 0 0 288 15.5 L288 -15.5 A12 12 0 0 0 276 -27.5 L-276 -27.5 A12 12 0 0 0 -288 -15.5 L-288 15.5 A12 12 0 0 0 -276 27.5 Z" fill="none" stroke="rgb(17,107,102)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
 <g transform="matrix(1,0,0,1,286,-91)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="28" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">5 public results</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">5 public results</text>
 </g>
 <g transform="matrix(1,0,0,1,580,-91)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="end" dominant-baseline="central" transform="scale(1,-1)">Ch. 1</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="end" dominant-baseline="central" transform="scale(1,-1)">Ch. 1</text>
 </g>
 </a>
 <path d="M320 -144 L320 -133" fill="none" stroke="rgb(17,107,102)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
@@ -9526,10 +9932,10 @@ the dependency checks find zero uses of <code>sorry</code> and exactly three axi
 <path d="M-276 27.5 L276 27.5 A12 12 0 0 0 288 15.5 L288 -15.5 A12 12 0 0 0 276 -27.5 L-276 -27.5 A12 12 0 0 0 -288 -15.5 L-288 15.5 A12 12 0 0 0 -276 27.5 Z" fill="none" stroke="rgb(23,72,139)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
 <g transform="matrix(1,0,0,1,282,-174)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="26" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Zero-free half-plane and criterion</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="26" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Zero-free half-plane and criterion</text>
 </g>
 <g transform="matrix(1,0,0,1,580,-174)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="end" dominant-baseline="central" transform="scale(1,-1)">Ch. 2</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="end" dominant-baseline="central" transform="scale(1,-1)">Ch. 2</text>
 </g>
 </a>
 <path d="M320 -227 L320 -216" fill="none" stroke="rgb(23,72,139)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
@@ -9540,10 +9946,10 @@ the dependency checks find zero uses of <code>sorry</code> and exactly three axi
 <path d="M-276 27.5 L276 27.5 A12 12 0 0 0 288 15.5 L288 -15.5 A12 12 0 0 0 276 -27.5 L-276 -27.5 A12 12 0 0 0 -288 -15.5 L-288 15.5 A12 12 0 0 0 -276 27.5 Z" fill="none" stroke="rgb(23,72,139)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
 <g transform="matrix(1,0,0,1,286,-257)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">One-sided bound</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">One-sided bound</text>
 </g>
 <g transform="matrix(1,0,0,1,580,-257)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="end" dominant-baseline="central" transform="scale(1,-1)">Ch. 2</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="end" dominant-baseline="central" transform="scale(1,-1)">Ch. 2</text>
 </g>
 </a>
 <path d="M320 -310 L320 -299" fill="none" stroke="rgb(23,72,139)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
@@ -9554,10 +9960,10 @@ the dependency checks find zero uses of <code>sorry</code> and exactly three axi
 <path d="M-276 27.5 L276 27.5 A12 12 0 0 0 288 15.5 L288 -15.5 A12 12 0 0 0 276 -27.5 L-276 -27.5 A12 12 0 0 0 -288 -15.5 L-288 15.5 A12 12 0 0 0 -276 27.5 Z" fill="none" stroke="rgb(17,107,102)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
 <g transform="matrix(1,0,0,1,286,-340)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="28" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Main inequality</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Main inequality</text>
 </g>
 <g transform="matrix(1,0,0,1,580,-340)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="end" dominant-baseline="central" transform="scale(1,-1)">Ch. 3</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="end" dominant-baseline="central" transform="scale(1,-1)">Ch. 3</text>
 </g>
 </a>
 <path d="M320 -394 L320 -382.5" fill="none" stroke="rgb(17,107,102)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
@@ -9572,13 +9978,13 @@ the dependency checks find zero uses of <code>sorry</code> and exactly three axi
 <path d="M-78 75 L78 75 A12 12 0 0 0 90 63 L90 -63 A12 12 0 0 0 78 -75 L-78 -75 A12 12 0 0 0 -90 -63 L-90 63 A12 12 0 0 0 -78 75 Z" fill="none" stroke="rgb(23,72,139)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
 <g transform="matrix(1,0,0,1,114,-440)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="23" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Theorem A(a)</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="23" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Theorem A(a)</text>
 </g>
 <g transform="matrix(1,0,0,1,114,-476)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Upper size</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Upper size</text>
 </g>
 <g transform="matrix(1,0,0,1,114,-544)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="22" font-weight="normal" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Ch. 4–5</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="normal" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Ch. 4–5</text>
 </g>
 </a>
 <a class="grh-spine-link" href="Short-forms-and-enough-forms/" aria-label="Theorems B and A(b), span and index, Chapter 4">
@@ -9587,13 +9993,13 @@ the dependency checks find zero uses of <code>sorry</code> and exactly three axi
 <path d="M-96 75 L96 75 A12 12 0 0 0 108 63 L108 -63 A12 12 0 0 0 96 -75 L-96 -75 A12 12 0 0 0 -108 -63 L-108 63 A12 12 0 0 0 -96 75 Z" fill="none" stroke="rgb(23,72,139)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
 <g transform="matrix(1,0,0,1,320,-440)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Theorems B + A(b)</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Theorems B + A(b)</text>
 </g>
 <g transform="matrix(1,0,0,1,320,-476)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="23" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Span and index</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="23" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Span and index</text>
 </g>
 <g transform="matrix(1,0,0,1,320,-544)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="22" font-weight="normal" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Ch. 4–6, 12</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="normal" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Ch. 4–6, 12</text>
 </g>
 </a>
 <a class="grh-spine-link" href="Integral-forms-are-long/" aria-label="Theorem C, determinant lower bound, Chapter 7">
@@ -9602,16 +10008,16 @@ the dependency checks find zero uses of <code>sorry</code> and exactly three axi
 <path d="M-78 75 L78 75 A12 12 0 0 0 90 63 L90 -63 A12 12 0 0 0 78 -75 L-78 -75 A12 12 0 0 0 -90 -63 L-90 63 A12 12 0 0 0 -78 75 Z" fill="none" stroke="rgb(23,72,139)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
 <g transform="matrix(1,0,0,1,526,-440)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Theorem C</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Theorem C</text>
 </g>
 <g transform="matrix(1,0,0,1,526,-476)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Determinant</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Determinant</text>
 </g>
 <g transform="matrix(1,0,0,1,526,-510)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">lower bound</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">lower bound</text>
 </g>
 <g transform="matrix(1,0,0,1,526,-544)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="22" font-weight="normal" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Ch. 7–8</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="normal" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Ch. 7–8</text>
 </g>
 </a>
 <path d="M114 -593 L114 -581" fill="none" stroke="rgb(17,107,102)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
@@ -9637,10 +10043,10 @@ the dependency checks find zero uses of <code>sorry</code> and exactly three axi
 <path d="M-276 28.5 L276 28.5 A12 12 0 0 0 288 16.5 L288 -16.5 A12 12 0 0 0 276 -28.5 L-276 -28.5 A12 12 0 0 0 -288 -16.5 L-288 16.5 A12 12 0 0 0 -276 28.5 Z" fill="none" stroke="rgb(17,107,102)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
 <g transform="matrix(1,0,0,1,55,-656)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="25" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Data, prime sums, remainders</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="25" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Data, prime sums, remainders</text>
 </g>
 <g transform="matrix(1,0,0,1,580,-656)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="end" dominant-baseline="central" transform="scale(1,-1)">Ch. 9–11</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="end" dominant-baseline="central" transform="scale(1,-1)">Ch. 9–11</text>
 </g>
 </a>
 <a class="grh-spine-link" href="Twisted-lattices/" aria-label="Lattices and heights, Chapter 12">
@@ -9649,10 +10055,10 @@ the dependency checks find zero uses of <code>sorry</code> and exactly three axi
 <path d="M-276 28.5 L276 28.5 A12 12 0 0 0 288 16.5 L288 -16.5 A12 12 0 0 0 276 -28.5 L-276 -28.5 A12 12 0 0 0 -288 -16.5 L-288 16.5 A12 12 0 0 0 -276 28.5 Z" fill="none" stroke="rgb(17,107,102)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
 <g transform="matrix(1,0,0,1,55,-737)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="25" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Lattices and heights</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="25" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Lattices and heights</text>
 </g>
 <g transform="matrix(1,0,0,1,580,-737)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="end" dominant-baseline="central" transform="scale(1,-1)">Ch. 12–13</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(17,107,102)" text-anchor="end" dominant-baseline="central" transform="scale(1,-1)">Ch. 12–13</text>
 </g>
 </a>
 </g></svg><figcaption>Read from the public conclusions down through the steps they use. Arrows point from each input to the step it supports. Select a box to open its chapter.</figcaption></figure><ol start="1"><li><p><strong>Destination and reduction.</strong> Start with the

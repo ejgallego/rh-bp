@@ -175,6 +175,41 @@
 body {
   font-family: var(--verso-structure-font-family, sans-serif);
 }
+</style><style>
+.grh-figure {
+  max-inline-size: min(100%, 30rem);
+  margin-block: 1.75rem;
+  margin-inline: auto;
+}
+.grh-figure > svg {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  background: var(--bp-color-surface, #ffffff);
+  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
+  border-radius: var(--bp-radius-lg, 0.5rem);
+}
+/* Keep the exchange title below the view controls after a fragment jump. */
+#grh-figure-exchange {
+  scroll-margin-top: max(8rem, calc(64rem - 100dvh));
+}
+#grh-figure-spine .grh-spine-link {
+  cursor: pointer;
+}
+#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
+  text-decoration: underline;
+}
+#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
+  stroke: #18263b;
+  stroke-width: 5;
+}
+.grh-figure > figcaption {
+  color: var(--bp-color-text-muted, #334155);
+  margin-block-start: .65rem;
+  line-height: 1.5;
+  font-size: .95em;
+}
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
 .bp_external_markup_node .bp_external_markup_notice {
@@ -976,6 +1011,777 @@ body {
 }
 .namedocs:has(input[data-parent-idx="49"]:checked):has(.inheritance[data-inherited-from="49"]:hover) [data-inherited-from]:not([data-inherited-from="49"]) {
   opacity: 0.5;
+}
+</style><style>
+
+.hl.lean {
+  white-space: pre;
+  font-weight: normal;
+  font-style: normal;
+  font-size: inherit;
+}
+
+.hl.lean .keyword {
+  color: var(--verso-code-keyword-color,);
+  font-weight: var(--verso-code-keyword-weight, bold);
+  font-style: var(--verso-code-keyword-style, normal);
+  font-family: var(--verso-code-keyword-font-family,);
+}
+
+.hl.lean .const {
+  color: var(--verso-code-const-color,);
+  font-weight: var(--verso-code-const-weight, normal);
+  font-style: var(--verso-code-const-style, normal);
+  font-family: var(--verso-code-const-font-family,);
+}
+
+.hl.lean .var {
+  color: var(--verso-code-var-color,);
+  font-weight: var(--verso-code-var-weight, normal);
+  font-style: var(--verso-code-var-style, italic);
+  font-family: var(--verso-code-var-font-family,);
+
+  position: relative;
+}
+
+.hl.lean .literal, .hl.lean .unknown {
+  color: var(--verso-code-color,);
+  font-weight: normal;
+  font-style: normal;
+  font-family: var(--verso-code-font-family,);
+}
+
+/* These lexically-classified token kinds default to the `.unknown` appearance. The rule follows
+   `.const` so it wins for the `anon-ctor` tokens, which also carry the `const` class. */
+.hl.lean .anon-ctor,
+.hl.lean .number,
+.hl.lean .char,
+.hl.lean .comment,
+.hl.lean .punctuation,
+.hl.lean .delim,
+.hl.lean .wildcard {
+  color: var(--verso-code-color,);
+  font-weight: normal;
+  font-style: normal;
+  font-family: var(--verso-code-font-family,);
+}
+
+.hover-container {
+  width: 0;
+  height: 0;
+  position: relative;
+  display: inline;
+}
+
+.hl.lean a {
+  color: inherit;
+  text-decoration: currentcolor underline dotted;
+}
+
+.hl.lean a:hover {
+  text-decoration: currentcolor underline solid;
+}
+
+/* Links inside tooltips show their underline only when hovered. */
+.tippy-box .hl.lean a {
+  text-decoration: none;
+}
+
+.hl.lean .hover-info {
+  white-space: normal;
+}
+
+.hl.lean .token .hover-info {
+  display: none;
+  position: absolute;
+  color: var(--verso-tooltip-color, black);
+  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+  padding: 0.5rem;
+  z-index: 300;
+}
+
+.hl.lean .hover-info.messages {
+  max-height: 10rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding: 0 0.5rem 0 0;
+  display: block;
+}
+
+.hl.lean .hover-info code {
+  white-space: pre-wrap;
+  background: none;
+}
+
+.hl.lean .hover-info code:not(.verso-message) {
+  color: var(--verso-tooltip-color, black);
+}
+
+.hl.lean .hover-info.messages > code {
+  padding: 0.5rem;
+  display: block;
+  width: fit-content;
+}
+
+.hl.lean .hover-info.messages > code:only-child {
+  margin: 0;
+}
+
+.hl.lean .hover-info.messages > code {
+  margin: 0.1rem;
+}
+
+.hl.lean .hover-info.messages > code:not(:first-child) {
+  margin-top: 0rem;
+}
+
+.hl.lean {
+}
+
+.hl.lean.block {
+  display: block;
+}
+
+.hl.lean.inline {
+  display: inline;
+  white-space: pre-wrap;
+}
+
+.hl.lean * {
+}
+
+.hl.lean .token {
+  transition: all 0.25s; /* Slight fade for highlights */
+}
+
+@media (hover: hover) {
+  /* Hovered content nested in a collapsed tactic region keeps its plain background: the
+     region's proof state is the tooltip that appears there, and its label is what
+     highlights. `:where` keeps the exclusion out of the specificity computation. */
+  .hl.lean .token.binding-hl,
+  .hl.lean :is(.literal, .token.typed, .token[data-verso-hover]):hover:not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
+    background-color: var(--verso-code-hover-bg-color, #eeeeee);
+    border-radius: 2px;
+    transition: none;
+  }
+
+  /* Within a hovered message span, token hover backgrounds are removed so the span's own
+     hover background shows across the whole span. The exception is a hovered documented
+     token, which keeps its background because its tooltip is the one shown. */
+  .hl.lean .has-info:hover .token.binding-hl:not(:hover),
+  .hl.lean .has-info:hover .token.binding-hl:not([data-verso-hover]),
+  .hl.lean .has-info:hover .literal:hover:not([data-verso-hover]),
+  .hl.lean .has-info:hover .token.typed:hover:not([data-verso-hover]) {
+    background-color: transparent;
+  }
+}
+
+
+.hl.lean .has-info .token:not(.tactic-state):not(.tactic-state *), .hl.lean .has-info .inter-text:not(.tactic-state):not(.tactic-state *) {
+  text-decoration-style: wavy;
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+  text-decoration-skip-ink: none;
+}
+
+/*
+The underline color comes from the nearest enclosing message span: each severity's span rule
+sets `--verso--region-indicator-color`, which inherits, so a region nested inside one of
+another severity keeps its own indicator color.
+*/
+.hl.lean .has-info :not(.tactic-state):not(.tactic-state *) {
+  text-decoration-color: var(--verso--region-indicator-color);
+}
+
+.hl.lean .has-info .hover-info {
+  display: none;
+  position: absolute;
+  transform: translate(0.25rem, 0.3rem);
+  color: var(--verso-tooltip-color, black);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+  padding: 0.5rem;
+  z-index: 400;
+  text-align: left;
+}
+
+.hl.lean .has-info.error {
+  --verso--region-indicator-color: var(--verso-error-indicator-color, #ff0000);
+  --verso--region-hover-color: var(--verso-code-error-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-error-hover-bg-color, #ffb3b3);
+  color: var(--verso-code-error-color, currentcolor);
+  background-color: var(--verso-code-error-bg-color, transparent);
+}
+
+/*
+The hover highlight follows the tooltip: a message span highlights only when its own tooltip
+is the one that appears. When a hovered nested message span, a hovered documented token, or
+a hovered collapsed tactic label shows its own tooltip instead, the message span does not
+highlight. A span nested in a collapsed tactic region likewise stays plain, because hovering
+it shows the region's proof state; `:where` keeps that exclusion out of the specificity
+computation.
+
+The hover colors come from `--verso--region-hover-color` and `--verso--region-hover-bg-color`,
+which each severity's span rule sets. This keeps the hover conditions in this one rule, and
+because the properties inherit, a region nested inside one of another severity keeps its own
+hover colors.
+*/
+@media (hover: hover) {
+  .hl.lean .has-info:hover:not(:has(.has-info:hover)):not(:has([data-verso-hover]:hover)):not(:has(.tactic > label:hover + .tactic-toggle:not(:checked))):not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
+    color: var(--verso--region-hover-color, currentcolor);
+    background-color: var(--verso--region-hover-bg-color, transparent);
+  }
+}
+
+.hl.lean .hover-info.messages > code.error {
+  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-error-border-color, #ffb3b3);
+}
+
+/*
+A tooltip that shows only messages of the box's own severity leaves severity styling to the
+box itself. When messages of several severities share the tooltip, or a `mixed` tooltip
+combines messages with other content (such as documentation), each message keeps its
+severity accent to distinguish them.
+*/
+.tippy-box .hl.lean.mixed > .hover-info.messages {
+  margin-bottom: 0.5rem;
+}
+
+.tippy-box[data-theme~='error'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.warning)):not(:has(> code.information)) > code.error {
+  background: none;
+  border: none;
+}
+
+.error .verso-message, .error .verso-message .token, .error .verso-message label {
+  color: var(--verso-message-error-color, #cc0000);
+}
+
+.error .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-error-color, #cc0000) !important;
+}
+
+.hl.lean .has-info.warning {
+  --verso--region-indicator-color: var(--verso-warning-indicator-color, #e7a71d);
+  --verso--region-hover-color: var(--verso-code-warning-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-warning-hover-bg-color, #ffd580);
+  color: var(--verso-code-warning-color, currentcolor);
+  background-color: var(--verso-code-warning-bg-color, transparent);
+}
+
+.hl.lean .hover-info.messages > code.warning {
+  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-warning-border-color, #ffd580);
+}
+
+.lean-output {
+  border-left: 0.2em solid transparent;
+  padding: 0 0 0 0.5em;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.lean-output.error {
+  border-color: var(--verso-output-error-color, var(--verso-error-indicator-color, #ff0000));
+}
+
+.lean-output.information {
+  border-color: var(--verso-output-info-color, var(--verso-info-indicator-color, #4777ff));
+}
+
+.lean-output.warning {
+  border-color: var(--verso-output-warning-color, var(--verso-warning-indicator-color, #e7a71d));
+}
+
+.tippy-box[data-theme~='warning'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.information)) > code.warning {
+  background: none;
+  border: none;
+}
+
+.warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
+  color: var(--verso-message-warning-color, currentcolor);
+}
+
+.warning .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-warning-color, currentcolor) !important;
+}
+
+
+.hl.lean .has-info.information {
+  --verso--region-indicator-color: var(--verso-info-indicator-color, #4777ff);
+  --verso--region-hover-color: var(--verso-code-info-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-info-hover-bg-color, #4777ff);
+  color: var(--verso-code-info-color, currentcolor);
+  background-color: var(--verso-code-info-bg-color, transparent);
+}
+
+
+.hl.lean .hover-info.messages > code.information {
+  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-info-border-color, #4777ff);
+}
+
+.tippy-box[data-theme~='info'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.warning)) > code.information {
+  background: none;
+  border: none;
+}
+
+.information .verso-message, .information .verso-message .token, .information .verso-message label {
+  color: var(--verso-message-info-color, currentcolor);
+}
+
+.information .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-info-color, currentcolor) !important;
+}
+
+.hl.lean div.docstring {
+  font-family: var(--verso-text-font-family, sans-serif);
+  white-space: normal;
+  max-width: calc(min(40rem, 90vw));
+  width: max-content;
+}
+
+.hl.lean div.docstring > :last-child {
+  margin-bottom: 0;
+}
+
+.hl.lean div.docstring > :first-child {
+  margin-top: 0;
+}
+
+.hl.lean .hover-info .sep {
+  display: block;
+  width: auto;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  height: 1px;
+  border-top: 1px solid var(--verso-tooltip-separator-color, #ccc);
+}
+
+.hl.lean code {
+  font-family: var(--verso-code-font-family);
+}
+
+.hl.lean .tactic-state {
+  display: none;
+  position: relative;
+  width: fit-content;
+  border: 1px solid var(--verso-tactic-state-border-color, #888888);
+  border-radius: 0.1rem;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  color: var(--verso-tactic-state-color, black);
+  background-color: var(--verso-tactic-state-bg-color, white);
+}
+
+.hl.lean.popup .tactic-state {
+  position: static;
+  display: block;
+  width: auto;
+  border: none;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  background-color: var(--verso-tactic-state-bg-color, white);
+}
+
+
+.hl.lean .tactic {
+  position: relative;
+  display: inline;
+  vertical-align: top;
+  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.hl.lean .tactic:has(> .tactic-toggle:checked) {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+}
+
+.hl.lean .tactic-toggle:checked ~ .tactic-state {
+  display: inline-block;
+  vertical-align: top;
+  grid-row: 2;
+  justify-self: start;
+}
+
+.hl.lean .tactic > label {
+  position: relative;
+  grid-row: 1;
+  display: inline;
+}
+
+@media (hover: hover) {
+  /* Highlight a region on hover only when its own toggle is unchecked, and only the innermost
+     hovered region: `label:hover` bubbles to ancestor labels, so suppress the highlight on a region
+     whose label contains a more deeply nested hovered tactic label. The region's proof state is the
+     tooltip for everything else in its label, so the label keeps its highlight while any of that
+     content is hovered. */
+  .hl.lean .tactic:has(> .tactic-toggle:not(:checked)) > label:hover:not(:has(.tactic > label:hover)) {
+    background-color: var(--verso-code-hover-bg-color, #eeeeee);
+  }
+}
+
+.hl.lean .tactic-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .tactic > label::after {
+  content: "";
+  border: 1px solid var(--verso-tactic-toggle-color, #bbbbbb);
+  /* These need to be em, not rem, to scale with the font */
+  border-radius: 1em;
+  height: 0.25em;
+  vertical-align: middle;
+  width: 0.6em;
+  margin-left: 0.1em;
+  margin-right: 0.1em;
+  display: inline-block;
+  transition: all 0.5s;
+}
+
+/*
+@media (hover: hover) {
+  .hl.lean .tactic > label:hover::after {
+    border: 1px solid #aaaaaa;
+    background-color: #aaaaaa;
+    transition: all 0.5s;
+  }
+}
+*/
+
+.hl.lean .tactic > label:has(+ .tactic-toggle:checked)::after {
+  border: 1px solid var(--verso-tactic-toggle-checked-color, #999999);
+  background-color: var(--verso-tactic-toggle-checked-color, #999999);
+  transition: all 0.5s;
+}
+
+.hl.lean .tactic-state .goal + .goal {
+  margin-top: 1.5em;
+}
+
+/*
+Some CSS frameworks customize details/summary in ways not compatible with Verso's output.
+*/
+
+.hl.lean details {
+  display: block !important;
+  margin: 0;
+}
+
+.hl.lean details summary {
+  display: list-item !important;
+  margin: 0;
+}
+
+.hl.lean details summary:focus {
+  outline: none;
+  outline-offset: none;
+  color: inherit;
+}
+
+.hl.lean ul > li {
+  margin-bottom: 0;
+}
+
+.hl.lean details summary::marker {
+  display: inline !important;
+}
+
+.hl.lean details > summary:first-of-type {
+  list-style-type: disclosure-closed;
+  list-style-position: inside;
+}
+
+.hl.lean details[open] > summary:first-of-type {
+  list-style-type: disclosure-open;
+}
+
+.hl.lean details summary::before, .hl.lean details summary::after {
+  content: "" !important;
+  background: none;
+  display: none;
+}
+
+.hl.lean .tactic-state summary {
+  /* These need to be em, not rem, to scale with the font */
+  margin-left: -0.5em;
+}
+
+.hl.lean .tactic-state details {
+  /* These need to be em, not rem, to scale with the font */
+  padding-left: 0.5em;
+}
+
+.hl.lean .case-label {
+  display: block;
+  position: relative;
+}
+
+.hl.lean .case-label input[type="checkbox"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"])::before {
+  display: inline-block;
+  background-color: currentcolor;
+  content: ' ';
+  transition: ease 0.2s;
+  margin-right: 0.7em;
+  clip-path: polygon(100% 0, 0 0, 50% 100%);
+  width: 0.6em;
+  height: 0.6em;
+  vertical-align: middle;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:not(:checked))::before {
+  transform: rotate(-90deg);
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]) {
+
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:checked) {
+
+}
+
+
+.hl.lean .labeled-case > :not(:first-child) {
+  max-height: 0px;
+  display: block;
+  overflow: hidden;
+  transition: max-height 0.1s ease-in;
+  /* These need to be em, not rem, to scale with the font */
+  margin-left: 0.5em;
+  margin-top: 0.1em;
+}
+
+.hl.lean .labeled-case:has(.case-label input[type="checkbox"]:checked) > :not(:first-child) {
+  max-height: 100%;
+}
+
+
+.hl.lean .goal-name::before {
+  font-style: normal;
+  content: "case ";
+}
+
+.hl.lean .goal-name {
+  font-style: italic;
+  font-family: var(--verso-code-font-family);
+  color: inherit;
+}
+
+.hl.lean .hypotheses {
+  display: table;
+}
+
+.hl.lean .hypothesis {
+  display: table-row;
+}
+
+.hl.lean .hypothesis > * {
+  display: table-cell;
+}
+
+
+.hl.lean .hypotheses .colon {
+  text-align: center;
+  /* This needs to be em, not rem, to scale with the font */
+  min-width: 1em;
+}
+
+.hl.lean .hypotheses .name {
+  text-align: right;
+}
+
+.hl.lean .hypotheses .name,
+.hl.lean .hypotheses .type,
+.hl.lean .conclusion .type {
+  font-family: var(--verso-code-font-family);
+}
+
+.tippy-box {
+  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/*
+Tippy's stylesheet paints each arrow's fill triangle with the arrow element's `color` (its
+placement-specific `::before` rules use `border-color: initial`, which is `currentcolor`),
+and its border extension paints the outline triangle with the box's border color. Setting
+`color` on the arrow therefore matches it to the tooltip background for every placement.
+*/
+.tippy-box[data-theme~='lean'] {
+  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-color, black);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+}
+.tippy-box[data-theme~='lean'] > .tippy-arrow {
+  color: var(--verso-tooltip-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::before {
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::after {
+  bottom: -11px;
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::before {
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::after {
+  top: -11px;
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::before {
+  border-width: 11px 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::after {
+  right: -11px;
+  border-width: 11px 0 11px 11px;
+}
+
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::before {
+  border-width: 11px 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::after {
+  left: -11px;
+  border-width: 11px 11px 11px 0;
+}
+
+
+
+.tippy-box[data-theme~='warning'] {
+  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-warning-color, black);
+  border: 3px solid var(--verso-tooltip-warning-border-color, #ffd580);
+}
+.tippy-box[data-theme~='warning'] > .tippy-arrow {
+  color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='error'] {
+  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-error-color, black);
+  border: 3px solid var(--verso-tooltip-error-border-color, #ffb3b3);
+}
+.tippy-box[data-theme~='error'] > .tippy-arrow {
+  color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='info'] {
+  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-info-color, black);
+  border: 3px solid var(--verso-tooltip-info-border-color, #4777ff);
+}
+.tippy-box[data-theme~='info'] > .tippy-arrow {
+  color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='tactic'] {
+  background-color: var(--verso-tactic-state-bg-color, white);
+  color: var(--verso-tactic-state-color, black);
+  border: 1px solid var(--verso-tactic-state-border-color, #888888);
+}
+.tippy-box[data-theme~='tactic'] > .tippy-arrow {
+  color: var(--verso-tactic-state-bg-color, white);
+}
+
+.extra-doc-links {
+  list-style-type: none;
+  margin-left: 0;
+  padding: 0;
+}
+
+.extra-doc-links > li {
+  display: inline-block;
+}
+
+.extra-doc-links > li:not(:last-child)::after {
+  content: '|';
+  display: inline-block;
+  margin: 0 0.25em;
+}
+
+.verso-message .trace {
+  display: block;
+}
+
+.verso-message .trace > summary::marker {
+  color: var(--verso-text-color, black);
+}
+
+.verso-message .trace-children {
+  margin: 0;
+  padding: 0;
+}
+
+.verso-message .trace-children > li {
+  list-style-type: none;
+  margin-left: 1.5em;
+}
+
+.verso-message .trace-children > li:not(:has(.trace)) {
+  margin-left: 0;
+}
+
+.verso-message .trace-class {
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+}
+
+.verso-message .text {
+  white-space: pre-wrap;
+}
+
+</style><style>
+table.tabular {
+  margin: auto;
+  border-spacing: 1rem;
+}
+table.tabular.left-align {
+  margin-right: auto;
+  margin-left: 0;
+}
+table.tabular.center-align {
+  margin: auto;
+}
+table.tabular.right-align {
+  margin-left auto;
+  margin-right: 0;
+}
+table.tabular td, table.tabular th {
+  text-align: left;
+  vertical-align: top;
+}
+table.tabular td > p:first-child, table.tabular th > p:first-child {
+  margin-top: 0;
+}
+table.tabular td > p:last-child, table.tabular th > p:first-child {
+  margin-bottom: 0;
 }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
@@ -1823,6 +2629,140 @@ body {
   font-size: 0.85rem;
 }
 
+/* "Why not complete?": the requirements still open, the one to act on first at
+   the top, each with its reasons in the registry's codes and what it waits on. */
+.bp_explain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bp_explain_lead,
+.bp_explain_note,
+.bp_explain_cycle {
+  margin: 0;
+  color: var(--bp-color-text-muted);
+}
+
+.bp_explain_steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bp_explain_step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--bp-color-border-soft);
+  border-radius: var(--bp-radius-sm);
+}
+
+.bp_explain_first {
+  border-color: var(--bp-color-status-warning-border);
+  background: var(--bp-color-status-warning-surface);
+}
+
+.bp_explain_first_label {
+  color: var(--bp-color-status-warning-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bp_explain_step_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.9rem;
+}
+
+.bp_explain_where {
+  color: var(--bp-color-text-faint);
+  font-size: 0.8125rem;
+}
+
+.bp_explain_reasons,
+.bp_explain_waits ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--bp-color-text-muted);
+  font-size: 0.85rem;
+}
+
+.bp_explain_reasons code,
+.bp_explain_note code {
+  color: var(--bp-color-text-strong);
+  font-size: 0.8rem;
+}
+
+.bp_explain_waits {
+  font-size: 0.85rem;
+}
+
+/* What was recorded for a requirement: reviews and the axioms a proof relies on. */
+.bp_evidence_list {
+  flex-basis: 100%;
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--bp-color-text-muted);
+  font-size: 0.85rem;
+  list-style: "– ";
+}
+
+.bp_evidence code {
+  color: var(--bp-color-text-strong);
+  font-size: 0.8rem;
+}
+
+.bp_evidence_selected {
+  color: var(--bp-color-text-strong);
+}
+
+.bp_evidence_note {
+  display: block;
+  font-style: italic;
+}
+
+.bp_contract {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.bp_explain_waits > span {
+  color: var(--bp-color-text-muted);
+  font-weight: 600;
+}
+
+.bp_explain_group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bp_explain_group_label {
+  color: var(--bp-color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.bp_explain_of {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bp_explain_of_name {
+  font-weight: 600;
+  color: var(--bp-color-text-strong);
+}
+
 /* Views (realization-views.mjs). A card shows one realization language at a time;
    parts of other views are hidden. The heading's switcher names the view shown. */
 [data-bp-view-hidden],
@@ -2145,6 +3085,73 @@ body {
 .bp_view_bar_note {
   margin-left: auto;
   color: var(--bp-color-text-faint);
+}
+
+/* Narrow screens: a row of the card's views replaces the menu button, and the
+   page control's choices grow to touch size. */
+.bp_view_segments {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .bp_view_switcher_button {
+    display: none;
+  }
+
+  .bp_view_segments {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 0.4rem 0 0.3rem;
+    overflow: hidden;
+    border: 1px solid var(--bp-color-border);
+    border-radius: var(--bp-radius-md);
+  }
+
+  .bp_view_segments button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.05rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.3rem;
+    border: 0;
+    border-right: 1px solid var(--bp-color-border-soft);
+    background: var(--bp-color-surface);
+    color: var(--bp-color-text-strong);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .bp_view_segments button:last-child {
+    border-right: 0;
+  }
+
+  .bp_view_segment_status {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bp_view_segments button[aria-checked="true"] {
+    background: var(--bp-color-text-strong);
+    color: var(--bp-color-surface);
+  }
+
+  .bp_view_segments button[aria-checked="true"] .bp_view_segment_status {
+    color: var(--bp-color-surface);
+  }
+
+  .bp_view_bar_control button {
+    min-height: 2.75rem;
+  }
 }
 
 .bp_comparison {
@@ -3400,808 +4407,6 @@ div.theorem-style-definition div[class$="_thmheading"] {
     background-color: transparent;
     box-shadow: 0 0 0 0.18rem var(--bp-color-target-ring);
   }
-}
-</style><style>
-
-.hl.lean {
-  white-space: pre;
-  font-weight: normal;
-  font-style: normal;
-  font-size: inherit;
-}
-
-.hl.lean .keyword {
-  color: var(--verso-code-keyword-color,);
-  font-weight: var(--verso-code-keyword-weight, bold);
-  font-style: var(--verso-code-keyword-style, normal);
-  font-family: var(--verso-code-keyword-font-family,);
-}
-
-.hl.lean .const {
-  color: var(--verso-code-const-color,);
-  font-weight: var(--verso-code-const-weight, normal);
-  font-style: var(--verso-code-const-style, normal);
-  font-family: var(--verso-code-const-font-family,);
-}
-
-.hl.lean .var {
-  color: var(--verso-code-var-color,);
-  font-weight: var(--verso-code-var-weight, normal);
-  font-style: var(--verso-code-var-style, italic);
-  font-family: var(--verso-code-var-font-family,);
-
-  position: relative;
-}
-
-.hl.lean .literal, .hl.lean .unknown {
-  color: var(--verso-code-color,);
-  font-weight: normal;
-  font-style: normal;
-  font-family: var(--verso-code-font-family,);
-}
-
-/* These lexically-classified token kinds default to the `.unknown` appearance. The rule follows
-   `.const` so it wins for the `anon-ctor` tokens, which also carry the `const` class. */
-.hl.lean .anon-ctor,
-.hl.lean .number,
-.hl.lean .char,
-.hl.lean .comment,
-.hl.lean .punctuation,
-.hl.lean .delim,
-.hl.lean .wildcard {
-  color: var(--verso-code-color,);
-  font-weight: normal;
-  font-style: normal;
-  font-family: var(--verso-code-font-family,);
-}
-
-.hover-container {
-  width: 0;
-  height: 0;
-  position: relative;
-  display: inline;
-}
-
-.hl.lean a {
-  color: inherit;
-  text-decoration: currentcolor underline dotted;
-}
-
-.hl.lean a:hover {
-  text-decoration: currentcolor underline solid;
-}
-
-/* Links inside tooltips show their underline only when hovered. */
-.tippy-box .hl.lean a {
-  text-decoration: none;
-}
-
-.hl.lean .hover-info {
-  white-space: normal;
-}
-
-.hl.lean .token .hover-info {
-  display: none;
-  position: absolute;
-  color: var(--verso-tooltip-color, black);
-  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-  padding: 0.5rem;
-  z-index: 300;
-}
-
-.hl.lean .hover-info.messages {
-  max-height: 10rem;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
-  padding: 0 0.5rem 0 0;
-  display: block;
-}
-
-.hl.lean .hover-info code {
-  white-space: pre-wrap;
-  background: none;
-}
-
-.hl.lean .hover-info code:not(.verso-message) {
-  color: var(--verso-tooltip-color, black);
-}
-
-.hl.lean .hover-info.messages > code {
-  padding: 0.5rem;
-  display: block;
-  width: fit-content;
-}
-
-.hl.lean .hover-info.messages > code:only-child {
-  margin: 0;
-}
-
-.hl.lean .hover-info.messages > code {
-  margin: 0.1rem;
-}
-
-.hl.lean .hover-info.messages > code:not(:first-child) {
-  margin-top: 0rem;
-}
-
-.hl.lean {
-}
-
-.hl.lean.block {
-  display: block;
-}
-
-.hl.lean.inline {
-  display: inline;
-  white-space: pre-wrap;
-}
-
-.hl.lean * {
-}
-
-.hl.lean .token {
-  transition: all 0.25s; /* Slight fade for highlights */
-}
-
-@media (hover: hover) {
-  /* Hovered content nested in a collapsed tactic region keeps its plain background: the
-     region's proof state is the tooltip that appears there, and its label is what
-     highlights. `:where` keeps the exclusion out of the specificity computation. */
-  .hl.lean .token.binding-hl,
-  .hl.lean :is(.literal, .token.typed, .token[data-verso-hover]):hover:not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
-    background-color: var(--verso-code-hover-bg-color, #eeeeee);
-    border-radius: 2px;
-    transition: none;
-  }
-
-  /* Within a hovered message span, token hover backgrounds are removed so the span's own
-     hover background shows across the whole span. The exception is a hovered documented
-     token, which keeps its background because its tooltip is the one shown. */
-  .hl.lean .has-info:hover .token.binding-hl:not(:hover),
-  .hl.lean .has-info:hover .token.binding-hl:not([data-verso-hover]),
-  .hl.lean .has-info:hover .literal:hover:not([data-verso-hover]),
-  .hl.lean .has-info:hover .token.typed:hover:not([data-verso-hover]) {
-    background-color: transparent;
-  }
-}
-
-
-.hl.lean .has-info .token:not(.tactic-state):not(.tactic-state *), .hl.lean .has-info .inter-text:not(.tactic-state):not(.tactic-state *) {
-  text-decoration-style: wavy;
-  text-decoration-line: underline;
-  text-decoration-thickness: from-font;
-  text-decoration-skip-ink: none;
-}
-
-/*
-The underline color comes from the nearest enclosing message span: each severity's span rule
-sets `--verso--region-indicator-color`, which inherits, so a region nested inside one of
-another severity keeps its own indicator color.
-*/
-.hl.lean .has-info :not(.tactic-state):not(.tactic-state *) {
-  text-decoration-color: var(--verso--region-indicator-color);
-}
-
-.hl.lean .has-info .hover-info {
-  display: none;
-  position: absolute;
-  transform: translate(0.25rem, 0.3rem);
-  color: var(--verso-tooltip-color, black);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-  padding: 0.5rem;
-  z-index: 400;
-  text-align: left;
-}
-
-.hl.lean .has-info.error {
-  --verso--region-indicator-color: var(--verso-error-indicator-color, #ff0000);
-  --verso--region-hover-color: var(--verso-code-error-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-error-hover-bg-color, #ffb3b3);
-  color: var(--verso-code-error-color, currentcolor);
-  background-color: var(--verso-code-error-bg-color, transparent);
-}
-
-/*
-The hover highlight follows the tooltip: a message span highlights only when its own tooltip
-is the one that appears. When a hovered nested message span, a hovered documented token, or
-a hovered collapsed tactic label shows its own tooltip instead, the message span does not
-highlight. A span nested in a collapsed tactic region likewise stays plain, because hovering
-it shows the region's proof state; `:where` keeps that exclusion out of the specificity
-computation.
-
-The hover colors come from `--verso--region-hover-color` and `--verso--region-hover-bg-color`,
-which each severity's span rule sets. This keeps the hover conditions in this one rule, and
-because the properties inherit, a region nested inside one of another severity keeps its own
-hover colors.
-*/
-@media (hover: hover) {
-  .hl.lean .has-info:hover:not(:has(.has-info:hover)):not(:has([data-verso-hover]:hover)):not(:has(.tactic > label:hover + .tactic-toggle:not(:checked))):not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
-    color: var(--verso--region-hover-color, currentcolor);
-    background-color: var(--verso--region-hover-bg-color, transparent);
-  }
-}
-
-.hl.lean .hover-info.messages > code.error {
-  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-error-border-color, #ffb3b3);
-}
-
-/*
-A tooltip that shows only messages of the box's own severity leaves severity styling to the
-box itself. When messages of several severities share the tooltip, or a `mixed` tooltip
-combines messages with other content (such as documentation), each message keeps its
-severity accent to distinguish them.
-*/
-.tippy-box .hl.lean.mixed > .hover-info.messages {
-  margin-bottom: 0.5rem;
-}
-
-.tippy-box[data-theme~='error'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.warning)):not(:has(> code.information)) > code.error {
-  background: none;
-  border: none;
-}
-
-.error .verso-message, .error .verso-message .token, .error .verso-message label {
-  color: var(--verso-message-error-color, #cc0000);
-}
-
-.error .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-error-color, #cc0000) !important;
-}
-
-.hl.lean .has-info.warning {
-  --verso--region-indicator-color: var(--verso-warning-indicator-color, #e7a71d);
-  --verso--region-hover-color: var(--verso-code-warning-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-warning-hover-bg-color, #ffd580);
-  color: var(--verso-code-warning-color, currentcolor);
-  background-color: var(--verso-code-warning-bg-color, transparent);
-}
-
-.hl.lean .hover-info.messages > code.warning {
-  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-warning-border-color, #ffd580);
-}
-
-.lean-output {
-  border-left: 0.2em solid transparent;
-  padding: 0 0 0 0.5em;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-
-.lean-output.error {
-  border-color: var(--verso-output-error-color, var(--verso-error-indicator-color, #ff0000));
-}
-
-.lean-output.information {
-  border-color: var(--verso-output-info-color, var(--verso-info-indicator-color, #4777ff));
-}
-
-.lean-output.warning {
-  border-color: var(--verso-output-warning-color, var(--verso-warning-indicator-color, #e7a71d));
-}
-
-.tippy-box[data-theme~='warning'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.information)) > code.warning {
-  background: none;
-  border: none;
-}
-
-.warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
-  color: var(--verso-message-warning-color, currentcolor);
-}
-
-.warning .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-warning-color, currentcolor) !important;
-}
-
-
-.hl.lean .has-info.information {
-  --verso--region-indicator-color: var(--verso-info-indicator-color, #4777ff);
-  --verso--region-hover-color: var(--verso-code-info-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-info-hover-bg-color, #4777ff);
-  color: var(--verso-code-info-color, currentcolor);
-  background-color: var(--verso-code-info-bg-color, transparent);
-}
-
-
-.hl.lean .hover-info.messages > code.information {
-  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-info-border-color, #4777ff);
-}
-
-.tippy-box[data-theme~='info'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.warning)) > code.information {
-  background: none;
-  border: none;
-}
-
-.information .verso-message, .information .verso-message .token, .information .verso-message label {
-  color: var(--verso-message-info-color, currentcolor);
-}
-
-.information .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-info-color, currentcolor) !important;
-}
-
-.hl.lean div.docstring {
-  font-family: var(--verso-text-font-family, sans-serif);
-  white-space: normal;
-  max-width: calc(min(40rem, 90vw));
-  width: max-content;
-}
-
-.hl.lean div.docstring > :last-child {
-  margin-bottom: 0;
-}
-
-.hl.lean div.docstring > :first-child {
-  margin-top: 0;
-}
-
-.hl.lean .hover-info .sep {
-  display: block;
-  width: auto;
-  margin-left: 1rem;
-  margin-right: 1rem;
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-  padding: 0;
-  height: 1px;
-  border-top: 1px solid var(--verso-tooltip-separator-color, #ccc);
-}
-
-.hl.lean code {
-  font-family: var(--verso-code-font-family);
-}
-
-.hl.lean .tactic-state {
-  display: none;
-  position: relative;
-  width: fit-content;
-  border: 1px solid var(--verso-tactic-state-border-color, #888888);
-  border-radius: 0.1rem;
-  padding: 0.5rem;
-  font-family: sans-serif;
-  color: var(--verso-tactic-state-color, black);
-  background-color: var(--verso-tactic-state-bg-color, white);
-}
-
-.hl.lean.popup .tactic-state {
-  position: static;
-  display: block;
-  width: auto;
-  border: none;
-  padding: 0.5rem;
-  font-family: sans-serif;
-  background-color: var(--verso-tactic-state-bg-color, white);
-}
-
-
-.hl.lean .tactic {
-  position: relative;
-  display: inline;
-  vertical-align: top;
-  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-.hl.lean .tactic:has(> .tactic-toggle:checked) {
-  display: inline-grid;
-  grid-template-columns: 1fr;
-}
-
-.hl.lean .tactic-toggle:checked ~ .tactic-state {
-  display: inline-block;
-  vertical-align: top;
-  grid-row: 2;
-  justify-self: start;
-}
-
-.hl.lean .tactic > label {
-  position: relative;
-  grid-row: 1;
-  display: inline;
-}
-
-@media (hover: hover) {
-  /* Highlight a region on hover only when its own toggle is unchecked, and only the innermost
-     hovered region: `label:hover` bubbles to ancestor labels, so suppress the highlight on a region
-     whose label contains a more deeply nested hovered tactic label. The region's proof state is the
-     tooltip for everything else in its label, so the label keeps its highlight while any of that
-     content is hovered. */
-  .hl.lean .tactic:has(> .tactic-toggle:not(:checked)) > label:hover:not(:has(.tactic > label:hover)) {
-    background-color: var(--verso-code-hover-bg-color, #eeeeee);
-  }
-}
-
-.hl.lean .tactic-toggle {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  height: 0;
-  width: 0;
-  z-index: -10;
-}
-
-.hl.lean .tactic > label::after {
-  content: "";
-  border: 1px solid var(--verso-tactic-toggle-color, #bbbbbb);
-  /* These need to be em, not rem, to scale with the font */
-  border-radius: 1em;
-  height: 0.25em;
-  vertical-align: middle;
-  width: 0.6em;
-  margin-left: 0.1em;
-  margin-right: 0.1em;
-  display: inline-block;
-  transition: all 0.5s;
-}
-
-/*
-@media (hover: hover) {
-  .hl.lean .tactic > label:hover::after {
-    border: 1px solid #aaaaaa;
-    background-color: #aaaaaa;
-    transition: all 0.5s;
-  }
-}
-*/
-
-.hl.lean .tactic > label:has(+ .tactic-toggle:checked)::after {
-  border: 1px solid var(--verso-tactic-toggle-checked-color, #999999);
-  background-color: var(--verso-tactic-toggle-checked-color, #999999);
-  transition: all 0.5s;
-}
-
-.hl.lean .tactic-state .goal + .goal {
-  margin-top: 1.5em;
-}
-
-/*
-Some CSS frameworks customize details/summary in ways not compatible with Verso's output.
-*/
-
-.hl.lean details {
-  display: block !important;
-  margin: 0;
-}
-
-.hl.lean details summary {
-  display: list-item !important;
-  margin: 0;
-}
-
-.hl.lean details summary:focus {
-  outline: none;
-  outline-offset: none;
-  color: inherit;
-}
-
-.hl.lean ul > li {
-  margin-bottom: 0;
-}
-
-.hl.lean details summary::marker {
-  display: inline !important;
-}
-
-.hl.lean details > summary:first-of-type {
-  list-style-type: disclosure-closed;
-  list-style-position: inside;
-}
-
-.hl.lean details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-
-.hl.lean details summary::before, .hl.lean details summary::after {
-  content: "" !important;
-  background: none;
-  display: none;
-}
-
-.hl.lean .tactic-state summary {
-  /* These need to be em, not rem, to scale with the font */
-  margin-left: -0.5em;
-}
-
-.hl.lean .tactic-state details {
-  /* These need to be em, not rem, to scale with the font */
-  padding-left: 0.5em;
-}
-
-.hl.lean .case-label {
-  display: block;
-  position: relative;
-}
-
-.hl.lean .case-label input[type="checkbox"] {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  height: 0;
-  width: 0;
-  z-index: -10;
-}
-
-.hl.lean .case-label:has(input[type="checkbox"])::before {
-  display: inline-block;
-  background-color: currentcolor;
-  content: ' ';
-  transition: ease 0.2s;
-  margin-right: 0.7em;
-  clip-path: polygon(100% 0, 0 0, 50% 100%);
-  width: 0.6em;
-  height: 0.6em;
-  vertical-align: middle;
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]:not(:checked))::before {
-  transform: rotate(-90deg);
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]) {
-
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]:checked) {
-
-}
-
-
-.hl.lean .labeled-case > :not(:first-child) {
-  max-height: 0px;
-  display: block;
-  overflow: hidden;
-  transition: max-height 0.1s ease-in;
-  /* These need to be em, not rem, to scale with the font */
-  margin-left: 0.5em;
-  margin-top: 0.1em;
-}
-
-.hl.lean .labeled-case:has(.case-label input[type="checkbox"]:checked) > :not(:first-child) {
-  max-height: 100%;
-}
-
-
-.hl.lean .goal-name::before {
-  font-style: normal;
-  content: "case ";
-}
-
-.hl.lean .goal-name {
-  font-style: italic;
-  font-family: var(--verso-code-font-family);
-  color: inherit;
-}
-
-.hl.lean .hypotheses {
-  display: table;
-}
-
-.hl.lean .hypothesis {
-  display: table-row;
-}
-
-.hl.lean .hypothesis > * {
-  display: table-cell;
-}
-
-
-.hl.lean .hypotheses .colon {
-  text-align: center;
-  /* This needs to be em, not rem, to scale with the font */
-  min-width: 1em;
-}
-
-.hl.lean .hypotheses .name {
-  text-align: right;
-}
-
-.hl.lean .hypotheses .name,
-.hl.lean .hypotheses .type,
-.hl.lean .conclusion .type {
-  font-family: var(--verso-code-font-family);
-}
-
-.tippy-box {
-  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-/*
-Tippy's stylesheet paints each arrow's fill triangle with the arrow element's `color` (its
-placement-specific `::before` rules use `border-color: initial`, which is `currentcolor`),
-and its border extension paints the outline triangle with the box's border color. Setting
-`color` on the arrow therefore matches it to the tooltip background for every placement.
-*/
-.tippy-box[data-theme~='lean'] {
-  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-color, black);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-}
-.tippy-box[data-theme~='lean'] > .tippy-arrow {
-  color: var(--verso-tooltip-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::before {
-  border-width: 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::after {
-  bottom: -11px;
-  border-width: 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::before {
-  border-width: 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::after {
-  top: -11px;
-  border-width: 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::before {
-  border-width: 11px 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::after {
-  right: -11px;
-  border-width: 11px 0 11px 11px;
-}
-
-.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::before {
-  border-width: 11px 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::after {
-  left: -11px;
-  border-width: 11px 11px 11px 0;
-}
-
-
-
-.tippy-box[data-theme~='warning'] {
-  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-warning-color, black);
-  border: 3px solid var(--verso-tooltip-warning-border-color, #ffd580);
-}
-.tippy-box[data-theme~='warning'] > .tippy-arrow {
-  color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='error'] {
-  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-error-color, black);
-  border: 3px solid var(--verso-tooltip-error-border-color, #ffb3b3);
-}
-.tippy-box[data-theme~='error'] > .tippy-arrow {
-  color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='info'] {
-  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-info-color, black);
-  border: 3px solid var(--verso-tooltip-info-border-color, #4777ff);
-}
-.tippy-box[data-theme~='info'] > .tippy-arrow {
-  color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='tactic'] {
-  background-color: var(--verso-tactic-state-bg-color, white);
-  color: var(--verso-tactic-state-color, black);
-  border: 1px solid var(--verso-tactic-state-border-color, #888888);
-}
-.tippy-box[data-theme~='tactic'] > .tippy-arrow {
-  color: var(--verso-tactic-state-bg-color, white);
-}
-
-.extra-doc-links {
-  list-style-type: none;
-  margin-left: 0;
-  padding: 0;
-}
-
-.extra-doc-links > li {
-  display: inline-block;
-}
-
-.extra-doc-links > li:not(:last-child)::after {
-  content: '|';
-  display: inline-block;
-  margin: 0 0.25em;
-}
-
-.verso-message .trace {
-  display: block;
-}
-
-.verso-message .trace > summary::marker {
-  color: var(--verso-text-color, black);
-}
-
-.verso-message .trace-children {
-  margin: 0;
-  padding: 0;
-}
-
-.verso-message .trace-children > li {
-  list-style-type: none;
-  margin-left: 1.5em;
-}
-
-.verso-message .trace-children > li:not(:has(.trace)) {
-  margin-left: 0;
-}
-
-.verso-message .trace-class {
-  color: color-mix(in srgb, currentColor 70%, transparent);
-  font-weight: bold;
-  margin: 0;
-  padding: 0;
-}
-
-.verso-message .text {
-  white-space: pre-wrap;
-}
-
-</style><style>
-table.tabular {
-  margin: auto;
-  border-spacing: 1rem;
-}
-table.tabular.left-align {
-  margin-right: auto;
-  margin-left: 0;
-}
-table.tabular.center-align {
-  margin: auto;
-}
-table.tabular.right-align {
-  margin-left auto;
-  margin-right: 0;
-}
-table.tabular td, table.tabular th {
-  text-align: left;
-  vertical-align: top;
-}
-table.tabular td > p:first-child, table.tabular th > p:first-child {
-  margin-top: 0;
-}
-table.tabular td > p:last-child, table.tabular th > p:first-child {
-  margin-bottom: 0;
-}
-</style><style>
-.grh-figure {
-  max-inline-size: min(100%, 30rem);
-  margin-block: 1.75rem;
-  margin-inline: auto;
-}
-.grh-figure > svg {
-  display: block;
-  box-sizing: border-box;
-  inline-size: 100%;
-  block-size: auto;
-  background: var(--bp-color-surface, #ffffff);
-  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
-  border-radius: var(--bp-radius-lg, 0.5rem);
-}
-#grh-figure-spine .grh-spine-link {
-  cursor: pointer;
-}
-#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
-  text-decoration: underline;
-}
-#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
-  stroke: #18263b;
-  stroke-width: 5;
-}
-.grh-figure > figcaption {
-  color: var(--bp-color-text-muted, #334155);
-  margin-block-start: .65rem;
-  line-height: 1.5;
-  font-size: .95em;
 }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
@@ -7096,6 +7301,140 @@ body {
   font-size: 0.85rem;
 }
 
+/* "Why not complete?": the requirements still open, the one to act on first at
+   the top, each with its reasons in the registry's codes and what it waits on. */
+.bp_explain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bp_explain_lead,
+.bp_explain_note,
+.bp_explain_cycle {
+  margin: 0;
+  color: var(--bp-color-text-muted);
+}
+
+.bp_explain_steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bp_explain_step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--bp-color-border-soft);
+  border-radius: var(--bp-radius-sm);
+}
+
+.bp_explain_first {
+  border-color: var(--bp-color-status-warning-border);
+  background: var(--bp-color-status-warning-surface);
+}
+
+.bp_explain_first_label {
+  color: var(--bp-color-status-warning-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bp_explain_step_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.9rem;
+}
+
+.bp_explain_where {
+  color: var(--bp-color-text-faint);
+  font-size: 0.8125rem;
+}
+
+.bp_explain_reasons,
+.bp_explain_waits ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--bp-color-text-muted);
+  font-size: 0.85rem;
+}
+
+.bp_explain_reasons code,
+.bp_explain_note code {
+  color: var(--bp-color-text-strong);
+  font-size: 0.8rem;
+}
+
+.bp_explain_waits {
+  font-size: 0.85rem;
+}
+
+/* What was recorded for a requirement: reviews and the axioms a proof relies on. */
+.bp_evidence_list {
+  flex-basis: 100%;
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--bp-color-text-muted);
+  font-size: 0.85rem;
+  list-style: "– ";
+}
+
+.bp_evidence code {
+  color: var(--bp-color-text-strong);
+  font-size: 0.8rem;
+}
+
+.bp_evidence_selected {
+  color: var(--bp-color-text-strong);
+}
+
+.bp_evidence_note {
+  display: block;
+  font-style: italic;
+}
+
+.bp_contract {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.bp_explain_waits > span {
+  color: var(--bp-color-text-muted);
+  font-weight: 600;
+}
+
+.bp_explain_group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bp_explain_group_label {
+  color: var(--bp-color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.bp_explain_of {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bp_explain_of_name {
+  font-weight: 600;
+  color: var(--bp-color-text-strong);
+}
+
 /* Views (realization-views.mjs). A card shows one realization language at a time;
    parts of other views are hidden. The heading's switcher names the view shown. */
 [data-bp-view-hidden],
@@ -7418,6 +7757,73 @@ body {
 .bp_view_bar_note {
   margin-left: auto;
   color: var(--bp-color-text-faint);
+}
+
+/* Narrow screens: a row of the card's views replaces the menu button, and the
+   page control's choices grow to touch size. */
+.bp_view_segments {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .bp_view_switcher_button {
+    display: none;
+  }
+
+  .bp_view_segments {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 0.4rem 0 0.3rem;
+    overflow: hidden;
+    border: 1px solid var(--bp-color-border);
+    border-radius: var(--bp-radius-md);
+  }
+
+  .bp_view_segments button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.05rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.3rem;
+    border: 0;
+    border-right: 1px solid var(--bp-color-border-soft);
+    background: var(--bp-color-surface);
+    color: var(--bp-color-text-strong);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .bp_view_segments button:last-child {
+    border-right: 0;
+  }
+
+  .bp_view_segment_status {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bp_view_segments button[aria-checked="true"] {
+    background: var(--bp-color-text-strong);
+    color: var(--bp-color-surface);
+  }
+
+  .bp_view_segments button[aria-checked="true"] .bp_view_segment_status {
+    color: var(--bp-color-surface);
+  }
+
+  .bp_view_bar_control button {
+    min-height: 2.75rem;
+  }
 }
 
 .bp_comparison {
@@ -9392,35 +9798,121 @@ family.</p><p>To compare twisted and untwisted covolumes, first use
 <code class="bp_math inline">Z(\xi)=\det(\Theta_\xi^*\Theta_\xi)</code> is the Gram determinant of the images of an orthonormal basis
 of the full target space. The auxiliary forms supply the missing vectors, and the height
 estimate controls the determinant ratio. Both enter the
-<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses-long-005Fforms-005Fcompletion-005Fcost----statement" data-bp-preview-title="Theorem 8.3.2" data-bp-preview-key="long_forms_completion_cost--statement" data-bp-preview-header-label="long_forms_completion_cost" data-bp-preview-header-href="The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement" data-bp-preview-eyebrow="Reference" data-bp-preview-status-symbol="✓" data-bp-preview-status-class="proved"><a href="The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement" title="long_forms_completion_cost">bound with an explicit completion cost</a></span></span>.</p><div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="long_forms" id="--informal-preview-long_forms--statement" data-bp-owner="long_forms"><div class="bp_heading bp_kind_theorem_heading theorem_thmheading"><div class="bp_heading_title_row bp_heading_title_row_statement"><span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="long_forms">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">7.1</span></div><div class="bp_extras thm_header_extras bp_extras_with_group bp_extras_with_uses bp_extras_with_used_by bp_extras_with_code"><span class="bp_extra_slot bp_extra_slot_group"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Group · 14 blocks" data-bp-relation-title="Lower bound (Theorem C)" data-bp-relation-label="determinant_bound"><button type="button" class="bp_relation_chip" title="Other entries in group Lower bound (Theorem C)" aria-haspopup="dialog" aria-expanded="false">group</button><script type="application/json" class="bp-relation-entries">[["Theorem 7.1","long_forms--statement","long_forms","Integral-forms-are-long/#--informal-preview-long_forms--statement",[],false,["✓","proved"],true],["Definition 8.1.1","chain_determinant--statement","chain_determinant","The-determinant-lower-bound/#--informal-preview-chain_determinant--statement",[],true,["✓","proved"],false],["Definition 8.1.2","lift_determinant--statement","lift_determinant","The-determinant-lower-bound/#--informal-preview-lift_determinant--statement",[],false,["✓","proved"],false],["Theorem 8.1.3","exchange_identity--statement","exchange_identity","The-determinant-lower-bound/#--informal-preview-exchange_identity--statement",[],false,["✓","proved"],false],["Lemma 8.1.4","exchange_square--statement","exchange_square","The-determinant-lower-bound/#--informal-preview-exchange_square--statement",[],false,["✓","proved"],false],["Theorem 8.1.5","chain_gram--statement","chain_gram","The-determinant-lower-bound/#--informal-preview-chain_gram--statement",[],false,["✓","proved"],false],["Theorem 8.1.6","chain_determinant_factorization--statement","chain_determinant_factorization","The-determinant-lower-bound/#--informal-preview-chain_determinant_factorization--statement",[],false,["✓","proved"],false],["Definition 8.2.1","regular_twist_family--statement","regular_twist_family","The-determinant-lower-bound/#--informal-preview-regular_twist_family--statement",[],false,["✓","proved"],false],["Lemma 8.2.2","regular_twists_exist--statement","regular_twists_exist","The-determinant-lower-bound/#--informal-preview-regular_twists_exist--statement",[],false,["✓","proved"],false],["Lemma 8.2.3","one_lift_height--statement","one_lift_height","The-determinant-lower-bound/#--informal-preview-one_lift_height--statement",[],false,["✓","proved"],false],["Theorem 8.2.4","good_twist_lift_heights--statement","good_twist_lift_heights","The-determinant-lower-bound/#--informal-preview-good_twist_lift_heights--statement",[],false,["✓","proved"],false],["Lemma 8.2.5","chain_determinant_inverse_height--statement","chain_determinant_inverse_height","The-determinant-lower-bound/#--informal-preview-chain_determinant_inverse_height--statement",[],false,["✓","proved"],false],["Theorem 8.3.1","auxiliary_forms_span--statement","auxiliary_forms_span","The-determinant-lower-bound/#--informal-preview-auxiliary_forms_span--statement",[],false,["✓","proved"],false],["Theorem 8.3.2","long_forms_completion_cost--statement","long_forms_completion_cost","The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement",[],false,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_uses"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Statement uses · 5" data-bp-relation-title="Theorem 7.1" data-bp-relation-label="long_forms" data-bp-relation-href="Integral-forms-are-long/#--informal-preview-long_forms--statement"><button type="button" class="bp_relation_chip" title="Statement dependencies used by long_forms" aria-haspopup="dialog" aria-expanded="false">uses 5</button><script type="application/json" class="bp-relation-entries">[["Definition 9.2","admissible_data--statement","admissible_data","Admissible-data-and-the-target-lattice/#--informal-preview-admissible_data--statement",[],true,["✓","proved"],false],["Definition 9.3","target_lattice--statement","target_lattice","Admissible-data-and-the-target-lattice/#--informal-preview-target_lattice--statement",[],false,["✓","proved"],false],["Definition 10.4","main_amount--statement","main_amount","Prime-sums-and-the-main-amount/#--informal-preview-main_amount--statement",[],false,["✓","proved"],false],["Definition 12.3","index_le--statement","index_le","Twisted-lattices/#--informal-preview-index_le--statement",[],false,["✓","proved"],false],["Definition 12.5","covolume_le--statement","covolume_le","Twisted-lattices/#--informal-preview-covolume_le--statement",[],false,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_used_by"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Used by · 1" data-bp-relation-title="Theorem 7.1" data-bp-relation-label="long_forms" data-bp-relation-href="Integral-forms-are-long/#--informal-preview-long_forms--statement"><button type="button" class="bp_relation_chip" title="Reverse dependencies for long_forms" aria-haspopup="dialog" aria-expanded="false">used by 1</button><script type="application/json" class="bp-relation-entries">[["Theorem 3.1","main_inequality--statement","main_inequality","The-main-inequality/#--informal-preview-main_inequality--statement",["p"],true,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root" data-bp-template-preview-root="true" data-bp-template-preview-panel-class="bp_code_summary_preview_panel" data-bp-template-preview-template-selector="template.bp_code_summary_preview_tpl[data-bp-preview-id]" data-bp-template-preview-trigger-selector=".bp_code_summary_preview_wrap_active[data-bp-preview-id]" data-bp-template-preview-key-attr="data-bp-preview-id" data-bp-template-preview-title-attr="data-bp-preview-title" data-bp-template-preview-trigger-bound-attr="data-bp-bound" data-bp-template-preview-mode="hover" data-bp-template-preview-placement="anchored" data-bp-template-preview-close-label="Close Lean code preview" data-bp-template-preview-eyebrow="Lean code"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="Theorem 7.1" tabindex="0" role="button" aria-label="This block's Lean code checks, and so does everything it relies on. Native statement: passed. Native body: passed. Native Lean requirements: complete. Selected Lean prerequisites complete." data-bp-preview-header-label="long_forms"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="This block's Lean code checks, and so does everything it relies on. Native statement: passed. Native body: passed. Native Lean requirements: complete. Selected Lean prerequisites complete."><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content"><ul class="bp_code_decl_list"><li class="bp_code_decl_item"><span class="bp_code_decl_mark bp_code_link_status_proved" aria-hidden="true"><span class="bp_code_status_symbol">✓</span></span><span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002ENew-002EData-002Eintegral-005Fforms-005Flong" data-bp-preview-title="New.Data.integral_forms_long" data-bp-preview-key="Informal.LeanCodePreview.New.Data.integral_forms_long" data-bp-preview-eyebrow="Lean declaration"><a href="Integral-forms-are-long/#--informal-external-decl-1008-New___Data___integral_forms_long"><code>New.Data.integral_forms_long</code></a></span></span><span class="bp_code_decl_kind">theorem</span><span class="bp_code_decl_status bp_code_decl_status_ok">complete</span></li></ul><p class="bp_code_summary_status">This block's Lean code checks, and so does everything it relies on.</p></div></template></span></span></div></div><div class="bp_content bp_kind_theorem_content theorem_thmcontent"><p><strong>Theorem C: integral forms are long.</strong> Let <code>y_1, …, y_n</code> be independent target forms with
+<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses-long-005Fforms-005Fcompletion-005Fcost----statement" data-bp-preview-title="Theorem 8.3.2" data-bp-preview-key="long_forms_completion_cost--statement" data-bp-preview-header-label="long_forms_completion_cost" data-bp-preview-header-href="The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement" data-bp-preview-eyebrow="Reference" data-bp-preview-status-symbol="✓" data-bp-preview-status-class="proved"><a href="The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement" title="long_forms_completion_cost">bound with an explicit completion cost</a></span></span>.</p><figure id="grh-figure-long-forms" class="grh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1118" width="640" height="1118" role="img" aria-labelledby="grh-figure-long-forms-title" aria-describedby="grh-figure-long-forms-desc"><title id="grh-figure-long-forms-title">Why a nearly full family is long</title><desc id="grh-figure-long-forms-desc">Complete the n independent forms to a basis with n′ auxiliary forms, one per missing dimension. The lifted Gram determinant is the squared volume Z of the whole lift times a basis determinant that cancels between twists. Choose the local twists supplied by the inverse-height estimate. At each pair ι, use the same twist for both ratios. The family of twisted to untwisted squared-volume ratios has height at most c + 2δ + n′(2x₁²b² + b). The reciprocal family has height at most the target dimension times (b + S − M), where M is the main amount and S = f a (log b)⁴. Their pointwise product is one, so the two signed upper bounds sum to at least zero. Near-full rank gives at most 4/b² times the target dimension in missing directions. Since 4(2x₁² + 1/b) ≤ b, completion costs at most b times the target dimension. Using b ≤ S for both error terms gives c + 2δ at least the target dimension times (M − 3S).</desc><g transform="scale(1,-1)">
+<g transform="matrix(1,0,0,1,320,-35)">
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="32" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Why a nearly full family is long</text>
+</g>
+<g transform="matrix(1,0,0,1,320,-162)">
+<path d="M-284 90 L284 90 A12 12 0 0 0 296 78 L296 -78 A12 12 0 0 0 284 -90 L-284 -90 A12 12 0 0 0 -296 -78 L-296 78 A12 12 0 0 0 -284 90 Z" fill="rgb(237,243,252)" fill-opacity="1"/>
+</g>
+<g transform="matrix(1,0,0,1,44,-101)">
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Complete the basis</text>
+</g>
+<g transform="matrix(1,0,0,1,320,-151)">
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="30" fill="rgb(24,38,59)"><tspan>n forms  +  n′ auxiliary forms</tspan></text>
+
+</g>
+<g transform="matrix(1,0,0,1,320,-202)">
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="31" fill="rgb(23,72,139)"><tspan>n′ = d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan> − n</tspan></text>
+
+</g>
+<g transform="matrix(1,0,0,1,320,-278)">
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="25" font-weight="normal" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">The basis factor cancels between twists.</text>
+</g>
+<g transform="matrix(1,0,0,1,320,-330)">
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="31" fill="rgb(24,38,59)"><tspan>Z(ξ) = det(Θ</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ξ</tspan><tspan baseline-shift="0.44em" font-size="0.78em">∗</tspan><tspan>Θ</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ξ</tspan><tspan>)</tspan></text>
+
+</g>
+<path d="M24 -361 L616 -361" fill="none" stroke="rgb(115,134,160)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+<g transform="matrix(1,0,0,1,44,-396)">
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Use the same local twist in both ratios</text>
+</g>
+<g transform="matrix(1,0,0,1,320,-486)">
+<path d="M-284 56 L284 56 A12 12 0 0 0 296 44 L296 -44 A12 12 0 0 0 284 -56 L-284 -56 A12 12 0 0 0 -296 -44 L-296 44 A12 12 0 0 0 -284 56 Z" fill="rgb(232,244,241)" fill-opacity="1"/>
+<path d="M-284 56 L284 56 A12 12 0 0 0 296 44 L296 -44 A12 12 0 0 0 284 -56 L-284 -56 A12 12 0 0 0 -296 -44 L-296 44 A12 12 0 0 0 -284 56 Z" fill="none" stroke="rgb(17,107,102)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+</g>
+<g transform="matrix(1,0,0,1,320,-459)">
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(17,107,102)"><tspan>Z(ξ</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ι</tspan><tspan>) / Z(1)</tspan></text>
+
+</g>
+<g transform="matrix(1,0,0,1,320,-509)">
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>Height ≤ c + 2δ + n′(2x₁²b² + b)</tspan></text>
+
+</g>
+<g transform="matrix(1,0,0,1,320,-613)">
+<path d="M-284 56 L284 56 A12 12 0 0 0 296 44 L296 -44 A12 12 0 0 0 284 -56 L-284 -56 A12 12 0 0 0 -296 -44 L-296 44 A12 12 0 0 0 -284 56 Z" fill="rgb(237,243,252)" fill-opacity="1"/>
+<path d="M-284 56 L284 56 A12 12 0 0 0 296 44 L296 -44 A12 12 0 0 0 284 -56 L-284 -56 A12 12 0 0 0 -296 -44 L-296 44 A12 12 0 0 0 -284 56 Z" fill="none" stroke="rgb(23,72,139)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+</g>
+<g transform="matrix(1,0,0,1,320,-587)">
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(23,72,139)"><tspan>Z(1) / Z(ξ</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ι</tspan><tspan>)</tspan></text>
+
+</g>
+<g transform="matrix(1,0,0,1,320,-637)">
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>Height ≤ d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>(b + S − M)</tspan></text>
+
+</g>
+<g transform="matrix(1,0,0,1,320,-707)">
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Pointwise product = 1</text>
+</g>
+<g transform="matrix(1,0,0,1,320,-747)">
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">The two signed height bounds sum to at least zero.</text>
+</g>
+<g transform="matrix(1,0,0,1,320,-797)">
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>(M − S − b) ≤ c + 2δ + n′(2x₁²b² + b)</tspan></text>
+
+</g>
+<path d="M24 -838 L616 -838" fill="none" stroke="rgb(115,134,160)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+<g transform="matrix(1,0,0,1,44,-871)">
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Absorb the two error terms</text>
+</g>
+<g transform="matrix(1,0,0,1,320,-915)">
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>n′ ≤ 4d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>/b²     4(2x₁² + 1/b) ≤ b ≤ S</tspan></text>
+
+</g>
+<g transform="matrix(1,0,0,1,320,-959)">
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="28" fill="rgb(24,38,59)"><tspan>n′(2x₁²b² + b) ≤ 4d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>(2x₁² + 1/b) ≤ d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan> b</tspan></text>
+
+</g>
+<g transform="matrix(1,0,0,1,320,-1048.5)">
+<path d="M-284 51.5 L284 51.5 A12 12 0 0 0 296 39.5 L296 -39.5 A12 12 0 0 0 284 -51.5 L-284 -51.5 A12 12 0 0 0 -296 -39.5 L-296 39.5 A12 12 0 0 0 -284 51.5 Z" fill="rgb(255,241,223)" fill-opacity="1"/>
+<path d="M-284 51.5 L284 51.5 A12 12 0 0 0 296 39.5 L296 -39.5 A12 12 0 0 0 284 -51.5 L-284 -51.5 A12 12 0 0 0 -296 -39.5 L-296 39.5 A12 12 0 0 0 -284 51.5 Z" fill="none" stroke="rgb(143,74,22)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+</g>
+<g transform="matrix(1,0,0,1,320,-1026)">
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="34" fill="rgb(143,74,22)"><tspan>d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>(M − 3S) ≤ c + 2δ</tspan></text>
+
+</g>
+<g transform="matrix(1,0,0,1,320,-1080)">
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Theorem C · joint bound for the family</text>
+</g>
+</g></svg><figcaption>Fix admissible data. Suppose the independent forms span at least a fraction 1 − 4/b² of the target dimension. Here M is the main amount and S = f a (log b)⁴. The certificates c (V in the overview) and δ bound the logarithm of the squared covolume and the logarithmic index of this same family. The Gram pairing uses ι and its conjugate, hence two index costs. For each height bound, one nonzero multiplier controls the finite-place denominators across all ι. The budget adds a logarithmic bound on the multiplier’s archimedean conjugates to the denominator losses over any finite set of primes.</figcaption></figure><div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="long_forms" id="--informal-preview-long_forms--statement" data-bp-owner="long_forms"><div class="bp_heading bp_kind_theorem_heading theorem_thmheading"><div class="bp_heading_title_row bp_heading_title_row_statement"><span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="long_forms">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">7.1</span></div><div class="bp_extras thm_header_extras bp_extras_with_group bp_extras_with_uses bp_extras_with_used_by bp_extras_with_code"><span class="bp_extra_slot bp_extra_slot_group"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Group · 14 blocks" data-bp-relation-title="Lower bound (Theorem C)" data-bp-relation-label="determinant_bound"><button type="button" class="bp_relation_chip" title="Other entries in group Lower bound (Theorem C)" aria-haspopup="dialog" aria-expanded="false">group</button><script type="application/json" class="bp-relation-entries">[["Theorem 7.1","long_forms--statement","long_forms","Integral-forms-are-long/#--informal-preview-long_forms--statement",[],false,["✓","proved"],true],["Definition 8.1.1","chain_determinant--statement","chain_determinant","The-determinant-lower-bound/#--informal-preview-chain_determinant--statement",[],true,["✓","proved"],false],["Definition 8.1.2","lift_determinant--statement","lift_determinant","The-determinant-lower-bound/#--informal-preview-lift_determinant--statement",[],false,["✓","proved"],false],["Theorem 8.1.3","exchange_identity--statement","exchange_identity","The-determinant-lower-bound/#--informal-preview-exchange_identity--statement",[],false,["✓","proved"],false],["Lemma 8.1.4","exchange_square--statement","exchange_square","The-determinant-lower-bound/#--informal-preview-exchange_square--statement",[],false,["✓","proved"],false],["Theorem 8.1.5","chain_gram--statement","chain_gram","The-determinant-lower-bound/#--informal-preview-chain_gram--statement",[],false,["✓","proved"],false],["Theorem 8.1.6","chain_determinant_factorization--statement","chain_determinant_factorization","The-determinant-lower-bound/#--informal-preview-chain_determinant_factorization--statement",[],false,["✓","proved"],false],["Definition 8.2.1","regular_twist_family--statement","regular_twist_family","The-determinant-lower-bound/#--informal-preview-regular_twist_family--statement",[],false,["✓","proved"],false],["Lemma 8.2.2","regular_twists_exist--statement","regular_twists_exist","The-determinant-lower-bound/#--informal-preview-regular_twists_exist--statement",[],false,["✓","proved"],false],["Lemma 8.2.3","one_lift_height--statement","one_lift_height","The-determinant-lower-bound/#--informal-preview-one_lift_height--statement",[],false,["✓","proved"],false],["Theorem 8.2.4","good_twist_lift_heights--statement","good_twist_lift_heights","The-determinant-lower-bound/#--informal-preview-good_twist_lift_heights--statement",[],false,["✓","proved"],false],["Lemma 8.2.5","chain_determinant_inverse_height--statement","chain_determinant_inverse_height","The-determinant-lower-bound/#--informal-preview-chain_determinant_inverse_height--statement",[],false,["✓","proved"],false],["Theorem 8.3.1","auxiliary_forms_span--statement","auxiliary_forms_span","The-determinant-lower-bound/#--informal-preview-auxiliary_forms_span--statement",[],false,["✓","proved"],false],["Theorem 8.3.2","long_forms_completion_cost--statement","long_forms_completion_cost","The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement",[],false,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_uses"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Statement uses · 5" data-bp-relation-title="Theorem 7.1" data-bp-relation-label="long_forms" data-bp-relation-href="Integral-forms-are-long/#--informal-preview-long_forms--statement"><button type="button" class="bp_relation_chip" title="Statement dependencies used by long_forms" aria-haspopup="dialog" aria-expanded="false">uses 5</button><script type="application/json" class="bp-relation-entries">[["Definition 9.2","admissible_data--statement","admissible_data","Admissible-data-and-the-target-lattice/#--informal-preview-admissible_data--statement",[],true,["✓","proved"],false],["Definition 9.3","target_lattice--statement","target_lattice","Admissible-data-and-the-target-lattice/#--informal-preview-target_lattice--statement",[],false,["✓","proved"],false],["Definition 10.4","main_amount--statement","main_amount","Prime-sums-and-the-main-amount/#--informal-preview-main_amount--statement",[],false,["✓","proved"],false],["Definition 12.3","index_le--statement","index_le","Twisted-lattices/#--informal-preview-index_le--statement",[],false,["✓","proved"],false],["Definition 12.5","covolume_le--statement","covolume_le","Twisted-lattices/#--informal-preview-covolume_le--statement",[],false,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_used_by"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Used by · 1" data-bp-relation-title="Theorem 7.1" data-bp-relation-label="long_forms" data-bp-relation-href="Integral-forms-are-long/#--informal-preview-long_forms--statement"><button type="button" class="bp_relation_chip" title="Reverse dependencies for long_forms" aria-haspopup="dialog" aria-expanded="false">used by 1</button><script type="application/json" class="bp-relation-entries">[["Theorem 3.1","main_inequality--statement","main_inequality","The-main-inequality/#--informal-preview-main_inequality--statement",["p"],true,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root" data-bp-template-preview-root="true" data-bp-template-preview-panel-class="bp_code_summary_preview_panel" data-bp-template-preview-template-selector="template.bp_code_summary_preview_tpl[data-bp-preview-id]" data-bp-template-preview-trigger-selector=".bp_code_summary_preview_wrap_active[data-bp-preview-id]" data-bp-template-preview-key-attr="data-bp-preview-id" data-bp-template-preview-title-attr="data-bp-preview-title" data-bp-template-preview-trigger-bound-attr="data-bp-bound" data-bp-template-preview-mode="hover" data-bp-template-preview-placement="anchored" data-bp-template-preview-close-label="Close Lean code preview" data-bp-template-preview-eyebrow="Lean code"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="Theorem 7.1" tabindex="0" role="button" aria-label="This block's Lean code checks, and so does everything it relies on. Native statement: passed. Native body: passed. Native Lean requirements: complete. Selected Lean prerequisites complete." data-bp-preview-header-label="long_forms"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="This block's Lean code checks, and so does everything it relies on. Native statement: passed. Native body: passed. Native Lean requirements: complete. Selected Lean prerequisites complete."><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content"><ul class="bp_code_decl_list"><li class="bp_code_decl_item"><span class="bp_code_decl_mark bp_code_link_status_proved" aria-hidden="true"><span class="bp_code_status_symbol">✓</span></span><span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002ENew-002EData-002Eintegral-005Fforms-005Flong" data-bp-preview-title="New.Data.integral_forms_long" data-bp-preview-key="Informal.LeanCodePreview.New.Data.integral_forms_long" data-bp-preview-eyebrow="Lean declaration"><a href="Integral-forms-are-long/#--informal-external-decl-1009-New___Data___integral_forms_long"><code>New.Data.integral_forms_long</code></a></span></span><span class="bp_code_decl_kind">theorem</span><span class="bp_code_decl_status bp_code_decl_status_ok">complete</span></li></ul><p class="bp_code_summary_status">This block's Lean code checks, and so does everything it relies on.</p></div></template></span><span class="bp_view_switcher" data-bp-view-switcher="long_forms" data-bp-view-default="lean" data-bp-view-default-name="Lean"><span class="bp_view_mark bp_realization_status_unassessed" data-bp-view-mark="markdown" title="Viewing the Markdown realization: not assessed" hidden><span class="bp_view_mark_symbol" aria-hidden="true">?</span><span class="bp_view_mark_name">Markdown</span></span><span class="bp_view_mark bp_realization_status_unassessed" data-bp-view-mark="reader" title="Viewing the Reader realization: not assessed" hidden><span class="bp_view_mark_symbol" aria-hidden="true">?</span><span class="bp_view_mark_name">Reader</span></span><button type="button" class="bp_view_switcher_button" aria-haspopup="menu" aria-expanded="false" title="View this card as another realization (2 more)" aria-label="Switch realization: 2 more"><span class="bp_view_switcher_count">+2</span><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"></path></svg></button><template data-bp-view-menu><div class="bp_view_menu"><div role="menu" aria-label="View long_forms as"><button type="button" role="menuitemradio" aria-checked="false" class="bp_view_choice" data-bp-view-choice="lean" data-bp-view-name="Lean" data-bp-view-symbol="✓" data-bp-view-status="complete" data-bp-view-status-text="complete"><span class="bp_view_choice_check" aria-hidden="true"></span><span class="bp_view_choice_name">Lean</span><span class="bp_view_choice_source"><code>New.Data.integral_forms_long</code></span><span class="bp_realization_status bp_realization_status_complete">✓ complete</span></button><button type="button" role="menuitemradio" aria-checked="false" class="bp_view_choice" data-bp-view-choice="markdown" data-bp-view-name="Markdown" data-bp-view-symbol="?" data-bp-view-status="unassessed" data-bp-view-status-text="not assessed" data-bp-view-informal><span class="bp_view_choice_check" aria-hidden="true"></span><span class="bp_view_choice_name">Markdown</span><span class="bp_view_choice_source"></span><span class="bp_realization_status bp_realization_status_unassessed">? not assessed</span></button><button type="button" role="menuitemradio" aria-checked="false" class="bp_view_choice" data-bp-view-choice="reader" data-bp-view-name="Reader" data-bp-view-symbol="?" data-bp-view-status="unassessed" data-bp-view-status-text="not assessed"><span class="bp_view_choice_check" aria-hidden="true"></span><span class="bp_view_choice_name">Reader</span><span class="bp_view_choice_source">long_forms.txt</span><span class="bp_realization_status bp_realization_status_unassessed">? not assessed</span></button></div><div class="bp_view_menu_footer"><label class="bp_view_everywhere"><input type="checkbox" data-bp-view-everywhere/> Use this view on every card</label><span class="bp_view_menu_note">The document's default view is Lean.</span></div></div></template></span></span></div></div><div class="bp_content bp_kind_theorem_content theorem_thmcontent"><p><strong>Theorem C: integral forms are long.</strong> Let <code>y_1, …, y_n</code> be independent target forms with
 <code>n ≥ (1 - 4 / b²) d</code>. Suppose that <code>y</code> has index at most <code>δ</code>: there are <code>δ_l ≥ 0</code> with
 <code>∑ δ_l log l ≤ δ</code> such that for each <code>ι</code> an <code>ι</code>-integral matrix, with determinant of valuation at
 most <code>δ_l</code>, takes <code>y</code> to forms integral at <code>ι</code>. Suppose that <code>y</code> has covolume at most <code>c</code>: the Gram
 determinant of every conjugate of the untwisted lift <code>D.Θ 1 y</code> is at most <code>exp c</code> in absolute value.
-Then <code>c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)</code>.</p></div></div><div class="bp_wrapper bp_code_panel_wrapper" data-bp-owner="long_forms"><details class="bp_code_block bp_code_panel" open="open"><summary class="bp_heading lemma_thmheading" title="Lean declaration display for long_forms: Lean declarations (all present: 1/1)"><span class="bp_heading_title_row"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Lean<span class="bp_code_for"> code for Theorem 7.1</span></span></span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root" data-bp-template-preview-root="true" data-bp-template-preview-panel-class="bp_code_summary_preview_panel" data-bp-template-preview-template-selector="template.bp_code_summary_preview_tpl[data-bp-preview-id]" data-bp-template-preview-trigger-selector=".bp_code_summary_preview_wrap_active[data-bp-preview-id]" data-bp-template-preview-key-attr="data-bp-preview-id" data-bp-template-preview-title-attr="data-bp-preview-title" data-bp-template-preview-trigger-bound-attr="data-bp-bound" data-bp-template-preview-mode="hover" data-bp-template-preview-placement="anchored" data-bp-template-preview-close-label="Close Lean code preview" data-bp-template-preview-eyebrow="Lean code"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="long_forms" tabindex="0" role="button" aria-label="Lean declaration display for long_forms: Lean declarations (all present: 1/1)"><span class="bp_code_panel_summary"><span class="bp_code_panel_decls"><code>New.Data.integral_forms_long</code></span><span class="bp_code_panel_status bp_code_link_status_proved"><span class="bp_code_status_symbol">✓</span>complete</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content"><ul class="bp_code_decl_list"><li class="bp_code_decl_item"><span class="bp_code_decl_mark bp_code_link_status_proved" aria-hidden="true"><span class="bp_code_status_symbol">✓</span></span><span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002ENew-002EData-002Eintegral-005Fforms-005Flong" data-bp-preview-title="New.Data.integral_forms_long" data-bp-preview-key="Informal.LeanCodePreview.New.Data.integral_forms_long" data-bp-preview-eyebrow="Lean declaration"><a href="Integral-forms-are-long/#--informal-external-decl-1008-New___Data___integral_forms_long"><code>New.Data.integral_forms_long</code></a></span></span><span class="bp_code_decl_kind">theorem</span><span class="bp_code_decl_status bp_code_decl_status_ok">complete</span></li></ul></div></template></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list"><li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-1008-New___Data___integral_forms_long"><div class="bp_external_decl_rendered"><div class="declaration decl theorem" data-decl="New.Data.integral_forms_long" data-kind="theorem"><div class="bp_external_decl_kicker"><div class="bp_external_decl_kicker_main"><span class="bp_external_decl_kind">theorem</span><span class="bp_external_decl_source">defined in <a class="bp_external_decl_source_path" href="https://github.com/leanprover-community/riemann-hypothesis/blob/ae94e16db199537210ca3ac4a6937a8fd89b0e50/src/New/Determinant/Twist/LongForms.lean#L271-L289">New/Determinant/Twist/LongForms.lean</a></span></div><div class="bp_external_decl_kicker_status"><span class="bp_external_status_badge bp_external_decl_header_status bp_external_decl_ok">complete</span></div></div><div class="bp_external_decl_signature_wrap"><div class="wide-only"><pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="inter-text"></span><span class="const token" data-binding="const-New.Data.integral_forms_long" data-verso-hover="411">New.Data.integral_forms_long</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.426" data-verso-hover="14">P</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-New.Parameters" data-verso-hover="15">New.Parameters</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-New.Data" data-verso-hover="17">New.Data</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.426" data-verso-hover="14">P</span><span class="unknown token" data-binding>}</span><span class="inter-text">
-  </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.429" data-verso-hover="39">n</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="40">ℕ</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.434" data-verso-hover="101">y</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Fin" data-verso-hover="102">Fin</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.429" data-verso-hover="39">n</span><span class="inter-text"> </span><span class="unknown token" data-binding>→</span><span class="inter-text"> </span><span class="unknown token" data-binding>↥</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetForms" data-verso-hover="103">targetForms</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.435" data-verso-hover="33">δ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.436" data-verso-hover="33">c</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Real" data-verso-hover="34">ℝ</span><span class="unknown token" data-binding>}</span><span class="inter-text">
-  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.437" data-verso-hover="412">hy</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-LinearIndependent" data-verso-hover="413">LinearIndependent</span><span class="inter-text"> </span><span class="const token" data-binding="const-Complex" data-verso-hover="70">ℂ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.434" data-verso-hover="101">y</span><span class="unknown token" data-binding>)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.444" data-verso-hover="414">hn</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">(</span><span class="unknown token" data-binding>1</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">-</span><span class="inter-text"> </span><span class="unknown token" data-binding>4</span><span class="inter-text"> </span><span class="const token" data-binding="const-HDiv.hDiv" data-verso-hover="27">/</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.b" data-verso-hover="116">b</span><span class="inter-text"> </span><span class="const token" data-binding="const-HPow.hPow" data-verso-hover="26">^</span><span class="inter-text"> </span><span class="unknown token" data-binding>2</span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetDim" data-verso-hover="114">targetDim</span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le" data-verso-hover="22">≤</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.429" data-verso-hover="39">n</span><span class="unknown token" data-binding>)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.460" data-verso-hover="415">hδ</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetLattice" data-verso-hover="107">targetLattice</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.TwistedLattice.IndexLe" data-verso-hover="108">IndexLe</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.434" data-verso-hover="101">y</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.435" data-verso-hover="33">δ</span><span class="unknown token" data-binding>)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.476" data-verso-hover="416">hc</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetLattice" data-verso-hover="107">targetLattice</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.TwistedLattice.CovolumeLe" data-verso-hover="417">CovolumeLe</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.434" data-verso-hover="101">y</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.436" data-verso-hover="33">c</span><span class="unknown token" data-binding>)</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text">
-  </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetDim" data-verso-hover="114">targetDim</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">(</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.mainAmount" data-verso-hover="96">mainAmount</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">-</span><span class="inter-text"> </span><span class="unknown token" data-binding>3</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">(</span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.f" data-verso-hover="81">f</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.a" data-verso-hover="82">a</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.logB" data-verso-hover="25">logB</span><span class="inter-text"> </span><span class="const token" data-binding="const-HPow.hPow" data-verso-hover="26">^</span><span class="inter-text"> </span><span class="unknown token" data-binding>4</span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">)</span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le" data-verso-hover="22">≤</span><span class="inter-text">
-    </span><span class="var token" data-binding="var-_uniq.436" data-verso-hover="33">c</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="29">+</span><span class="inter-text"> </span><span class="unknown token" data-binding>2</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.435" data-verso-hover="33">δ</span></pre></div><div class="narrow-only"><pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="inter-text"></span><span class="const token" data-binding="const-New.Data.integral_forms_long" data-verso-hover="411">New.Data.integral_forms_long</span><span class="inter-text">
-  </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.426" data-verso-hover="14">P</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-New.Parameters" data-verso-hover="15">New.Parameters</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-New.Data" data-verso-hover="17">New.Data</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.426" data-verso-hover="14">P</span><span class="unknown token" data-binding>}</span><span class="inter-text">
-  </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.429" data-verso-hover="39">n</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="40">ℕ</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.434" data-verso-hover="101">y</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Fin" data-verso-hover="102">Fin</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.429" data-verso-hover="39">n</span><span class="inter-text"> </span><span class="unknown token" data-binding>→</span><span class="inter-text"> </span><span class="unknown token" data-binding>↥</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetForms" data-verso-hover="103">targetForms</span><span class="unknown token" data-binding>}</span><span class="inter-text">
-  </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.435" data-verso-hover="33">δ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.436" data-verso-hover="33">c</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Real" data-verso-hover="34">ℝ</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.437" data-verso-hover="412">hy</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-LinearIndependent" data-verso-hover="413">LinearIndependent</span><span class="inter-text"> </span><span class="const token" data-binding="const-Complex" data-verso-hover="70">ℂ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.434" data-verso-hover="101">y</span><span class="unknown token" data-binding>)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.444" data-verso-hover="414">hn</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text">
-    </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">(</span><span class="unknown token" data-binding>1</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">-</span><span class="inter-text"> </span><span class="unknown token" data-binding>4</span><span class="inter-text"> </span><span class="const token" data-binding="const-HDiv.hDiv" data-verso-hover="27">/</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.b" data-verso-hover="116">b</span><span class="inter-text"> </span><span class="const token" data-binding="const-HPow.hPow" data-verso-hover="26">^</span><span class="inter-text"> </span><span class="unknown token" data-binding>2</span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetDim" data-verso-hover="114">targetDim</span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le" data-verso-hover="22">≤</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.429" data-verso-hover="39">n</span><span class="unknown token" data-binding>)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.460" data-verso-hover="415">hδ</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetLattice" data-verso-hover="107">targetLattice</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.TwistedLattice.IndexLe" data-verso-hover="108">IndexLe</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.434" data-verso-hover="101">y</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.435" data-verso-hover="33">δ</span><span class="unknown token" data-binding>)</span><span class="inter-text">
-  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.476" data-verso-hover="416">hc</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetLattice" data-verso-hover="107">targetLattice</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.TwistedLattice.CovolumeLe" data-verso-hover="417">CovolumeLe</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.434" data-verso-hover="101">y</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.436" data-verso-hover="33">c</span><span class="unknown token" data-binding>)</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text">
-  </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetDim" data-verso-hover="114">targetDim</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text">
-      </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">(</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.mainAmount" data-verso-hover="96">mainAmount</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">-</span><span class="inter-text">
-        </span><span class="unknown token" data-binding>3</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">(</span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.f" data-verso-hover="81">f</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.a" data-verso-hover="82">a</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.428" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.logB" data-verso-hover="25">logB</span><span class="inter-text"> </span><span class="const token" data-binding="const-HPow.hPow" data-verso-hover="26">^</span><span class="inter-text"> </span><span class="unknown token" data-binding>4</span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">)</span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le" data-verso-hover="22">≤</span><span class="inter-text">
-    </span><span class="var token" data-binding="var-_uniq.436" data-verso-hover="33">c</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="29">+</span><span class="inter-text"> </span><span class="unknown token" data-binding>2</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.435" data-verso-hover="33">δ</span></pre></div></div><div class="bp_external_decl_body"><div class="docstring"><p><strong>Theorem C: integral forms are long.</strong> Let <code>y_1, …, y_n</code> be independent target forms with
+Then <code>c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)</code>.</p></div></div><div class="bp_wrapper bp_code_panel_wrapper" data-bp-owner="long_forms"><details class="bp_code_block bp_code_panel" open="open"><summary class="bp_heading lemma_thmheading" title="Lean declaration display for long_forms: Lean declarations (all present: 1/1)"><span class="bp_heading_title_row"><span class="bp_caption lemma_thmcaption bp_code_summary_text">Lean<span class="bp_code_for"> code for Theorem 7.1</span></span></span><span class="bp_code_summary_indicator"><span class="bp_code_summary_preview_root" data-bp-template-preview-root="true" data-bp-template-preview-panel-class="bp_code_summary_preview_panel" data-bp-template-preview-template-selector="template.bp_code_summary_preview_tpl[data-bp-preview-id]" data-bp-template-preview-trigger-selector=".bp_code_summary_preview_wrap_active[data-bp-preview-id]" data-bp-template-preview-key-attr="data-bp-preview-id" data-bp-template-preview-title-attr="data-bp-preview-title" data-bp-template-preview-trigger-bound-attr="data-bp-bound" data-bp-template-preview-mode="hover" data-bp-template-preview-placement="anchored" data-bp-template-preview-close-label="Close Lean code preview" data-bp-template-preview-eyebrow="Lean code"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="long_forms" tabindex="0" role="button" aria-label="Lean declaration display for long_forms: Lean declarations (all present: 1/1)"><span class="bp_code_panel_summary"><span class="bp_code_panel_decls"><code>New.Data.integral_forms_long</code></span><span class="bp_code_panel_status bp_code_link_status_proved"><span class="bp_code_status_symbol">✓</span>complete</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content"><ul class="bp_code_decl_list"><li class="bp_code_decl_item"><span class="bp_code_decl_mark bp_code_link_status_proved" aria-hidden="true"><span class="bp_code_status_symbol">✓</span></span><span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002ENew-002EData-002Eintegral-005Fforms-005Flong" data-bp-preview-title="New.Data.integral_forms_long" data-bp-preview-key="Informal.LeanCodePreview.New.Data.integral_forms_long" data-bp-preview-eyebrow="Lean declaration"><a href="Integral-forms-are-long/#--informal-external-decl-1009-New___Data___integral_forms_long"><code>New.Data.integral_forms_long</code></a></span></span><span class="bp_code_decl_kind">theorem</span><span class="bp_code_decl_status bp_code_decl_status_ok">complete</span></li></ul></div></template></span></span></summary><ul class="bp_code_hover_list bp_external_decl_list"><li class="bp_external_decl_item bp_external_decl_item_rendered" id="--informal-external-decl-1009-New___Data___integral_forms_long"><div class="bp_external_decl_rendered"><div class="declaration decl theorem" data-decl="New.Data.integral_forms_long" data-kind="theorem"><div class="bp_external_decl_kicker"><div class="bp_external_decl_kicker_main"><span class="bp_external_decl_kind">theorem</span><span class="bp_external_decl_source">defined in <a class="bp_external_decl_source_path" href="https://github.com/leanprover-community/riemann-hypothesis/blob/ae94e16db199537210ca3ac4a6937a8fd89b0e50/src/New/Determinant/Twist/LongForms.lean#L271-L289">New/Determinant/Twist/LongForms.lean</a></span></div><div class="bp_external_decl_kicker_status"><span class="bp_external_status_badge bp_external_decl_header_status bp_external_decl_ok">complete</span></div></div><div class="bp_external_decl_signature_wrap"><div class="wide-only"><pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="inter-text"></span><span class="const token" data-binding="const-New.Data.integral_forms_long" data-verso-hover="411">New.Data.integral_forms_long</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.448" data-verso-hover="14">P</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-New.Parameters" data-verso-hover="15">New.Parameters</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-New.Data" data-verso-hover="17">New.Data</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.448" data-verso-hover="14">P</span><span class="unknown token" data-binding>}</span><span class="inter-text">
+  </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.451" data-verso-hover="39">n</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="40">ℕ</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.456" data-verso-hover="101">y</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Fin" data-verso-hover="102">Fin</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.451" data-verso-hover="39">n</span><span class="inter-text"> </span><span class="unknown token" data-binding>→</span><span class="inter-text"> </span><span class="unknown token" data-binding>↥</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetForms" data-verso-hover="103">targetForms</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.457" data-verso-hover="33">δ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.458" data-verso-hover="33">c</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Real" data-verso-hover="34">ℝ</span><span class="unknown token" data-binding>}</span><span class="inter-text">
+  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.459" data-verso-hover="412">hy</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-LinearIndependent" data-verso-hover="413">LinearIndependent</span><span class="inter-text"> </span><span class="const token" data-binding="const-Complex" data-verso-hover="70">ℂ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.456" data-verso-hover="101">y</span><span class="unknown token" data-binding>)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.466" data-verso-hover="414">hn</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">(</span><span class="unknown token" data-binding>1</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">-</span><span class="inter-text"> </span><span class="unknown token" data-binding>4</span><span class="inter-text"> </span><span class="const token" data-binding="const-HDiv.hDiv" data-verso-hover="27">/</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.b" data-verso-hover="116">b</span><span class="inter-text"> </span><span class="const token" data-binding="const-HPow.hPow" data-verso-hover="26">^</span><span class="inter-text"> </span><span class="unknown token" data-binding>2</span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetDim" data-verso-hover="114">targetDim</span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le" data-verso-hover="22">≤</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.451" data-verso-hover="39">n</span><span class="unknown token" data-binding>)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.482" data-verso-hover="415">hδ</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetLattice" data-verso-hover="107">targetLattice</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.TwistedLattice.IndexLe" data-verso-hover="108">IndexLe</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.456" data-verso-hover="101">y</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.457" data-verso-hover="33">δ</span><span class="unknown token" data-binding>)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.498" data-verso-hover="416">hc</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetLattice" data-verso-hover="107">targetLattice</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.TwistedLattice.CovolumeLe" data-verso-hover="417">CovolumeLe</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.456" data-verso-hover="101">y</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.458" data-verso-hover="33">c</span><span class="unknown token" data-binding>)</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetDim" data-verso-hover="114">targetDim</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">(</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.mainAmount" data-verso-hover="96">mainAmount</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">-</span><span class="inter-text"> </span><span class="unknown token" data-binding>3</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">(</span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.f" data-verso-hover="81">f</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.a" data-verso-hover="82">a</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.logB" data-verso-hover="25">logB</span><span class="inter-text"> </span><span class="const token" data-binding="const-HPow.hPow" data-verso-hover="26">^</span><span class="inter-text"> </span><span class="unknown token" data-binding>4</span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">)</span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le" data-verso-hover="22">≤</span><span class="inter-text">
+    </span><span class="var token" data-binding="var-_uniq.458" data-verso-hover="33">c</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="29">+</span><span class="inter-text"> </span><span class="unknown token" data-binding>2</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.457" data-verso-hover="33">δ</span></pre></div><div class="narrow-only"><pre class="bp_external_decl_signature signature hl lean block"><span class="keyword token">theorem</span> <span class="inter-text"></span><span class="const token" data-binding="const-New.Data.integral_forms_long" data-verso-hover="411">New.Data.integral_forms_long</span><span class="inter-text">
+  </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.448" data-verso-hover="14">P</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-New.Parameters" data-verso-hover="15">New.Parameters</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-New.Data" data-verso-hover="17">New.Data</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.448" data-verso-hover="14">P</span><span class="unknown token" data-binding>}</span><span class="inter-text">
+  </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.451" data-verso-hover="39">n</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Nat" data-verso-hover="40">ℕ</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.456" data-verso-hover="101">y</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Fin" data-verso-hover="102">Fin</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.451" data-verso-hover="39">n</span><span class="inter-text"> </span><span class="unknown token" data-binding>→</span><span class="inter-text"> </span><span class="unknown token" data-binding>↥</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetForms" data-verso-hover="103">targetForms</span><span class="unknown token" data-binding>}</span><span class="inter-text">
+  </span><span class="unknown token" data-binding>{</span><span class="var token" data-binding="var-_uniq.457" data-verso-hover="33">δ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.458" data-verso-hover="33">c</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-Real" data-verso-hover="34">ℝ</span><span class="unknown token" data-binding>}</span><span class="inter-text"> </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.459" data-verso-hover="412">hy</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="const token" data-binding="const-LinearIndependent" data-verso-hover="413">LinearIndependent</span><span class="inter-text"> </span><span class="const token" data-binding="const-Complex" data-verso-hover="70">ℂ</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.456" data-verso-hover="101">y</span><span class="unknown token" data-binding>)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.466" data-verso-hover="414">hn</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text">
+    </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">(</span><span class="unknown token" data-binding>1</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">-</span><span class="inter-text"> </span><span class="unknown token" data-binding>4</span><span class="inter-text"> </span><span class="const token" data-binding="const-HDiv.hDiv" data-verso-hover="27">/</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.b" data-verso-hover="116">b</span><span class="inter-text"> </span><span class="const token" data-binding="const-HPow.hPow" data-verso-hover="26">^</span><span class="inter-text"> </span><span class="unknown token" data-binding>2</span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetDim" data-verso-hover="114">targetDim</span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le" data-verso-hover="22">≤</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.451" data-verso-hover="39">n</span><span class="unknown token" data-binding>)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.482" data-verso-hover="415">hδ</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetLattice" data-verso-hover="107">targetLattice</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.TwistedLattice.IndexLe" data-verso-hover="108">IndexLe</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.456" data-verso-hover="101">y</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.457" data-verso-hover="33">δ</span><span class="unknown token" data-binding>)</span><span class="inter-text">
+  </span><span class="unknown token" data-binding>(</span><span class="var token" data-binding="var-_uniq.498" data-verso-hover="416">hc</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetLattice" data-verso-hover="107">targetLattice</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.TwistedLattice.CovolumeLe" data-verso-hover="417">CovolumeLe</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.456" data-verso-hover="101">y</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.458" data-verso-hover="33">c</span><span class="unknown token" data-binding>)</span><span class="inter-text"> </span><span class="unknown token" data-binding>:</span><span class="inter-text">
+  </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.targetDim" data-verso-hover="114">targetDim</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text">
+      </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">(</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.mainAmount" data-verso-hover="96">mainAmount</span><span class="inter-text"> </span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">-</span><span class="inter-text">
+        </span><span class="unknown token" data-binding>3</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">(</span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.f" data-verso-hover="81">f</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="unknown token" data-binding>↑</span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.a" data-verso-hover="82">a</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.450" data-verso-hover="16">D</span><span class="unknown token" data-binding>.</span><span class="const token" data-binding="const-New.Data.logB" data-verso-hover="25">logB</span><span class="inter-text"> </span><span class="const token" data-binding="const-HPow.hPow" data-verso-hover="26">^</span><span class="inter-text"> </span><span class="unknown token" data-binding>4</span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">)</span><span class="const token" data-binding="const-HSub.hSub" data-verso-hover="57">)</span><span class="inter-text"> </span><span class="const token" data-binding="const-LE.le" data-verso-hover="22">≤</span><span class="inter-text">
+    </span><span class="var token" data-binding="var-_uniq.458" data-verso-hover="33">c</span><span class="inter-text"> </span><span class="const token" data-binding="const-HAdd.hAdd" data-verso-hover="29">+</span><span class="inter-text"> </span><span class="unknown token" data-binding>2</span><span class="inter-text"> </span><span class="const token" data-binding="const-HMul.hMul" data-verso-hover="24">*</span><span class="inter-text"> </span><span class="var token" data-binding="var-_uniq.457" data-verso-hover="33">δ</span></pre></div></div><div class="bp_external_decl_body"><div class="docstring"><p><strong>Theorem C: integral forms are long.</strong> Let <code>y_1, …, y_n</code> be independent target forms with
 <code>n ≥ (1 - 4 / b²) d</code>. Suppose that <code>y</code> has index at most <code>δ</code>: there are <code>δ_l ≥ 0</code> with
 <code>∑ δ_l log l ≤ δ</code> such that for each <code>ι</code> an <code>ι</code>-integral matrix, with determinant of valuation at
 most <code>δ_l</code>, takes <code>y</code> to forms integral at <code>ι</code>. Suppose that <code>y</code> has covolume at most <code>c</code>: the Gram
 determinant of every conjugate of the untwisted lift <code>D.Θ 1 y</code> is at most <code>exp c</code> in absolute value.
-Then <code>c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)</code>.</p></div></div></div></div></li></ul></details></div><div class="bp_wrapper bp_kind_proof_wrapper proof_thmwrapper proof_wrapper bp_kind_proof bp_style_proof" title="long_forms" id="--informal-preview-long_forms--proof" data-bp-owner="long_forms"><div class="bp_heading bp_kind_proof_heading proof_heading"><div class="bp_heading_title_row"><span class="bp_caption bp_kind_proof_caption proof_caption" title="long_forms">Proof<span class="bp_proof_of"> of Theorem 7.1</span>.</span></div><div class="bp_extras thm_header_extras bp_extras_with_uses"><span class="bp_extra_slot bp_extra_slot_uses"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Proof uses · 1" data-bp-relation-title="Theorem 7.1" data-bp-relation-label="long_forms" data-bp-relation-href="Integral-forms-are-long/#--informal-preview-long_forms--statement"><button type="button" class="bp_relation_chip" title="Proof dependencies used by long_forms" aria-haspopup="dialog" aria-expanded="false">uses 1</button><script type="application/json" class="bp-relation-entries">[["Theorem 8.3.2","long_forms_completion_cost--statement","long_forms_completion_cost","The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement",[],true,["✓","proved"],false]]</script></div></span></div></div><div class="bp_content bp_kind_proof_content proof_content"><p>Apply the <span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses-long-005Fforms-005Fcompletion-005Fcost----statement" data-bp-preview-title="Theorem 8.3.2" data-bp-preview-key="long_forms_completion_cost--statement" data-bp-preview-header-label="long_forms_completion_cost" data-bp-preview-header-href="The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement" data-bp-preview-eyebrow="Reference" data-bp-preview-status-symbol="✓" data-bp-preview-status-class="proved"><a href="The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement" title="long_forms_completion_cost">bound with an explicit completion cost</a></span></span>. The rank
+Then <code>c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)</code>.</p></div></div></div></div></li></ul></details></div><div class="bp_wrapper bp_realizations_wrapper" data-bp-owner="long_forms"><section class="bp_realizations" aria-label="Realizations"><span class="bp_realizations_eyebrow">Realizations</span><table class="bp_realizations_table"><thead><tr><th scope="col"><span class="bp_visually_hidden">Language</span></th><th scope="col"><span class="bp_visually_hidden">Source</span></th><th scope="col">Statement</th><th scope="col">Proof</th></tr></thead><tbody><tr><th scope="row">Lean</th><td class="bp_realization_source"><code>New.Data.integral_forms_long</code></td><td><button type="button" class="bp_realization_open" aria-haspopup="dialog" aria-expanded="false" data-bp-popup="realization" data-bp-popup-address="long_forms/lean.statement" data-bp-popup-eyebrow="Realization · Lean" data-bp-popup-title="Lean statement" title="Open Lean statement"><span class="bp_realization_status bp_realization_status_complete">✓ checked</span></button><template data-bp-popup-template><div class="bp_realization_detail"><section class="bp_realization_detail_part"><span class="bp_comparison_label">Content</span><div class="bp_comparison_side"><div class="bp_comparison_side_body"><p class="bp_comparison_note"><code>New.Data.integral_forms_long</code></p></div></div></section><section class="bp_realization_detail_part"><span class="bp_comparison_label">Requirements</span><ul class="bp_realization_requirements"><li class="bp_realization_requirement"><span class="bp_realization_requirement_text">Lean checks the statement of <code>New.Data.integral_forms_long</code></span><span class="bp_realization_status bp_realization_status_complete">✓ met</span></li></ul></section><section class="bp_realization_detail_part"><span class="bp_comparison_label">Links</span><ul class="bp_realization_popup_links"><li><button type="button" class="bp_realization_compare" data-bp-popup-opens="compare long_forms/long_forms.readerCorrespondence">Reader statement → Lean statement, Markdown statement</button><span class="bp_realization_status bp_realization_status_complete">✓ reviewed</span></li></ul></section></div></template></td><td><button type="button" class="bp_realization_open" aria-haspopup="dialog" aria-expanded="false" data-bp-popup="realization" data-bp-popup-address="long_forms/lean.proof" data-bp-popup-eyebrow="Realization · Lean" data-bp-popup-title="Lean proof" title="Open Lean proof"><span class="bp_realization_status bp_realization_status_complete">✓ complete</span></button><template data-bp-popup-template><div class="bp_realization_detail"><section class="bp_realization_detail_part"><span class="bp_comparison_label">Content</span><div class="bp_comparison_side"><div class="bp_comparison_side_body"><p class="bp_comparison_note"><code>New.Data.integral_forms_long</code></p></div></div></section><section class="bp_realization_detail_part"><span class="bp_comparison_label">Requirements</span><ul class="bp_realization_requirements"><li class="bp_realization_requirement"><span class="bp_realization_requirement_text">Lean checks that <code>New.Data.integral_forms_long</code> is complete</span><span class="bp_realization_status bp_realization_status_complete">✓ met</span><ul class="bp_evidence_list"><li class="bp_evidence bp_evidence_axioms">Relies on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li></ul></li></ul></section><section class="bp_realization_detail_part"><span class="bp_comparison_label">Links</span><p class="bp_comparison_note">No links touch this realization.</p></section></div></template></td></tr><tr><th scope="row">Markdown</th><td class="bp_realization_source"></td><td><button type="button" class="bp_realization_open" aria-haspopup="dialog" aria-expanded="false" data-bp-popup="realization" data-bp-popup-address="long_forms/markdown.statement" data-bp-popup-eyebrow="Realization · Markdown" data-bp-popup-title="Markdown statement" title="Open Markdown statement"><span class="bp_realization_status bp_realization_status_unassessed">not assessed</span></button><template data-bp-popup-template><div class="bp_realization_detail"><section class="bp_realization_detail_part"><span class="bp_comparison_label">Content</span><div class="bp_comparison_side"><div class="bp_comparison_side_body"><figure class="bp_comparison_document"><figcaption></figcaption><pre data-bp-document-node="long_forms" data-bp-document-slug="markdown.statement" data-bp-document-index="0"></pre></figure></div></div></section><section class="bp_explain" aria-label="Why not complete?"><span class="bp_comparison_label">Why not complete?</span><p class="bp_explain_note"><code>no-requirements</code> Nothing checks this yet, so it is not assessed.</p></section><section class="bp_realization_detail_part"><span class="bp_comparison_label">Links</span><ul class="bp_realization_popup_links"><li><button type="button" class="bp_realization_compare" data-bp-popup-opens="compare long_forms/long_forms.readerCorrespondence">Reader statement → Lean statement, Markdown statement</button><span class="bp_realization_status bp_realization_status_complete">✓ reviewed</span></li></ul></section></div></template></td><td><span class="bp_realization_status bp_realization_status_none">—</span></td></tr><tr><th scope="row">Reader</th><td class="bp_realization_source">long_forms.txt</td><td><button type="button" class="bp_realization_open" aria-haspopup="dialog" aria-expanded="false" data-bp-popup="realization" data-bp-popup-address="long_forms/reader.statement" data-bp-popup-eyebrow="Realization · Reader" data-bp-popup-title="Reader statement" title="Open Reader statement"><span class="bp_realization_status bp_realization_status_unassessed">not assessed</span></button><template data-bp-popup-template><div class="bp_realization_detail"><section class="bp_realization_detail_part"><span class="bp_comparison_label">Content</span><div class="bp_comparison_side"><div class="bp_comparison_side_body"><figure class="bp_comparison_document"><figcaption>long_forms.txt</figcaption><pre data-bp-document-node="long_forms" data-bp-document-slug="reader.statement" data-bp-document-index="0"></pre></figure></div></div></section><section class="bp_explain" aria-label="Why not complete?"><span class="bp_comparison_label">Why not complete?</span><p class="bp_explain_note"><code>no-requirements</code> Nothing checks this yet, so it is not assessed.</p></section><section class="bp_realization_detail_part"><span class="bp_comparison_label">Links</span><ul class="bp_realization_popup_links"><li><button type="button" class="bp_realization_compare" data-bp-popup-opens="compare long_forms/long_forms.readerCorrespondence">Reader statement → Lean statement, Markdown statement</button><span class="bp_realization_status bp_realization_status_complete">✓ reviewed</span></li></ul></section></div></template></td><td><span class="bp_realization_status bp_realization_status_none">—</span></td></tr></tbody></table><ul class="bp_realization_links" aria-label="Links between realizations"><li class="bp_realization_link"><button type="button" class="bp_realization_link_ends bp_realization_compare" aria-haspopup="dialog" aria-expanded="false" data-bp-popup="compare" data-bp-popup-address="long_forms/long_forms.readerCorrespondence" data-bp-popup-eyebrow="Compare · Correspondence" data-bp-popup-title="Reader statement → Lean statement, Markdown statement" title="Compare these realizations">Reader statement → Lean statement, Markdown statement</button><template data-bp-popup-template><div class="bp_comparison"><div class="bp_comparison_claims"><section class="bp_comparison_claim"><p class="bp_comparison_claim_text">The reader statement faithfully restates the Lean statement (signature, with named propositions unfolded). The adopted Markdown docstring is included as context.</p><p class="bp_comparison_review"><span class="bp_realization_status bp_realization_status_complete">✓ reviewed by Astra</span></p><div class="bp_contract"><span class="bp_explain_group_label">Requires</span><ul class="bp_realization_requirements"><li class="bp_realization_requirement"><span class="bp_realization_requirement_text">Mathematical correspondence review by Astra</span><span class="bp_realization_status bp_realization_status_complete">✓ met</span><ul class="bp_evidence_list"><li class="bp_evidence bp_evidence_review bp_evidence_selected">Astra approves<span class="bp_evidence_marks"> · selected</span><q class="bp_evidence_note">Checked the near-full dimension and independence hypotheses, the conjugate Gram determinants, and a single carrying matrix at each place for every allowed twist. Substitution of M and S gives d_T(M − 3S) ≤ c + 2δ.</q></li></ul></li></ul></div></section></div><div class="bp_comparison_sides"><section class="bp_comparison_side"><div class="bp_comparison_side_header"><span class="bp_comparison_side_name">Reader statement</span><span class="bp_realization_status bp_realization_status_unassessed">not assessed</span></div><div class="bp_comparison_side_body"><figure class="bp_comparison_document"><figcaption>long_forms.txt</figcaption><pre data-bp-document-node="long_forms" data-bp-document-slug="reader.statement" data-bp-document-index="0"></pre></figure></div></section><section class="bp_comparison_side"><div class="bp_comparison_side_header"><span class="bp_comparison_side_name">Lean statement</span><span class="bp_realization_status bp_realization_status_complete">✓ checked</span></div><div class="bp_comparison_side_body"><p class="bp_comparison_note"><code>New.Data.integral_forms_long</code></p></div></section><section class="bp_comparison_side"><div class="bp_comparison_side_header"><span class="bp_comparison_side_name">Markdown statement</span><span class="bp_realization_status bp_realization_status_unassessed">not assessed</span></div><div class="bp_comparison_side_body"><figure class="bp_comparison_document"><figcaption></figcaption><pre data-bp-document-node="long_forms" data-bp-document-slug="markdown.statement" data-bp-document-index="0"></pre></figure></div></section></div></div></template><span class="bp_realization_status bp_realization_status_complete">✓ reviewed</span><span class="bp_realization_claim">The reader statement faithfully restates the Lean statement (signature, with named propositions unfolded). The adopted Markdown docstring is included as context.</span></li></ul></section></div><div class="bp_wrapper bp_realization_view_wrapper" data-bp-owner="long_forms" data-bp-view-panel="markdown" hidden><section class="bp_realization_view" aria-label="Markdown realization"><div class="bp_realization_view_head"><span class="bp_realizations_eyebrow">Markdown</span><span class="bp_realization_source"></span><span class="bp_realization_view_statuses"><span class="bp_realization_status bp_realization_status_unassessed" title="Markdown statement: not assessed">? statement</span></span></div><div class="bp_realization_detail_part"><span class="bp_comparison_label">Requirements</span><div class="bp_explain_of"><span class="bp_explain_of_name">Markdown statement</span><section class="bp_explain" aria-label="Why not complete?"><span class="bp_comparison_label">Why not complete?</span><p class="bp_explain_note"><code>no-requirements</code> Nothing checks this yet, so it is not assessed.</p></section></div></div><div class="bp_realization_detail_part"><span class="bp_comparison_label">Links from Markdown</span><ul class="bp_realization_popup_links"><li><button type="button" class="bp_realization_compare" data-bp-popup-opens="compare long_forms/long_forms.readerCorrespondence">Reader statement → Lean statement, Markdown statement</button><span class="bp_realization_status bp_realization_status_complete">✓ reviewed</span></li></ul></div><div class="bp_view_also_row"><span>Also realized in</span><button type="button" class="bp_view_also" data-bp-view-choice="lean"><span class="bp_realization_status_complete" aria-hidden="true">✓</span> Lean</button><button type="button" class="bp_view_also" data-bp-view-choice="reader"><span class="bp_realization_status_unassessed" aria-hidden="true">?</span> Reader</button></div></section></div><div class="bp_wrapper bp_realization_view_wrapper" data-bp-owner="long_forms" data-bp-view-panel="reader" hidden><section class="bp_realization_view" aria-label="Reader realization"><div class="bp_realization_view_head"><span class="bp_realizations_eyebrow">Reader</span><span class="bp_realization_source">long_forms.txt</span><span class="bp_realization_view_statuses"><span class="bp_realization_status bp_realization_status_unassessed" title="Reader statement: not assessed">? statement</span></span></div><div class="bp_realization_view_content"><figure class="bp_comparison_document"><figcaption>long_forms.txt</figcaption><pre data-bp-document-node="long_forms" data-bp-document-slug="reader.statement" data-bp-document-index="0"></pre></figure></div><div class="bp_realization_detail_part"><span class="bp_comparison_label">Requirements</span><div class="bp_explain_of"><span class="bp_explain_of_name">Reader statement</span><section class="bp_explain" aria-label="Why not complete?"><span class="bp_comparison_label">Why not complete?</span><p class="bp_explain_note"><code>no-requirements</code> Nothing checks this yet, so it is not assessed.</p></section></div></div><div class="bp_realization_detail_part"><span class="bp_comparison_label">Links from Reader</span><ul class="bp_realization_popup_links"><li><button type="button" class="bp_realization_compare" data-bp-popup-opens="compare long_forms/long_forms.readerCorrespondence">Reader statement → Lean statement, Markdown statement</button><span class="bp_realization_status bp_realization_status_complete">✓ reviewed</span></li></ul></div><div class="bp_view_also_row"><span>Also realized in</span><button type="button" class="bp_view_also" data-bp-view-choice="lean"><span class="bp_realization_status_complete" aria-hidden="true">✓</span> Lean</button><button type="button" class="bp_view_also" data-bp-view-choice="markdown"><span class="bp_realization_status_unassessed" aria-hidden="true">?</span> Markdown</button></div></section></div><div class="bp_wrapper bp_kind_proof_wrapper proof_thmwrapper proof_wrapper bp_kind_proof bp_style_proof" title="long_forms" id="--informal-preview-long_forms--proof" data-bp-owner="long_forms"><div class="bp_heading bp_kind_proof_heading proof_heading"><div class="bp_heading_title_row"><span class="bp_caption bp_kind_proof_caption proof_caption" title="long_forms">Proof<span class="bp_proof_of"> of Theorem 7.1</span>.</span></div><div class="bp_extras thm_header_extras bp_extras_with_uses"><span class="bp_extra_slot bp_extra_slot_uses"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Proof uses · 1" data-bp-relation-title="Theorem 7.1" data-bp-relation-label="long_forms" data-bp-relation-href="Integral-forms-are-long/#--informal-preview-long_forms--statement"><button type="button" class="bp_relation_chip" title="Proof dependencies used by long_forms" aria-haspopup="dialog" aria-expanded="false">uses 1</button><script type="application/json" class="bp-relation-entries">[["Theorem 8.3.2","long_forms_completion_cost--statement","long_forms_completion_cost","The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement",[],true,["✓","proved"],false]]</script></div></span></div></div><div class="bp_content bp_kind_proof_content proof_content"><p>Apply the <span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses-long-005Fforms-005Fcompletion-005Fcost----statement" data-bp-preview-title="Theorem 8.3.2" data-bp-preview-key="long_forms_completion_cost--statement" data-bp-preview-header-label="long_forms_completion_cost" data-bp-preview-header-href="The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement" data-bp-preview-eyebrow="Reference" data-bp-preview-status-symbol="✓" data-bp-preview-status-class="proved"><a href="The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement" title="long_forms_completion_cost">bound with an explicit completion cost</a></span></span>. The rank
 hypothesis gives <code class="bp_math inline">d_T-n\le 4d_T/b^2</code>. Each missing vector costs at most <code class="bp_math inline">2x_1^2b^2+b</code>, and the
 parameter inequality <code class="bp_math inline">4(2x_1^2+b^{-1})\le b</code> caps the total completion cost at <code class="bp_math inline">d_T b</code>. The
 <span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses-chain-005Fdeterminant-005Finverse-005Fheight----statement" data-bp-preview-title="Lemma 8.2.5" data-bp-preview-key="chain_determinant_inverse_height--statement" data-bp-preview-header-label="chain_determinant_inverse_height" data-bp-preview-header-href="The-determinant-lower-bound/#--informal-preview-chain_determinant_inverse_height--statement" data-bp-preview-eyebrow="Reference" data-bp-preview-status-symbol="✓" data-bp-preview-status-class="proved"><a href="The-determinant-lower-bound/#--informal-preview-chain_determinant_inverse_height--statement" title="chain_determinant_inverse_height">chain height estimate</a></span></span> contributes another <code class="bp_math inline">d_T b</code>

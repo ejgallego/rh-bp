@@ -175,6 +175,41 @@
 body {
   font-family: var(--verso-structure-font-family, sans-serif);
 }
+</style><style>
+.grh-figure {
+  max-inline-size: min(100%, 30rem);
+  margin-block: 1.75rem;
+  margin-inline: auto;
+}
+.grh-figure > svg {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  background: var(--bp-color-surface, #ffffff);
+  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
+  border-radius: var(--bp-radius-lg, 0.5rem);
+}
+/* Keep the exchange title below the view controls after a fragment jump. */
+#grh-figure-exchange {
+  scroll-margin-top: max(8rem, calc(64rem - 100dvh));
+}
+#grh-figure-spine .grh-spine-link {
+  cursor: pointer;
+}
+#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
+  text-decoration: underline;
+}
+#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
+  stroke: #18263b;
+  stroke-width: 5;
+}
+.grh-figure > figcaption {
+  color: var(--bp-color-text-muted, #334155);
+  margin-block-start: .65rem;
+  line-height: 1.5;
+  font-size: .95em;
+}
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
 .bp_external_markup_node .bp_external_markup_notice {
@@ -976,6 +1011,777 @@ body {
 }
 .namedocs:has(input[data-parent-idx="49"]:checked):has(.inheritance[data-inherited-from="49"]:hover) [data-inherited-from]:not([data-inherited-from="49"]) {
   opacity: 0.5;
+}
+</style><style>
+
+.hl.lean {
+  white-space: pre;
+  font-weight: normal;
+  font-style: normal;
+  font-size: inherit;
+}
+
+.hl.lean .keyword {
+  color: var(--verso-code-keyword-color,);
+  font-weight: var(--verso-code-keyword-weight, bold);
+  font-style: var(--verso-code-keyword-style, normal);
+  font-family: var(--verso-code-keyword-font-family,);
+}
+
+.hl.lean .const {
+  color: var(--verso-code-const-color,);
+  font-weight: var(--verso-code-const-weight, normal);
+  font-style: var(--verso-code-const-style, normal);
+  font-family: var(--verso-code-const-font-family,);
+}
+
+.hl.lean .var {
+  color: var(--verso-code-var-color,);
+  font-weight: var(--verso-code-var-weight, normal);
+  font-style: var(--verso-code-var-style, italic);
+  font-family: var(--verso-code-var-font-family,);
+
+  position: relative;
+}
+
+.hl.lean .literal, .hl.lean .unknown {
+  color: var(--verso-code-color,);
+  font-weight: normal;
+  font-style: normal;
+  font-family: var(--verso-code-font-family,);
+}
+
+/* These lexically-classified token kinds default to the `.unknown` appearance. The rule follows
+   `.const` so it wins for the `anon-ctor` tokens, which also carry the `const` class. */
+.hl.lean .anon-ctor,
+.hl.lean .number,
+.hl.lean .char,
+.hl.lean .comment,
+.hl.lean .punctuation,
+.hl.lean .delim,
+.hl.lean .wildcard {
+  color: var(--verso-code-color,);
+  font-weight: normal;
+  font-style: normal;
+  font-family: var(--verso-code-font-family,);
+}
+
+.hover-container {
+  width: 0;
+  height: 0;
+  position: relative;
+  display: inline;
+}
+
+.hl.lean a {
+  color: inherit;
+  text-decoration: currentcolor underline dotted;
+}
+
+.hl.lean a:hover {
+  text-decoration: currentcolor underline solid;
+}
+
+/* Links inside tooltips show their underline only when hovered. */
+.tippy-box .hl.lean a {
+  text-decoration: none;
+}
+
+.hl.lean .hover-info {
+  white-space: normal;
+}
+
+.hl.lean .token .hover-info {
+  display: none;
+  position: absolute;
+  color: var(--verso-tooltip-color, black);
+  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+  padding: 0.5rem;
+  z-index: 300;
+}
+
+.hl.lean .hover-info.messages {
+  max-height: 10rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding: 0 0.5rem 0 0;
+  display: block;
+}
+
+.hl.lean .hover-info code {
+  white-space: pre-wrap;
+  background: none;
+}
+
+.hl.lean .hover-info code:not(.verso-message) {
+  color: var(--verso-tooltip-color, black);
+}
+
+.hl.lean .hover-info.messages > code {
+  padding: 0.5rem;
+  display: block;
+  width: fit-content;
+}
+
+.hl.lean .hover-info.messages > code:only-child {
+  margin: 0;
+}
+
+.hl.lean .hover-info.messages > code {
+  margin: 0.1rem;
+}
+
+.hl.lean .hover-info.messages > code:not(:first-child) {
+  margin-top: 0rem;
+}
+
+.hl.lean {
+}
+
+.hl.lean.block {
+  display: block;
+}
+
+.hl.lean.inline {
+  display: inline;
+  white-space: pre-wrap;
+}
+
+.hl.lean * {
+}
+
+.hl.lean .token {
+  transition: all 0.25s; /* Slight fade for highlights */
+}
+
+@media (hover: hover) {
+  /* Hovered content nested in a collapsed tactic region keeps its plain background: the
+     region's proof state is the tooltip that appears there, and its label is what
+     highlights. `:where` keeps the exclusion out of the specificity computation. */
+  .hl.lean .token.binding-hl,
+  .hl.lean :is(.literal, .token.typed, .token[data-verso-hover]):hover:not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
+    background-color: var(--verso-code-hover-bg-color, #eeeeee);
+    border-radius: 2px;
+    transition: none;
+  }
+
+  /* Within a hovered message span, token hover backgrounds are removed so the span's own
+     hover background shows across the whole span. The exception is a hovered documented
+     token, which keeps its background because its tooltip is the one shown. */
+  .hl.lean .has-info:hover .token.binding-hl:not(:hover),
+  .hl.lean .has-info:hover .token.binding-hl:not([data-verso-hover]),
+  .hl.lean .has-info:hover .literal:hover:not([data-verso-hover]),
+  .hl.lean .has-info:hover .token.typed:hover:not([data-verso-hover]) {
+    background-color: transparent;
+  }
+}
+
+
+.hl.lean .has-info .token:not(.tactic-state):not(.tactic-state *), .hl.lean .has-info .inter-text:not(.tactic-state):not(.tactic-state *) {
+  text-decoration-style: wavy;
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+  text-decoration-skip-ink: none;
+}
+
+/*
+The underline color comes from the nearest enclosing message span: each severity's span rule
+sets `--verso--region-indicator-color`, which inherits, so a region nested inside one of
+another severity keeps its own indicator color.
+*/
+.hl.lean .has-info :not(.tactic-state):not(.tactic-state *) {
+  text-decoration-color: var(--verso--region-indicator-color);
+}
+
+.hl.lean .has-info .hover-info {
+  display: none;
+  position: absolute;
+  transform: translate(0.25rem, 0.3rem);
+  color: var(--verso-tooltip-color, black);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+  padding: 0.5rem;
+  z-index: 400;
+  text-align: left;
+}
+
+.hl.lean .has-info.error {
+  --verso--region-indicator-color: var(--verso-error-indicator-color, #ff0000);
+  --verso--region-hover-color: var(--verso-code-error-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-error-hover-bg-color, #ffb3b3);
+  color: var(--verso-code-error-color, currentcolor);
+  background-color: var(--verso-code-error-bg-color, transparent);
+}
+
+/*
+The hover highlight follows the tooltip: a message span highlights only when its own tooltip
+is the one that appears. When a hovered nested message span, a hovered documented token, or
+a hovered collapsed tactic label shows its own tooltip instead, the message span does not
+highlight. A span nested in a collapsed tactic region likewise stays plain, because hovering
+it shows the region's proof state; `:where` keeps that exclusion out of the specificity
+computation.
+
+The hover colors come from `--verso--region-hover-color` and `--verso--region-hover-bg-color`,
+which each severity's span rule sets. This keeps the hover conditions in this one rule, and
+because the properties inherit, a region nested inside one of another severity keeps its own
+hover colors.
+*/
+@media (hover: hover) {
+  .hl.lean .has-info:hover:not(:has(.has-info:hover)):not(:has([data-verso-hover]:hover)):not(:has(.tactic > label:hover + .tactic-toggle:not(:checked))):not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
+    color: var(--verso--region-hover-color, currentcolor);
+    background-color: var(--verso--region-hover-bg-color, transparent);
+  }
+}
+
+.hl.lean .hover-info.messages > code.error {
+  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-error-border-color, #ffb3b3);
+}
+
+/*
+A tooltip that shows only messages of the box's own severity leaves severity styling to the
+box itself. When messages of several severities share the tooltip, or a `mixed` tooltip
+combines messages with other content (such as documentation), each message keeps its
+severity accent to distinguish them.
+*/
+.tippy-box .hl.lean.mixed > .hover-info.messages {
+  margin-bottom: 0.5rem;
+}
+
+.tippy-box[data-theme~='error'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.warning)):not(:has(> code.information)) > code.error {
+  background: none;
+  border: none;
+}
+
+.error .verso-message, .error .verso-message .token, .error .verso-message label {
+  color: var(--verso-message-error-color, #cc0000);
+}
+
+.error .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-error-color, #cc0000) !important;
+}
+
+.hl.lean .has-info.warning {
+  --verso--region-indicator-color: var(--verso-warning-indicator-color, #e7a71d);
+  --verso--region-hover-color: var(--verso-code-warning-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-warning-hover-bg-color, #ffd580);
+  color: var(--verso-code-warning-color, currentcolor);
+  background-color: var(--verso-code-warning-bg-color, transparent);
+}
+
+.hl.lean .hover-info.messages > code.warning {
+  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-warning-border-color, #ffd580);
+}
+
+.lean-output {
+  border-left: 0.2em solid transparent;
+  padding: 0 0 0 0.5em;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.lean-output.error {
+  border-color: var(--verso-output-error-color, var(--verso-error-indicator-color, #ff0000));
+}
+
+.lean-output.information {
+  border-color: var(--verso-output-info-color, var(--verso-info-indicator-color, #4777ff));
+}
+
+.lean-output.warning {
+  border-color: var(--verso-output-warning-color, var(--verso-warning-indicator-color, #e7a71d));
+}
+
+.tippy-box[data-theme~='warning'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.information)) > code.warning {
+  background: none;
+  border: none;
+}
+
+.warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
+  color: var(--verso-message-warning-color, currentcolor);
+}
+
+.warning .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-warning-color, currentcolor) !important;
+}
+
+
+.hl.lean .has-info.information {
+  --verso--region-indicator-color: var(--verso-info-indicator-color, #4777ff);
+  --verso--region-hover-color: var(--verso-code-info-hover-color, currentcolor);
+  --verso--region-hover-bg-color: var(--verso-code-info-hover-bg-color, #4777ff);
+  color: var(--verso-code-info-color, currentcolor);
+  background-color: var(--verso-code-info-bg-color, transparent);
+}
+
+
+.hl.lean .hover-info.messages > code.information {
+  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+  border-left: 0.2rem solid var(--verso-tooltip-info-border-color, #4777ff);
+}
+
+.tippy-box[data-theme~='info'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.warning)) > code.information {
+  background: none;
+  border: none;
+}
+
+.information .verso-message, .information .verso-message .token, .information .verso-message label {
+  color: var(--verso-message-info-color, currentcolor);
+}
+
+.information .verso-message .case-label:has(input[type="checkbox"])::before {
+  background-color: var(--verso-message-info-color, currentcolor) !important;
+}
+
+.hl.lean div.docstring {
+  font-family: var(--verso-text-font-family, sans-serif);
+  white-space: normal;
+  max-width: calc(min(40rem, 90vw));
+  width: max-content;
+}
+
+.hl.lean div.docstring > :last-child {
+  margin-bottom: 0;
+}
+
+.hl.lean div.docstring > :first-child {
+  margin-top: 0;
+}
+
+.hl.lean .hover-info .sep {
+  display: block;
+  width: auto;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  height: 1px;
+  border-top: 1px solid var(--verso-tooltip-separator-color, #ccc);
+}
+
+.hl.lean code {
+  font-family: var(--verso-code-font-family);
+}
+
+.hl.lean .tactic-state {
+  display: none;
+  position: relative;
+  width: fit-content;
+  border: 1px solid var(--verso-tactic-state-border-color, #888888);
+  border-radius: 0.1rem;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  color: var(--verso-tactic-state-color, black);
+  background-color: var(--verso-tactic-state-bg-color, white);
+}
+
+.hl.lean.popup .tactic-state {
+  position: static;
+  display: block;
+  width: auto;
+  border: none;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  background-color: var(--verso-tactic-state-bg-color, white);
+}
+
+
+.hl.lean .tactic {
+  position: relative;
+  display: inline;
+  vertical-align: top;
+  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.hl.lean .tactic:has(> .tactic-toggle:checked) {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+}
+
+.hl.lean .tactic-toggle:checked ~ .tactic-state {
+  display: inline-block;
+  vertical-align: top;
+  grid-row: 2;
+  justify-self: start;
+}
+
+.hl.lean .tactic > label {
+  position: relative;
+  grid-row: 1;
+  display: inline;
+}
+
+@media (hover: hover) {
+  /* Highlight a region on hover only when its own toggle is unchecked, and only the innermost
+     hovered region: `label:hover` bubbles to ancestor labels, so suppress the highlight on a region
+     whose label contains a more deeply nested hovered tactic label. The region's proof state is the
+     tooltip for everything else in its label, so the label keeps its highlight while any of that
+     content is hovered. */
+  .hl.lean .tactic:has(> .tactic-toggle:not(:checked)) > label:hover:not(:has(.tactic > label:hover)) {
+    background-color: var(--verso-code-hover-bg-color, #eeeeee);
+  }
+}
+
+.hl.lean .tactic-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .tactic > label::after {
+  content: "";
+  border: 1px solid var(--verso-tactic-toggle-color, #bbbbbb);
+  /* These need to be em, not rem, to scale with the font */
+  border-radius: 1em;
+  height: 0.25em;
+  vertical-align: middle;
+  width: 0.6em;
+  margin-left: 0.1em;
+  margin-right: 0.1em;
+  display: inline-block;
+  transition: all 0.5s;
+}
+
+/*
+@media (hover: hover) {
+  .hl.lean .tactic > label:hover::after {
+    border: 1px solid #aaaaaa;
+    background-color: #aaaaaa;
+    transition: all 0.5s;
+  }
+}
+*/
+
+.hl.lean .tactic > label:has(+ .tactic-toggle:checked)::after {
+  border: 1px solid var(--verso-tactic-toggle-checked-color, #999999);
+  background-color: var(--verso-tactic-toggle-checked-color, #999999);
+  transition: all 0.5s;
+}
+
+.hl.lean .tactic-state .goal + .goal {
+  margin-top: 1.5em;
+}
+
+/*
+Some CSS frameworks customize details/summary in ways not compatible with Verso's output.
+*/
+
+.hl.lean details {
+  display: block !important;
+  margin: 0;
+}
+
+.hl.lean details summary {
+  display: list-item !important;
+  margin: 0;
+}
+
+.hl.lean details summary:focus {
+  outline: none;
+  outline-offset: none;
+  color: inherit;
+}
+
+.hl.lean ul > li {
+  margin-bottom: 0;
+}
+
+.hl.lean details summary::marker {
+  display: inline !important;
+}
+
+.hl.lean details > summary:first-of-type {
+  list-style-type: disclosure-closed;
+  list-style-position: inside;
+}
+
+.hl.lean details[open] > summary:first-of-type {
+  list-style-type: disclosure-open;
+}
+
+.hl.lean details summary::before, .hl.lean details summary::after {
+  content: "" !important;
+  background: none;
+  display: none;
+}
+
+.hl.lean .tactic-state summary {
+  /* These need to be em, not rem, to scale with the font */
+  margin-left: -0.5em;
+}
+
+.hl.lean .tactic-state details {
+  /* These need to be em, not rem, to scale with the font */
+  padding-left: 0.5em;
+}
+
+.hl.lean .case-label {
+  display: block;
+  position: relative;
+}
+
+.hl.lean .case-label input[type="checkbox"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"])::before {
+  display: inline-block;
+  background-color: currentcolor;
+  content: ' ';
+  transition: ease 0.2s;
+  margin-right: 0.7em;
+  clip-path: polygon(100% 0, 0 0, 50% 100%);
+  width: 0.6em;
+  height: 0.6em;
+  vertical-align: middle;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:not(:checked))::before {
+  transform: rotate(-90deg);
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]) {
+
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:checked) {
+
+}
+
+
+.hl.lean .labeled-case > :not(:first-child) {
+  max-height: 0px;
+  display: block;
+  overflow: hidden;
+  transition: max-height 0.1s ease-in;
+  /* These need to be em, not rem, to scale with the font */
+  margin-left: 0.5em;
+  margin-top: 0.1em;
+}
+
+.hl.lean .labeled-case:has(.case-label input[type="checkbox"]:checked) > :not(:first-child) {
+  max-height: 100%;
+}
+
+
+.hl.lean .goal-name::before {
+  font-style: normal;
+  content: "case ";
+}
+
+.hl.lean .goal-name {
+  font-style: italic;
+  font-family: var(--verso-code-font-family);
+  color: inherit;
+}
+
+.hl.lean .hypotheses {
+  display: table;
+}
+
+.hl.lean .hypothesis {
+  display: table-row;
+}
+
+.hl.lean .hypothesis > * {
+  display: table-cell;
+}
+
+
+.hl.lean .hypotheses .colon {
+  text-align: center;
+  /* This needs to be em, not rem, to scale with the font */
+  min-width: 1em;
+}
+
+.hl.lean .hypotheses .name {
+  text-align: right;
+}
+
+.hl.lean .hypotheses .name,
+.hl.lean .hypotheses .type,
+.hl.lean .conclusion .type {
+  font-family: var(--verso-code-font-family);
+}
+
+.tippy-box {
+  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/*
+Tippy's stylesheet paints each arrow's fill triangle with the arrow element's `color` (its
+placement-specific `::before` rules use `border-color: initial`, which is `currentcolor`),
+and its border extension paints the outline triangle with the box's border color. Setting
+`color` on the arrow therefore matches it to the tooltip background for every placement.
+*/
+.tippy-box[data-theme~='lean'] {
+  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-color, black);
+  border: 1px solid var(--verso-tooltip-border-color, black);
+}
+.tippy-box[data-theme~='lean'] > .tippy-arrow {
+  color: var(--verso-tooltip-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::before {
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::after {
+  bottom: -11px;
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::before {
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::after {
+  top: -11px;
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::before {
+  border-width: 11px 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::after {
+  right: -11px;
+  border-width: 11px 0 11px 11px;
+}
+
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::before {
+  border-width: 11px 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::after {
+  left: -11px;
+  border-width: 11px 11px 11px 0;
+}
+
+
+
+.tippy-box[data-theme~='warning'] {
+  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-warning-color, black);
+  border: 3px solid var(--verso-tooltip-warning-border-color, #ffd580);
+}
+.tippy-box[data-theme~='warning'] > .tippy-arrow {
+  color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='error'] {
+  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-error-color, black);
+  border: 3px solid var(--verso-tooltip-error-border-color, #ffb3b3);
+}
+.tippy-box[data-theme~='error'] > .tippy-arrow {
+  color: var(--verso-tooltip-error-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='info'] {
+  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+  color: var(--verso-tooltip-info-color, black);
+  border: 3px solid var(--verso-tooltip-info-border-color, #4777ff);
+}
+.tippy-box[data-theme~='info'] > .tippy-arrow {
+  color: var(--verso-tooltip-info-bg-color, #e5e5e5);
+}
+
+.tippy-box[data-theme~='tactic'] {
+  background-color: var(--verso-tactic-state-bg-color, white);
+  color: var(--verso-tactic-state-color, black);
+  border: 1px solid var(--verso-tactic-state-border-color, #888888);
+}
+.tippy-box[data-theme~='tactic'] > .tippy-arrow {
+  color: var(--verso-tactic-state-bg-color, white);
+}
+
+.extra-doc-links {
+  list-style-type: none;
+  margin-left: 0;
+  padding: 0;
+}
+
+.extra-doc-links > li {
+  display: inline-block;
+}
+
+.extra-doc-links > li:not(:last-child)::after {
+  content: '|';
+  display: inline-block;
+  margin: 0 0.25em;
+}
+
+.verso-message .trace {
+  display: block;
+}
+
+.verso-message .trace > summary::marker {
+  color: var(--verso-text-color, black);
+}
+
+.verso-message .trace-children {
+  margin: 0;
+  padding: 0;
+}
+
+.verso-message .trace-children > li {
+  list-style-type: none;
+  margin-left: 1.5em;
+}
+
+.verso-message .trace-children > li:not(:has(.trace)) {
+  margin-left: 0;
+}
+
+.verso-message .trace-class {
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+}
+
+.verso-message .text {
+  white-space: pre-wrap;
+}
+
+</style><style>
+table.tabular {
+  margin: auto;
+  border-spacing: 1rem;
+}
+table.tabular.left-align {
+  margin-right: auto;
+  margin-left: 0;
+}
+table.tabular.center-align {
+  margin: auto;
+}
+table.tabular.right-align {
+  margin-left auto;
+  margin-right: 0;
+}
+table.tabular td, table.tabular th {
+  text-align: left;
+  vertical-align: top;
+}
+table.tabular td > p:first-child, table.tabular th > p:first-child {
+  margin-top: 0;
+}
+table.tabular td > p:last-child, table.tabular th > p:first-child {
+  margin-bottom: 0;
 }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
@@ -1823,6 +2629,140 @@ body {
   font-size: 0.85rem;
 }
 
+/* "Why not complete?": the requirements still open, the one to act on first at
+   the top, each with its reasons in the registry's codes and what it waits on. */
+.bp_explain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bp_explain_lead,
+.bp_explain_note,
+.bp_explain_cycle {
+  margin: 0;
+  color: var(--bp-color-text-muted);
+}
+
+.bp_explain_steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bp_explain_step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--bp-color-border-soft);
+  border-radius: var(--bp-radius-sm);
+}
+
+.bp_explain_first {
+  border-color: var(--bp-color-status-warning-border);
+  background: var(--bp-color-status-warning-surface);
+}
+
+.bp_explain_first_label {
+  color: var(--bp-color-status-warning-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bp_explain_step_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.9rem;
+}
+
+.bp_explain_where {
+  color: var(--bp-color-text-faint);
+  font-size: 0.8125rem;
+}
+
+.bp_explain_reasons,
+.bp_explain_waits ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--bp-color-text-muted);
+  font-size: 0.85rem;
+}
+
+.bp_explain_reasons code,
+.bp_explain_note code {
+  color: var(--bp-color-text-strong);
+  font-size: 0.8rem;
+}
+
+.bp_explain_waits {
+  font-size: 0.85rem;
+}
+
+/* What was recorded for a requirement: reviews and the axioms a proof relies on. */
+.bp_evidence_list {
+  flex-basis: 100%;
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--bp-color-text-muted);
+  font-size: 0.85rem;
+  list-style: "– ";
+}
+
+.bp_evidence code {
+  color: var(--bp-color-text-strong);
+  font-size: 0.8rem;
+}
+
+.bp_evidence_selected {
+  color: var(--bp-color-text-strong);
+}
+
+.bp_evidence_note {
+  display: block;
+  font-style: italic;
+}
+
+.bp_contract {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.bp_explain_waits > span {
+  color: var(--bp-color-text-muted);
+  font-weight: 600;
+}
+
+.bp_explain_group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bp_explain_group_label {
+  color: var(--bp-color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.bp_explain_of {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bp_explain_of_name {
+  font-weight: 600;
+  color: var(--bp-color-text-strong);
+}
+
 /* Views (realization-views.mjs). A card shows one realization language at a time;
    parts of other views are hidden. The heading's switcher names the view shown. */
 [data-bp-view-hidden],
@@ -2145,6 +3085,73 @@ body {
 .bp_view_bar_note {
   margin-left: auto;
   color: var(--bp-color-text-faint);
+}
+
+/* Narrow screens: a row of the card's views replaces the menu button, and the
+   page control's choices grow to touch size. */
+.bp_view_segments {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .bp_view_switcher_button {
+    display: none;
+  }
+
+  .bp_view_segments {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 0.4rem 0 0.3rem;
+    overflow: hidden;
+    border: 1px solid var(--bp-color-border);
+    border-radius: var(--bp-radius-md);
+  }
+
+  .bp_view_segments button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.05rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.3rem;
+    border: 0;
+    border-right: 1px solid var(--bp-color-border-soft);
+    background: var(--bp-color-surface);
+    color: var(--bp-color-text-strong);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .bp_view_segments button:last-child {
+    border-right: 0;
+  }
+
+  .bp_view_segment_status {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bp_view_segments button[aria-checked="true"] {
+    background: var(--bp-color-text-strong);
+    color: var(--bp-color-surface);
+  }
+
+  .bp_view_segments button[aria-checked="true"] .bp_view_segment_status {
+    color: var(--bp-color-surface);
+  }
+
+  .bp_view_bar_control button {
+    min-height: 2.75rem;
+  }
 }
 
 .bp_comparison {
@@ -3400,808 +4407,6 @@ div.theorem-style-definition div[class$="_thmheading"] {
     background-color: transparent;
     box-shadow: 0 0 0 0.18rem var(--bp-color-target-ring);
   }
-}
-</style><style>
-
-.hl.lean {
-  white-space: pre;
-  font-weight: normal;
-  font-style: normal;
-  font-size: inherit;
-}
-
-.hl.lean .keyword {
-  color: var(--verso-code-keyword-color,);
-  font-weight: var(--verso-code-keyword-weight, bold);
-  font-style: var(--verso-code-keyword-style, normal);
-  font-family: var(--verso-code-keyword-font-family,);
-}
-
-.hl.lean .const {
-  color: var(--verso-code-const-color,);
-  font-weight: var(--verso-code-const-weight, normal);
-  font-style: var(--verso-code-const-style, normal);
-  font-family: var(--verso-code-const-font-family,);
-}
-
-.hl.lean .var {
-  color: var(--verso-code-var-color,);
-  font-weight: var(--verso-code-var-weight, normal);
-  font-style: var(--verso-code-var-style, italic);
-  font-family: var(--verso-code-var-font-family,);
-
-  position: relative;
-}
-
-.hl.lean .literal, .hl.lean .unknown {
-  color: var(--verso-code-color,);
-  font-weight: normal;
-  font-style: normal;
-  font-family: var(--verso-code-font-family,);
-}
-
-/* These lexically-classified token kinds default to the `.unknown` appearance. The rule follows
-   `.const` so it wins for the `anon-ctor` tokens, which also carry the `const` class. */
-.hl.lean .anon-ctor,
-.hl.lean .number,
-.hl.lean .char,
-.hl.lean .comment,
-.hl.lean .punctuation,
-.hl.lean .delim,
-.hl.lean .wildcard {
-  color: var(--verso-code-color,);
-  font-weight: normal;
-  font-style: normal;
-  font-family: var(--verso-code-font-family,);
-}
-
-.hover-container {
-  width: 0;
-  height: 0;
-  position: relative;
-  display: inline;
-}
-
-.hl.lean a {
-  color: inherit;
-  text-decoration: currentcolor underline dotted;
-}
-
-.hl.lean a:hover {
-  text-decoration: currentcolor underline solid;
-}
-
-/* Links inside tooltips show their underline only when hovered. */
-.tippy-box .hl.lean a {
-  text-decoration: none;
-}
-
-.hl.lean .hover-info {
-  white-space: normal;
-}
-
-.hl.lean .token .hover-info {
-  display: none;
-  position: absolute;
-  color: var(--verso-tooltip-color, black);
-  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-  padding: 0.5rem;
-  z-index: 300;
-}
-
-.hl.lean .hover-info.messages {
-  max-height: 10rem;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
-  padding: 0 0.5rem 0 0;
-  display: block;
-}
-
-.hl.lean .hover-info code {
-  white-space: pre-wrap;
-  background: none;
-}
-
-.hl.lean .hover-info code:not(.verso-message) {
-  color: var(--verso-tooltip-color, black);
-}
-
-.hl.lean .hover-info.messages > code {
-  padding: 0.5rem;
-  display: block;
-  width: fit-content;
-}
-
-.hl.lean .hover-info.messages > code:only-child {
-  margin: 0;
-}
-
-.hl.lean .hover-info.messages > code {
-  margin: 0.1rem;
-}
-
-.hl.lean .hover-info.messages > code:not(:first-child) {
-  margin-top: 0rem;
-}
-
-.hl.lean {
-}
-
-.hl.lean.block {
-  display: block;
-}
-
-.hl.lean.inline {
-  display: inline;
-  white-space: pre-wrap;
-}
-
-.hl.lean * {
-}
-
-.hl.lean .token {
-  transition: all 0.25s; /* Slight fade for highlights */
-}
-
-@media (hover: hover) {
-  /* Hovered content nested in a collapsed tactic region keeps its plain background: the
-     region's proof state is the tooltip that appears there, and its label is what
-     highlights. `:where` keeps the exclusion out of the specificity computation. */
-  .hl.lean .token.binding-hl,
-  .hl.lean :is(.literal, .token.typed, .token[data-verso-hover]):hover:not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
-    background-color: var(--verso-code-hover-bg-color, #eeeeee);
-    border-radius: 2px;
-    transition: none;
-  }
-
-  /* Within a hovered message span, token hover backgrounds are removed so the span's own
-     hover background shows across the whole span. The exception is a hovered documented
-     token, which keeps its background because its tooltip is the one shown. */
-  .hl.lean .has-info:hover .token.binding-hl:not(:hover),
-  .hl.lean .has-info:hover .token.binding-hl:not([data-verso-hover]),
-  .hl.lean .has-info:hover .literal:hover:not([data-verso-hover]),
-  .hl.lean .has-info:hover .token.typed:hover:not([data-verso-hover]) {
-    background-color: transparent;
-  }
-}
-
-
-.hl.lean .has-info .token:not(.tactic-state):not(.tactic-state *), .hl.lean .has-info .inter-text:not(.tactic-state):not(.tactic-state *) {
-  text-decoration-style: wavy;
-  text-decoration-line: underline;
-  text-decoration-thickness: from-font;
-  text-decoration-skip-ink: none;
-}
-
-/*
-The underline color comes from the nearest enclosing message span: each severity's span rule
-sets `--verso--region-indicator-color`, which inherits, so a region nested inside one of
-another severity keeps its own indicator color.
-*/
-.hl.lean .has-info :not(.tactic-state):not(.tactic-state *) {
-  text-decoration-color: var(--verso--region-indicator-color);
-}
-
-.hl.lean .has-info .hover-info {
-  display: none;
-  position: absolute;
-  transform: translate(0.25rem, 0.3rem);
-  color: var(--verso-tooltip-color, black);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-  padding: 0.5rem;
-  z-index: 400;
-  text-align: left;
-}
-
-.hl.lean .has-info.error {
-  --verso--region-indicator-color: var(--verso-error-indicator-color, #ff0000);
-  --verso--region-hover-color: var(--verso-code-error-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-error-hover-bg-color, #ffb3b3);
-  color: var(--verso-code-error-color, currentcolor);
-  background-color: var(--verso-code-error-bg-color, transparent);
-}
-
-/*
-The hover highlight follows the tooltip: a message span highlights only when its own tooltip
-is the one that appears. When a hovered nested message span, a hovered documented token, or
-a hovered collapsed tactic label shows its own tooltip instead, the message span does not
-highlight. A span nested in a collapsed tactic region likewise stays plain, because hovering
-it shows the region's proof state; `:where` keeps that exclusion out of the specificity
-computation.
-
-The hover colors come from `--verso--region-hover-color` and `--verso--region-hover-bg-color`,
-which each severity's span rule sets. This keeps the hover conditions in this one rule, and
-because the properties inherit, a region nested inside one of another severity keeps its own
-hover colors.
-*/
-@media (hover: hover) {
-  .hl.lean .has-info:hover:not(:has(.has-info:hover)):not(:has([data-verso-hover]:hover)):not(:has(.tactic > label:hover + .tactic-toggle:not(:checked))):not(:where(.tactic:has(> .tactic-toggle:not(:checked)) > label *)) {
-    color: var(--verso--region-hover-color, currentcolor);
-    background-color: var(--verso--region-hover-bg-color, transparent);
-  }
-}
-
-.hl.lean .hover-info.messages > code.error {
-  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-error-border-color, #ffb3b3);
-}
-
-/*
-A tooltip that shows only messages of the box's own severity leaves severity styling to the
-box itself. When messages of several severities share the tooltip, or a `mixed` tooltip
-combines messages with other content (such as documentation), each message keeps its
-severity accent to distinguish them.
-*/
-.tippy-box .hl.lean.mixed > .hover-info.messages {
-  margin-bottom: 0.5rem;
-}
-
-.tippy-box[data-theme~='error'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.warning)):not(:has(> code.information)) > code.error {
-  background: none;
-  border: none;
-}
-
-.error .verso-message, .error .verso-message .token, .error .verso-message label {
-  color: var(--verso-message-error-color, #cc0000);
-}
-
-.error .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-error-color, #cc0000) !important;
-}
-
-.hl.lean .has-info.warning {
-  --verso--region-indicator-color: var(--verso-warning-indicator-color, #e7a71d);
-  --verso--region-hover-color: var(--verso-code-warning-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-warning-hover-bg-color, #ffd580);
-  color: var(--verso-code-warning-color, currentcolor);
-  background-color: var(--verso-code-warning-bg-color, transparent);
-}
-
-.hl.lean .hover-info.messages > code.warning {
-  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-warning-border-color, #ffd580);
-}
-
-.lean-output {
-  border-left: 0.2em solid transparent;
-  padding: 0 0 0 0.5em;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-
-.lean-output.error {
-  border-color: var(--verso-output-error-color, var(--verso-error-indicator-color, #ff0000));
-}
-
-.lean-output.information {
-  border-color: var(--verso-output-info-color, var(--verso-info-indicator-color, #4777ff));
-}
-
-.lean-output.warning {
-  border-color: var(--verso-output-warning-color, var(--verso-warning-indicator-color, #e7a71d));
-}
-
-.tippy-box[data-theme~='warning'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.information)) > code.warning {
-  background: none;
-  border: none;
-}
-
-.warning .verso-message, .warning .verso-message .token, .warning .verso-message label {
-  color: var(--verso-message-warning-color, currentcolor);
-}
-
-.warning .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-warning-color, currentcolor) !important;
-}
-
-
-.hl.lean .has-info.information {
-  --verso--region-indicator-color: var(--verso-info-indicator-color, #4777ff);
-  --verso--region-hover-color: var(--verso-code-info-hover-color, currentcolor);
-  --verso--region-hover-bg-color: var(--verso-code-info-hover-bg-color, #4777ff);
-  color: var(--verso-code-info-color, currentcolor);
-  background-color: var(--verso-code-info-bg-color, transparent);
-}
-
-
-.hl.lean .hover-info.messages > code.information {
-  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-  border-left: 0.2rem solid var(--verso-tooltip-info-border-color, #4777ff);
-}
-
-.tippy-box[data-theme~='info'] .hl.lean:not(.mixed) .hover-info.messages:not(:has(> code.error)):not(:has(> code.warning)) > code.information {
-  background: none;
-  border: none;
-}
-
-.information .verso-message, .information .verso-message .token, .information .verso-message label {
-  color: var(--verso-message-info-color, currentcolor);
-}
-
-.information .verso-message .case-label:has(input[type="checkbox"])::before {
-  background-color: var(--verso-message-info-color, currentcolor) !important;
-}
-
-.hl.lean div.docstring {
-  font-family: var(--verso-text-font-family, sans-serif);
-  white-space: normal;
-  max-width: calc(min(40rem, 90vw));
-  width: max-content;
-}
-
-.hl.lean div.docstring > :last-child {
-  margin-bottom: 0;
-}
-
-.hl.lean div.docstring > :first-child {
-  margin-top: 0;
-}
-
-.hl.lean .hover-info .sep {
-  display: block;
-  width: auto;
-  margin-left: 1rem;
-  margin-right: 1rem;
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-  padding: 0;
-  height: 1px;
-  border-top: 1px solid var(--verso-tooltip-separator-color, #ccc);
-}
-
-.hl.lean code {
-  font-family: var(--verso-code-font-family);
-}
-
-.hl.lean .tactic-state {
-  display: none;
-  position: relative;
-  width: fit-content;
-  border: 1px solid var(--verso-tactic-state-border-color, #888888);
-  border-radius: 0.1rem;
-  padding: 0.5rem;
-  font-family: sans-serif;
-  color: var(--verso-tactic-state-color, black);
-  background-color: var(--verso-tactic-state-bg-color, white);
-}
-
-.hl.lean.popup .tactic-state {
-  position: static;
-  display: block;
-  width: auto;
-  border: none;
-  padding: 0.5rem;
-  font-family: sans-serif;
-  background-color: var(--verso-tactic-state-bg-color, white);
-}
-
-
-.hl.lean .tactic {
-  position: relative;
-  display: inline;
-  vertical-align: top;
-  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-.hl.lean .tactic:has(> .tactic-toggle:checked) {
-  display: inline-grid;
-  grid-template-columns: 1fr;
-}
-
-.hl.lean .tactic-toggle:checked ~ .tactic-state {
-  display: inline-block;
-  vertical-align: top;
-  grid-row: 2;
-  justify-self: start;
-}
-
-.hl.lean .tactic > label {
-  position: relative;
-  grid-row: 1;
-  display: inline;
-}
-
-@media (hover: hover) {
-  /* Highlight a region on hover only when its own toggle is unchecked, and only the innermost
-     hovered region: `label:hover` bubbles to ancestor labels, so suppress the highlight on a region
-     whose label contains a more deeply nested hovered tactic label. The region's proof state is the
-     tooltip for everything else in its label, so the label keeps its highlight while any of that
-     content is hovered. */
-  .hl.lean .tactic:has(> .tactic-toggle:not(:checked)) > label:hover:not(:has(.tactic > label:hover)) {
-    background-color: var(--verso-code-hover-bg-color, #eeeeee);
-  }
-}
-
-.hl.lean .tactic-toggle {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  height: 0;
-  width: 0;
-  z-index: -10;
-}
-
-.hl.lean .tactic > label::after {
-  content: "";
-  border: 1px solid var(--verso-tactic-toggle-color, #bbbbbb);
-  /* These need to be em, not rem, to scale with the font */
-  border-radius: 1em;
-  height: 0.25em;
-  vertical-align: middle;
-  width: 0.6em;
-  margin-left: 0.1em;
-  margin-right: 0.1em;
-  display: inline-block;
-  transition: all 0.5s;
-}
-
-/*
-@media (hover: hover) {
-  .hl.lean .tactic > label:hover::after {
-    border: 1px solid #aaaaaa;
-    background-color: #aaaaaa;
-    transition: all 0.5s;
-  }
-}
-*/
-
-.hl.lean .tactic > label:has(+ .tactic-toggle:checked)::after {
-  border: 1px solid var(--verso-tactic-toggle-checked-color, #999999);
-  background-color: var(--verso-tactic-toggle-checked-color, #999999);
-  transition: all 0.5s;
-}
-
-.hl.lean .tactic-state .goal + .goal {
-  margin-top: 1.5em;
-}
-
-/*
-Some CSS frameworks customize details/summary in ways not compatible with Verso's output.
-*/
-
-.hl.lean details {
-  display: block !important;
-  margin: 0;
-}
-
-.hl.lean details summary {
-  display: list-item !important;
-  margin: 0;
-}
-
-.hl.lean details summary:focus {
-  outline: none;
-  outline-offset: none;
-  color: inherit;
-}
-
-.hl.lean ul > li {
-  margin-bottom: 0;
-}
-
-.hl.lean details summary::marker {
-  display: inline !important;
-}
-
-.hl.lean details > summary:first-of-type {
-  list-style-type: disclosure-closed;
-  list-style-position: inside;
-}
-
-.hl.lean details[open] > summary:first-of-type {
-  list-style-type: disclosure-open;
-}
-
-.hl.lean details summary::before, .hl.lean details summary::after {
-  content: "" !important;
-  background: none;
-  display: none;
-}
-
-.hl.lean .tactic-state summary {
-  /* These need to be em, not rem, to scale with the font */
-  margin-left: -0.5em;
-}
-
-.hl.lean .tactic-state details {
-  /* These need to be em, not rem, to scale with the font */
-  padding-left: 0.5em;
-}
-
-.hl.lean .case-label {
-  display: block;
-  position: relative;
-}
-
-.hl.lean .case-label input[type="checkbox"] {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  height: 0;
-  width: 0;
-  z-index: -10;
-}
-
-.hl.lean .case-label:has(input[type="checkbox"])::before {
-  display: inline-block;
-  background-color: currentcolor;
-  content: ' ';
-  transition: ease 0.2s;
-  margin-right: 0.7em;
-  clip-path: polygon(100% 0, 0 0, 50% 100%);
-  width: 0.6em;
-  height: 0.6em;
-  vertical-align: middle;
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]:not(:checked))::before {
-  transform: rotate(-90deg);
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]) {
-
-}
-
-.hl.lean .case-label:has(input[type="checkbox"]:checked) {
-
-}
-
-
-.hl.lean .labeled-case > :not(:first-child) {
-  max-height: 0px;
-  display: block;
-  overflow: hidden;
-  transition: max-height 0.1s ease-in;
-  /* These need to be em, not rem, to scale with the font */
-  margin-left: 0.5em;
-  margin-top: 0.1em;
-}
-
-.hl.lean .labeled-case:has(.case-label input[type="checkbox"]:checked) > :not(:first-child) {
-  max-height: 100%;
-}
-
-
-.hl.lean .goal-name::before {
-  font-style: normal;
-  content: "case ";
-}
-
-.hl.lean .goal-name {
-  font-style: italic;
-  font-family: var(--verso-code-font-family);
-  color: inherit;
-}
-
-.hl.lean .hypotheses {
-  display: table;
-}
-
-.hl.lean .hypothesis {
-  display: table-row;
-}
-
-.hl.lean .hypothesis > * {
-  display: table-cell;
-}
-
-
-.hl.lean .hypotheses .colon {
-  text-align: center;
-  /* This needs to be em, not rem, to scale with the font */
-  min-width: 1em;
-}
-
-.hl.lean .hypotheses .name {
-  text-align: right;
-}
-
-.hl.lean .hypotheses .name,
-.hl.lean .hypotheses .type,
-.hl.lean .conclusion .type {
-  font-family: var(--verso-code-font-family);
-}
-
-.tippy-box {
-  /* Without these, mobile Safari will start making font sizes inconsistent when its text size adjustment feature is triggered.*/
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-/*
-Tippy's stylesheet paints each arrow's fill triangle with the arrow element's `color` (its
-placement-specific `::before` rules use `border-color: initial`, which is `currentcolor`),
-and its border extension paints the outline triangle with the box's border color. Setting
-`color` on the arrow therefore matches it to the tooltip background for every placement.
-*/
-.tippy-box[data-theme~='lean'] {
-  background-color: var(--verso-tooltip-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-color, black);
-  border: 1px solid var(--verso-tooltip-border-color, black);
-}
-.tippy-box[data-theme~='lean'] > .tippy-arrow {
-  color: var(--verso-tooltip-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::before {
-  border-width: 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::after {
-  bottom: -11px;
-  border-width: 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::before {
-  border-width: 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::after {
-  top: -11px;
-  border-width: 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::before {
-  border-width: 11px 0 11px 11px;
-}
-.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::after {
-  right: -11px;
-  border-width: 11px 0 11px 11px;
-}
-
-.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::before {
-  border-width: 11px 11px 11px 0;
-}
-.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::after {
-  left: -11px;
-  border-width: 11px 11px 11px 0;
-}
-
-
-
-.tippy-box[data-theme~='warning'] {
-  background-color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-warning-color, black);
-  border: 3px solid var(--verso-tooltip-warning-border-color, #ffd580);
-}
-.tippy-box[data-theme~='warning'] > .tippy-arrow {
-  color: var(--verso-tooltip-warning-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='error'] {
-  background-color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-error-color, black);
-  border: 3px solid var(--verso-tooltip-error-border-color, #ffb3b3);
-}
-.tippy-box[data-theme~='error'] > .tippy-arrow {
-  color: var(--verso-tooltip-error-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='info'] {
-  background-color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-  color: var(--verso-tooltip-info-color, black);
-  border: 3px solid var(--verso-tooltip-info-border-color, #4777ff);
-}
-.tippy-box[data-theme~='info'] > .tippy-arrow {
-  color: var(--verso-tooltip-info-bg-color, #e5e5e5);
-}
-
-.tippy-box[data-theme~='tactic'] {
-  background-color: var(--verso-tactic-state-bg-color, white);
-  color: var(--verso-tactic-state-color, black);
-  border: 1px solid var(--verso-tactic-state-border-color, #888888);
-}
-.tippy-box[data-theme~='tactic'] > .tippy-arrow {
-  color: var(--verso-tactic-state-bg-color, white);
-}
-
-.extra-doc-links {
-  list-style-type: none;
-  margin-left: 0;
-  padding: 0;
-}
-
-.extra-doc-links > li {
-  display: inline-block;
-}
-
-.extra-doc-links > li:not(:last-child)::after {
-  content: '|';
-  display: inline-block;
-  margin: 0 0.25em;
-}
-
-.verso-message .trace {
-  display: block;
-}
-
-.verso-message .trace > summary::marker {
-  color: var(--verso-text-color, black);
-}
-
-.verso-message .trace-children {
-  margin: 0;
-  padding: 0;
-}
-
-.verso-message .trace-children > li {
-  list-style-type: none;
-  margin-left: 1.5em;
-}
-
-.verso-message .trace-children > li:not(:has(.trace)) {
-  margin-left: 0;
-}
-
-.verso-message .trace-class {
-  color: color-mix(in srgb, currentColor 70%, transparent);
-  font-weight: bold;
-  margin: 0;
-  padding: 0;
-}
-
-.verso-message .text {
-  white-space: pre-wrap;
-}
-
-</style><style>
-table.tabular {
-  margin: auto;
-  border-spacing: 1rem;
-}
-table.tabular.left-align {
-  margin-right: auto;
-  margin-left: 0;
-}
-table.tabular.center-align {
-  margin: auto;
-}
-table.tabular.right-align {
-  margin-left auto;
-  margin-right: 0;
-}
-table.tabular td, table.tabular th {
-  text-align: left;
-  vertical-align: top;
-}
-table.tabular td > p:first-child, table.tabular th > p:first-child {
-  margin-top: 0;
-}
-table.tabular td > p:last-child, table.tabular th > p:first-child {
-  margin-bottom: 0;
-}
-</style><style>
-.grh-figure {
-  max-inline-size: min(100%, 30rem);
-  margin-block: 1.75rem;
-  margin-inline: auto;
-}
-.grh-figure > svg {
-  display: block;
-  box-sizing: border-box;
-  inline-size: 100%;
-  block-size: auto;
-  background: var(--bp-color-surface, #ffffff);
-  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
-  border-radius: var(--bp-radius-lg, 0.5rem);
-}
-#grh-figure-spine .grh-spine-link {
-  cursor: pointer;
-}
-#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
-  text-decoration: underline;
-}
-#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
-  stroke: #18263b;
-  stroke-width: 5;
-}
-.grh-figure > figcaption {
-  color: var(--bp-color-text-muted, #334155);
-  margin-block-start: .65rem;
-  line-height: 1.5;
-  font-size: .95em;
 }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
@@ -7096,6 +7301,140 @@ body {
   font-size: 0.85rem;
 }
 
+/* "Why not complete?": the requirements still open, the one to act on first at
+   the top, each with its reasons in the registry's codes and what it waits on. */
+.bp_explain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bp_explain_lead,
+.bp_explain_note,
+.bp_explain_cycle {
+  margin: 0;
+  color: var(--bp-color-text-muted);
+}
+
+.bp_explain_steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bp_explain_step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--bp-color-border-soft);
+  border-radius: var(--bp-radius-sm);
+}
+
+.bp_explain_first {
+  border-color: var(--bp-color-status-warning-border);
+  background: var(--bp-color-status-warning-surface);
+}
+
+.bp_explain_first_label {
+  color: var(--bp-color-status-warning-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bp_explain_step_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.9rem;
+}
+
+.bp_explain_where {
+  color: var(--bp-color-text-faint);
+  font-size: 0.8125rem;
+}
+
+.bp_explain_reasons,
+.bp_explain_waits ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--bp-color-text-muted);
+  font-size: 0.85rem;
+}
+
+.bp_explain_reasons code,
+.bp_explain_note code {
+  color: var(--bp-color-text-strong);
+  font-size: 0.8rem;
+}
+
+.bp_explain_waits {
+  font-size: 0.85rem;
+}
+
+/* What was recorded for a requirement: reviews and the axioms a proof relies on. */
+.bp_evidence_list {
+  flex-basis: 100%;
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--bp-color-text-muted);
+  font-size: 0.85rem;
+  list-style: "– ";
+}
+
+.bp_evidence code {
+  color: var(--bp-color-text-strong);
+  font-size: 0.8rem;
+}
+
+.bp_evidence_selected {
+  color: var(--bp-color-text-strong);
+}
+
+.bp_evidence_note {
+  display: block;
+  font-style: italic;
+}
+
+.bp_contract {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.bp_explain_waits > span {
+  color: var(--bp-color-text-muted);
+  font-weight: 600;
+}
+
+.bp_explain_group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bp_explain_group_label {
+  color: var(--bp-color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.bp_explain_of {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bp_explain_of_name {
+  font-weight: 600;
+  color: var(--bp-color-text-strong);
+}
+
 /* Views (realization-views.mjs). A card shows one realization language at a time;
    parts of other views are hidden. The heading's switcher names the view shown. */
 [data-bp-view-hidden],
@@ -7418,6 +7757,73 @@ body {
 .bp_view_bar_note {
   margin-left: auto;
   color: var(--bp-color-text-faint);
+}
+
+/* Narrow screens: a row of the card's views replaces the menu button, and the
+   page control's choices grow to touch size. */
+.bp_view_segments {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .bp_view_switcher_button {
+    display: none;
+  }
+
+  .bp_view_segments {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 0.4rem 0 0.3rem;
+    overflow: hidden;
+    border: 1px solid var(--bp-color-border);
+    border-radius: var(--bp-radius-md);
+  }
+
+  .bp_view_segments button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.05rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.3rem;
+    border: 0;
+    border-right: 1px solid var(--bp-color-border-soft);
+    background: var(--bp-color-surface);
+    color: var(--bp-color-text-strong);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .bp_view_segments button:last-child {
+    border-right: 0;
+  }
+
+  .bp_view_segment_status {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bp_view_segments button[aria-checked="true"] {
+    background: var(--bp-color-text-strong);
+    color: var(--bp-color-surface);
+  }
+
+  .bp_view_segments button[aria-checked="true"] .bp_view_segment_status {
+    color: var(--bp-color-surface);
+  }
+
+  .bp_view_bar_control button {
+    min-height: 2.75rem;
+  }
 }
 
 .bp_comparison {
@@ -9593,14 +9999,14 @@ For each target subspace, they give a translate under which its preimage has dim
 a certain fraction of the source dimension. That fraction depends on the subspace’s share of
 the target and the error.</p><figure id="grh-figure-spanning" class="grh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 472" width="640" height="472" role="img" aria-labelledby="grh-figure-spanning-title" aria-describedby="grh-figure-spanning-desc"><title id="grh-figure-spanning-title">Selected translates span most of the target</title><desc id="grh-figure-spanning-desc">The overlapping bars schematically represent normalized Poincaré images. Their number need not equal the number of selected translates. The second-moment estimate is used to select a finite set of translates. On the ramified source, the span of all their images has dimension n in a target of dimension d sub T. Its dimension is at least the product of d sub T and one minus four over b squared. The missing dimension is at most four times d sub T over b squared. At the chosen scale the span has at least half the target dimension. The drawn gap is enlarged for readability.</desc><g transform="scale(1,-1)">
 <g transform="matrix(1,0,0,1,320,-35)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Selected translates span most of the target</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Selected translates span most of the target</text>
 </g>
 <g transform="matrix(1,0,0,1,320,-140)">
 <path d="M-274 70 L274 70 A12 12 0 0 0 286 58 L286 -58 A12 12 0 0 0 274 -70 L-274 -70 A12 12 0 0 0 -286 -58 L-286 58 A12 12 0 0 0 -274 70 Z" fill="rgb(237,243,252)" fill-opacity="1"/>
 <path d="M-274 70 L274 70 A12 12 0 0 0 286 58 L286 -58 A12 12 0 0 0 274 -70 L-274 -70 A12 12 0 0 0 -286 -58 L-286 58 A12 12 0 0 0 -274 70 Z" fill="none" stroke="rgb(23,72,139)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
 <g transform="matrix(1,0,0,1,320,-94)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="26" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Poincaré images (schematic)</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="26" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Poincaré images (schematic)</text>
 </g>
 <g transform="matrix(1,0,0,1,216.5,-126.5)">
 <path d="M-137.5 7.5 L137.5 7.5 A7 7 0 0 0 144.5 0.5 L144.5 -0.5 A7 7 0 0 0 137.5 -7.5 L-137.5 -7.5 A7 7 0 0 0 -144.5 -0.5 L-144.5 0.5 A7 7 0 0 0 -137.5 7.5 Z" fill="rgb(232,244,241)" fill-opacity="1"/>
@@ -9617,7 +10023,7 @@ the target and the error.</p><figure id="grh-figure-spanning" class="grh-figure"
 <path d="M320 -214 L320 -238" fill="none" stroke="rgb(23,72,139)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 <path d="M320 -253 L312.5 -238 L327.5 -238 Z" fill="rgb(23,72,139)" fill-opacity="1"/>
 <g transform="matrix(1,0,0,1,320,-279)">
-<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="system-ui, sans-serif" font-weight="bold" font-size="28" fill="rgb(23,72,139)"><tspan>Target dimension d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan></text>
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="28" fill="rgb(23,72,139)"><tspan>Target dimension d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan></text>
 
 </g>
 <g transform="matrix(1,0,0,1,320,-338)">
@@ -9632,17 +10038,17 @@ the target and the error.</p><figure id="grh-figure-spanning" class="grh-figure"
 </g>
 <path d="M474 -308 L474 -368" fill="none" stroke="rgb(143,74,22)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 <g transform="matrix(1,0,0,1,254,-338)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="28" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Combined span</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Combined span</text>
 </g>
 <g transform="matrix(1,0,0,1,535,-338)">
-<text x="0" y="0" font-family="system-ui, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Gap</text>
+<text x="0" y="0" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Gap</text>
 </g>
 <g transform="matrix(1,0,0,1,320,-401)">
-<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="system-ui, sans-serif" font-weight="bold" font-size="28" fill="rgb(143,74,22)"><tspan>d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan> − n ≤ 4d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>/b²</tspan></text>
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="28" fill="rgb(143,74,22)"><tspan>d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan> − n ≤ 4d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>/b²</tspan></text>
 
 </g>
 <g transform="matrix(1,0,0,1,320,-443)">
-<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="system-ui, sans-serif" font-weight="bold" font-size="28" fill="rgb(24,38,59)"><tspan>In particular, n ≥ d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>/2</tspan></text>
+<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="28" fill="rgb(24,38,59)"><tspan>In particular, n ≥ d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>/2</tspan></text>
 
 </g>
 </g></svg><figcaption>The spreading estimate lets the greedy construction add translates that reduce the missing dimension for the full source. Restricting to the ramified source can cost additional dimensions. The bounds apply to the span of all selected images. The number of overlapping bands is schematic, and the gap is enlarged for readability.</figcaption></figure><div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="good_poincare_near_isometry" id="--informal-preview-good_poincare_near_isometry--statement" data-bp-owner="good_poincare_near_isometry"><div class="bp_heading bp_kind_theorem_heading theorem_thmheading"><div class="bp_heading_title_row bp_heading_title_row_statement"><span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="good_poincare_near_isometry">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">6.2.1</span></div><div class="bp_extras thm_header_extras bp_extras_with_group bp_extras_with_uses bp_extras_with_used_by bp_extras_with_code"><span class="bp_extra_slot bp_extra_slot_group"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Group · 12 blocks" data-bp-relation-title="Spanning (Theorem B)" data-bp-relation-label="second_moment"><button type="button" class="bp_relation_chip" title="Other entries in group Spanning (Theorem B)" aria-haspopup="dialog" aria-expanded="false">group</button><script type="application/json" class="bp-relation-entries">[["Theorem 4.3","enough_forms--statement","enough_forms","Short-forms-and-enough-forms/#--informal-preview-enough_forms--statement",[],true,["✓","proved"],false],["Definition 6.1.1","filling--statement","filling","Spanning-and-the-second-moment/#--informal-preview-filling--statement",[],false,["✓","proved"],false],["Definition 6.1.2","filling_data--statement","filling_data","Spanning-and-the-second-moment/#--informal-preview-filling_data--statement",[],false,["✓","proved"],false],["Theorem 6.1.3","poincare_amplitude_blocks--statement","poincare_amplitude_blocks","Spanning-and-the-second-moment/#--informal-preview-poincare_amplitude_blocks--statement",[],false,["✓","proved"],false],["Theorem 6.1.4","filling_second_moment--statement","filling_second_moment","Spanning-and-the-second-moment/#--informal-preview-filling_second_moment--statement",[],false,["✓","proved"],false],["Theorem 6.1.5","scaled_poincare_second_moment--statement","scaled_poincare_second_moment","Spanning-and-the-second-moment/#--informal-preview-scaled_poincare_second_moment--statement",[],false,["✓","proved"],false],["Theorem 6.1.6","spanning_target_dimension--statement","spanning_target_dimension","Spanning-and-the-second-moment/#--informal-preview-spanning_target_dimension--statement",[],false,["✓","proved"],false],["Lemma 6.1.7","target_weighted_second_moment--statement","target_weighted_second_moment","Spanning-and-the-second-moment/#--informal-preview-target_weighted_second_moment--statement",[],false,["✓","proved"],false],["Theorem 6.2.1","good_poincare_near_isometry--statement","good_poincare_near_isometry","Spanning-and-the-second-moment/#--informal-preview-good_poincare_near_isometry--statement",[],false,["✓","proved"],true],["Theorem 6.2.2","good_poincare_spread--statement","good_poincare_spread","Spanning-and-the-second-moment/#--informal-preview-good_poincare_spread--statement",[],false,["✓","proved"],false],["Lemma 6.2.3","spanning_target_positive--statement","spanning_target_positive","Spanning-and-the-second-moment/#--informal-preview-spanning_target_positive--statement",[],false,["✓","proved"],false],["Theorem 6.2.4","few_normalized_translates--statement","few_normalized_translates","Spanning-and-the-second-moment/#--informal-preview-few_normalized_translates--statement",[],false,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_uses"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Statement uses · 2" data-bp-relation-title="Theorem 6.2.1" data-bp-relation-label="good_poincare_near_isometry" data-bp-relation-href="Spanning-and-the-second-moment/#--informal-preview-good_poincare_near_isometry--statement"><button type="button" class="bp_relation_chip" title="Statement dependencies used by good_poincare_near_isometry" aria-haspopup="dialog" aria-expanded="false">uses 2</button><script type="application/json" class="bp-relation-entries">[["Definition 6.1.2","filling_data--statement","filling_data","Spanning-and-the-second-moment/#--informal-preview-filling_data--statement",[],true,["✓","proved"],false],["Definition 9.2","admissible_data--statement","admissible_data","Admissible-data-and-the-target-lattice/#--informal-preview-admissible_data--statement",[],false,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_used_by"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Used by · 2" data-bp-relation-title="Theorem 6.2.1" data-bp-relation-label="good_poincare_near_isometry" data-bp-relation-href="Spanning-and-the-second-moment/#--informal-preview-good_poincare_near_isometry--statement"><button type="button" class="bp_relation_chip" title="Reverse dependencies for good_poincare_near_isometry" aria-haspopup="dialog" aria-expanded="false">used by 2</button><script type="application/json" class="bp-relation-entries">[["Theorem 6.2.2","good_poincare_spread--statement","good_poincare_spread","Spanning-and-the-second-moment/#--informal-preview-good_poincare_spread--statement",["p"],true,["✓","proved"],false],["Lemma 6.2.3","spanning_target_positive--statement","spanning_target_positive","Spanning-and-the-second-moment/#--informal-preview-spanning_target_positive--statement",["p"],false,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root" data-bp-template-preview-root="true" data-bp-template-preview-panel-class="bp_code_summary_preview_panel" data-bp-template-preview-template-selector="template.bp_code_summary_preview_tpl[data-bp-preview-id]" data-bp-template-preview-trigger-selector=".bp_code_summary_preview_wrap_active[data-bp-preview-id]" data-bp-template-preview-key-attr="data-bp-preview-id" data-bp-template-preview-title-attr="data-bp-preview-title" data-bp-template-preview-trigger-bound-attr="data-bp-bound" data-bp-template-preview-mode="hover" data-bp-template-preview-placement="anchored" data-bp-template-preview-close-label="Close Lean code preview" data-bp-template-preview-eyebrow="Lean code"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="Theorem 6.2.1" tabindex="0" role="button" aria-label="This block's Lean code checks, and so does everything it relies on. Native statement: passed. Native body: passed. Native Lean requirements: complete. Selected Lean prerequisites complete." data-bp-preview-header-label="good_poincare_near_isometry"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="This block's Lean code checks, and so does everything it relies on. Native statement: passed. Native body: passed. Native Lean requirements: complete. Selected Lean prerequisites complete."><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content"><ul class="bp_code_decl_list"><li class="bp_code_decl_item"><span class="bp_code_decl_mark bp_code_link_status_proved" aria-hidden="true"><span class="bp_code_status_symbol">✓</span></span><span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002ENew-002EData-002EisNearIsometry-005Fe-2080-005Fcomp-005FscaledPoincare" data-bp-preview-title="New.Data.isNearIsometry_e₀_comp_scaledPoincare" data-bp-preview-key="Informal.LeanCodePreview.New.Data.isNearIsometry_e₀_comp_scaledPoincare" data-bp-preview-eyebrow="Lean declaration"><a href="Spanning-and-the-second-moment/#--informal-external-decl-904-New___Data___isNearIsometry_e____comp_scaledPoincare"><code>New.Data.isNearIsometry_e₀_comp_scaledPoincare</code></a></span></span><span class="bp_code_decl_kind">theorem</span><span class="bp_code_decl_status bp_code_decl_status_ok">complete</span></li></ul><p class="bp_code_summary_status">This block's Lean code checks, and so does everything it relies on.</p></div></template></span></span></div></div><div class="bp_content bp_kind_theorem_content theorem_thmcontent"><p><strong>Good forms.</strong> The composite <code>e₀ P</code> of the scaled Poincaré map <code>P = D.scaledPoincare</code> with the
@@ -9671,7 +10077,7 @@ identity is at most <code class="bp_math inline">b^{-8}/2</code>. The
 <span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses-poincare-005Famplitude-005Fblocks----statement" data-bp-preview-title="Theorem 6.1.3" data-bp-preview-key="poincare_amplitude_blocks--statement" data-bp-preview-header-label="poincare_amplitude_blocks" data-bp-preview-header-href="Spanning-and-the-second-moment/#--informal-preview-poincare_amplitude_blocks--statement" data-bp-preview-eyebrow="Reference" data-bp-preview-status-symbol="✓" data-bp-preview-status-class="proved"><a href="Spanning-and-the-second-moment/#--informal-preview-poincare_amplitude_blocks--statement" title="poincare_amplitude_blocks">translated amplitude estimates</a></span></span> give
 <code class="bp_math inline">\|(1-e_0)L\|_{\mathrm{HS}}^2\le 4b^{-4}D_X</code>. The identity estimate gives a mean-square lower
 bound for <code class="bp_math inline">L</code> with error <code class="bp_math inline">b^{-4}D_X</code>. Subtracting the squared norm lost under orthogonal
-projection gives the claimed error <code class="bp_math inline">5b^{-4}D_X</code>.</p></div></div><div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="good_poincare_spread" id="--informal-preview-good_poincare_spread--statement" data-bp-owner="good_poincare_spread"><div class="bp_heading bp_kind_theorem_heading theorem_thmheading"><div class="bp_heading_title_row bp_heading_title_row_statement"><span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="good_poincare_spread">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">6.2.2</span></div><div class="bp_extras thm_header_extras bp_extras_with_group bp_extras_with_uses bp_extras_with_used_by bp_extras_with_code"><span class="bp_extra_slot bp_extra_slot_group"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Group · 12 blocks" data-bp-relation-title="Spanning (Theorem B)" data-bp-relation-label="second_moment"><button type="button" class="bp_relation_chip" title="Other entries in group Spanning (Theorem B)" aria-haspopup="dialog" aria-expanded="false">group</button><script type="application/json" class="bp-relation-entries">[["Theorem 4.3","enough_forms--statement","enough_forms","Short-forms-and-enough-forms/#--informal-preview-enough_forms--statement",[],true,["✓","proved"],false],["Definition 6.1.1","filling--statement","filling","Spanning-and-the-second-moment/#--informal-preview-filling--statement",[],false,["✓","proved"],false],["Definition 6.1.2","filling_data--statement","filling_data","Spanning-and-the-second-moment/#--informal-preview-filling_data--statement",[],false,["✓","proved"],false],["Theorem 6.1.3","poincare_amplitude_blocks--statement","poincare_amplitude_blocks","Spanning-and-the-second-moment/#--informal-preview-poincare_amplitude_blocks--statement",[],false,["✓","proved"],false],["Theorem 6.1.4","filling_second_moment--statement","filling_second_moment","Spanning-and-the-second-moment/#--informal-preview-filling_second_moment--statement",[],false,["✓","proved"],false],["Theorem 6.1.5","scaled_poincare_second_moment--statement","scaled_poincare_second_moment","Spanning-and-the-second-moment/#--informal-preview-scaled_poincare_second_moment--statement",[],false,["✓","proved"],false],["Theorem 6.1.6","spanning_target_dimension--statement","spanning_target_dimension","Spanning-and-the-second-moment/#--informal-preview-spanning_target_dimension--statement",[],false,["✓","proved"],false],["Lemma 6.1.7","target_weighted_second_moment--statement","target_weighted_second_moment","Spanning-and-the-second-moment/#--informal-preview-target_weighted_second_moment--statement",[],false,["✓","proved"],false],["Theorem 6.2.1","good_poincare_near_isometry--statement","good_poincare_near_isometry","Spanning-and-the-second-moment/#--informal-preview-good_poincare_near_isometry--statement",[],false,["✓","proved"],false],["Theorem 6.2.2","good_poincare_spread--statement","good_poincare_spread","Spanning-and-the-second-moment/#--informal-preview-good_poincare_spread--statement",[],false,["✓","proved"],true],["Lemma 6.2.3","spanning_target_positive--statement","spanning_target_positive","Spanning-and-the-second-moment/#--informal-preview-spanning_target_positive--statement",[],false,["✓","proved"],false],["Theorem 6.2.4","few_normalized_translates--statement","few_normalized_translates","Spanning-and-the-second-moment/#--informal-preview-few_normalized_translates--statement",[],false,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_uses"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Statement uses · 1" data-bp-relation-title="Theorem 6.2.2" data-bp-relation-label="good_poincare_spread" data-bp-relation-href="Spanning-and-the-second-moment/#--informal-preview-good_poincare_spread--statement"><button type="button" class="bp_relation_chip" title="Statement dependencies used by good_poincare_spread" aria-haspopup="dialog" aria-expanded="false">uses 1</button><script type="application/json" class="bp-relation-entries">[["Definition 9.2","admissible_data--statement","admissible_data","Admissible-data-and-the-target-lattice/#--informal-preview-admissible_data--statement",[],true,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_used_by"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Used by · 1" data-bp-relation-title="Theorem 6.2.2" data-bp-relation-label="good_poincare_spread" data-bp-relation-href="Spanning-and-the-second-moment/#--informal-preview-good_poincare_spread--statement"><button type="button" class="bp_relation_chip" title="Reverse dependencies for good_poincare_spread" aria-haspopup="dialog" aria-expanded="false">used by 1</button><script type="application/json" class="bp-relation-entries">[["Theorem 6.2.4","few_normalized_translates--statement","few_normalized_translates","Spanning-and-the-second-moment/#--informal-preview-few_normalized_translates--statement",["p"],true,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root" data-bp-template-preview-root="true" data-bp-template-preview-panel-class="bp_code_summary_preview_panel" data-bp-template-preview-template-selector="template.bp_code_summary_preview_tpl[data-bp-preview-id]" data-bp-template-preview-trigger-selector=".bp_code_summary_preview_wrap_active[data-bp-preview-id]" data-bp-template-preview-key-attr="data-bp-preview-id" data-bp-template-preview-title-attr="data-bp-preview-title" data-bp-template-preview-trigger-bound-attr="data-bp-bound" data-bp-template-preview-mode="hover" data-bp-template-preview-placement="anchored" data-bp-template-preview-close-label="Close Lean code preview" data-bp-template-preview-eyebrow="Lean code"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="Theorem 6.2.2" tabindex="0" role="button" aria-label="This block's Lean code checks, and so does everything it relies on. Native statement: passed. Native body: passed. Native Lean requirements: complete. Selected Lean prerequisites complete." data-bp-preview-header-label="good_poincare_spread"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="This block's Lean code checks, and so does everything it relies on. Native statement: passed. Native body: passed. Native Lean requirements: complete. Selected Lean prerequisites complete."><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content"><ul class="bp_code_decl_list"><li class="bp_code_decl_item"><span class="bp_code_decl_mark bp_code_link_status_proved" aria-hidden="true"><span class="bp_code_status_symbol">✓</span></span><span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002ENew-002EData-002EisSpread-005FgoodPoincare" data-bp-preview-title="New.Data.isSpread_goodPoincare" data-bp-preview-key="Informal.LeanCodePreview.New.Data.isSpread_goodPoincare" data-bp-preview-eyebrow="Lean declaration"><a href="Spanning-and-the-second-moment/#--informal-external-decl-916-New___Data___isSpread_goodPoincare"><code>New.Data.isSpread_goodPoincare</code></a></span></span><span class="bp_code_decl_kind">theorem</span><span class="bp_code_decl_status bp_code_decl_status_ok">complete</span></li></ul><p class="bp_code_summary_status">This block's Lean code checks, and so does everything it relies on.</p></div></template></span></span></div></div><div class="bp_content bp_kind_theorem_content theorem_thmcontent"><p><strong>One translate.</strong> For <code>s</code> in the finite group <code>Ḡ = D.chosenGL</code>, the map <code>D.goodPoincare s</code> is
+projection gives the claimed error <code class="bp_math inline">5b^{-4}D_X</code>.</p></div></div><div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="good_poincare_spread" id="--informal-preview-good_poincare_spread--statement" data-bp-owner="good_poincare_spread"><div class="bp_heading bp_kind_theorem_heading theorem_thmheading"><div class="bp_heading_title_row bp_heading_title_row_statement"><span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="good_poincare_spread">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">6.2.2</span></div><div class="bp_extras thm_header_extras bp_extras_with_group bp_extras_with_uses bp_extras_with_used_by bp_extras_with_code"><span class="bp_extra_slot bp_extra_slot_group"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Group · 12 blocks" data-bp-relation-title="Spanning (Theorem B)" data-bp-relation-label="second_moment"><button type="button" class="bp_relation_chip" title="Other entries in group Spanning (Theorem B)" aria-haspopup="dialog" aria-expanded="false">group</button><script type="application/json" class="bp-relation-entries">[["Theorem 4.3","enough_forms--statement","enough_forms","Short-forms-and-enough-forms/#--informal-preview-enough_forms--statement",[],true,["✓","proved"],false],["Definition 6.1.1","filling--statement","filling","Spanning-and-the-second-moment/#--informal-preview-filling--statement",[],false,["✓","proved"],false],["Definition 6.1.2","filling_data--statement","filling_data","Spanning-and-the-second-moment/#--informal-preview-filling_data--statement",[],false,["✓","proved"],false],["Theorem 6.1.3","poincare_amplitude_blocks--statement","poincare_amplitude_blocks","Spanning-and-the-second-moment/#--informal-preview-poincare_amplitude_blocks--statement",[],false,["✓","proved"],false],["Theorem 6.1.4","filling_second_moment--statement","filling_second_moment","Spanning-and-the-second-moment/#--informal-preview-filling_second_moment--statement",[],false,["✓","proved"],false],["Theorem 6.1.5","scaled_poincare_second_moment--statement","scaled_poincare_second_moment","Spanning-and-the-second-moment/#--informal-preview-scaled_poincare_second_moment--statement",[],false,["✓","proved"],false],["Theorem 6.1.6","spanning_target_dimension--statement","spanning_target_dimension","Spanning-and-the-second-moment/#--informal-preview-spanning_target_dimension--statement",[],false,["✓","proved"],false],["Lemma 6.1.7","target_weighted_second_moment--statement","target_weighted_second_moment","Spanning-and-the-second-moment/#--informal-preview-target_weighted_second_moment--statement",[],false,["✓","proved"],false],["Theorem 6.2.1","good_poincare_near_isometry--statement","good_poincare_near_isometry","Spanning-and-the-second-moment/#--informal-preview-good_poincare_near_isometry--statement",[],false,["✓","proved"],false],["Theorem 6.2.2","good_poincare_spread--statement","good_poincare_spread","Spanning-and-the-second-moment/#--informal-preview-good_poincare_spread--statement",[],false,["✓","proved"],true],["Lemma 6.2.3","spanning_target_positive--statement","spanning_target_positive","Spanning-and-the-second-moment/#--informal-preview-spanning_target_positive--statement",[],false,["✓","proved"],false],["Theorem 6.2.4","few_normalized_translates--statement","few_normalized_translates","Spanning-and-the-second-moment/#--informal-preview-few_normalized_translates--statement",[],false,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_uses"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Statement uses · 1" data-bp-relation-title="Theorem 6.2.2" data-bp-relation-label="good_poincare_spread" data-bp-relation-href="Spanning-and-the-second-moment/#--informal-preview-good_poincare_spread--statement"><button type="button" class="bp_relation_chip" title="Statement dependencies used by good_poincare_spread" aria-haspopup="dialog" aria-expanded="false">uses 1</button><script type="application/json" class="bp-relation-entries">[["Definition 9.2","admissible_data--statement","admissible_data","Admissible-data-and-the-target-lattice/#--informal-preview-admissible_data--statement",[],true,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_used_by"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Used by · 1" data-bp-relation-title="Theorem 6.2.2" data-bp-relation-label="good_poincare_spread" data-bp-relation-href="Spanning-and-the-second-moment/#--informal-preview-good_poincare_spread--statement"><button type="button" class="bp_relation_chip" title="Reverse dependencies for good_poincare_spread" aria-haspopup="dialog" aria-expanded="false">used by 1</button><script type="application/json" class="bp-relation-entries">[["Theorem 6.2.4","few_normalized_translates--statement","few_normalized_translates","Spanning-and-the-second-moment/#--informal-preview-few_normalized_translates--statement",["p"],true,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root" data-bp-template-preview-root="true" data-bp-template-preview-panel-class="bp_code_summary_preview_panel" data-bp-template-preview-template-selector="template.bp_code_summary_preview_tpl[data-bp-preview-id]" data-bp-template-preview-trigger-selector=".bp_code_summary_preview_wrap_active[data-bp-preview-id]" data-bp-template-preview-key-attr="data-bp-preview-id" data-bp-template-preview-title-attr="data-bp-preview-title" data-bp-template-preview-trigger-bound-attr="data-bp-bound" data-bp-template-preview-mode="hover" data-bp-template-preview-placement="anchored" data-bp-template-preview-close-label="Close Lean code preview" data-bp-template-preview-eyebrow="Lean code"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="Theorem 6.2.2" tabindex="0" role="button" aria-label="This block's Lean code checks, and so does everything it relies on. Native statement: passed. Native body: passed. Native Lean requirements: complete. Selected Lean prerequisites complete." data-bp-preview-header-label="good_poincare_spread"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="This block's Lean code checks, and so does everything it relies on. Native statement: passed. Native body: passed. Native Lean requirements: complete. Selected Lean prerequisites complete."><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content"><ul class="bp_code_decl_list"><li class="bp_code_decl_item"><span class="bp_code_decl_mark bp_code_link_status_proved" aria-hidden="true"><span class="bp_code_status_symbol">✓</span></span><span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002ENew-002EData-002EisSpread-005FgoodPoincare" data-bp-preview-title="New.Data.isSpread_goodPoincare" data-bp-preview-key="Informal.LeanCodePreview.New.Data.isSpread_goodPoincare" data-bp-preview-eyebrow="Lean declaration"><a href="Spanning-and-the-second-moment/#--informal-external-decl-916-New___Data___isSpread_goodPoincare"><code>New.Data.isSpread_goodPoincare</code></a></span></span><span class="bp_code_decl_kind">theorem</span><span class="bp_code_decl_status bp_code_decl_status_ok">complete</span></li></ul><p class="bp_code_summary_status">This block's Lean code checks, and so does everything it relies on.</p></div></template></span><span class="bp_view_switcher" data-bp-view-switcher="good_poincare_spread" data-bp-view-default="lean" data-bp-view-default-name="Lean"><span class="bp_view_mark bp_realization_status_unassessed" data-bp-view-mark="markdown" title="Viewing the Markdown realization: not assessed" hidden><span class="bp_view_mark_symbol" aria-hidden="true">?</span><span class="bp_view_mark_name">Markdown</span></span><span class="bp_view_mark bp_realization_status_unassessed" data-bp-view-mark="reader" title="Viewing the Reader realization: not assessed" hidden><span class="bp_view_mark_symbol" aria-hidden="true">?</span><span class="bp_view_mark_name">Reader</span></span><button type="button" class="bp_view_switcher_button" aria-haspopup="menu" aria-expanded="false" title="View this card as another realization (2 more)" aria-label="Switch realization: 2 more"><span class="bp_view_switcher_count">+2</span><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"></path></svg></button><template data-bp-view-menu><div class="bp_view_menu"><div role="menu" aria-label="View good_poincare_spread as"><button type="button" role="menuitemradio" aria-checked="false" class="bp_view_choice" data-bp-view-choice="lean" data-bp-view-name="Lean" data-bp-view-symbol="✓" data-bp-view-status="complete" data-bp-view-status-text="complete"><span class="bp_view_choice_check" aria-hidden="true"></span><span class="bp_view_choice_name">Lean</span><span class="bp_view_choice_source"><code>New.Data.isSpread_goodPoincare</code></span><span class="bp_realization_status bp_realization_status_complete">✓ complete</span></button><button type="button" role="menuitemradio" aria-checked="false" class="bp_view_choice" data-bp-view-choice="markdown" data-bp-view-name="Markdown" data-bp-view-symbol="?" data-bp-view-status="unassessed" data-bp-view-status-text="not assessed" data-bp-view-informal><span class="bp_view_choice_check" aria-hidden="true"></span><span class="bp_view_choice_name">Markdown</span><span class="bp_view_choice_source"></span><span class="bp_realization_status bp_realization_status_unassessed">? not assessed</span></button><button type="button" role="menuitemradio" aria-checked="false" class="bp_view_choice" data-bp-view-choice="reader" data-bp-view-name="Reader" data-bp-view-symbol="?" data-bp-view-status="unassessed" data-bp-view-status-text="not assessed"><span class="bp_view_choice_check" aria-hidden="true"></span><span class="bp_view_choice_name">Reader</span><span class="bp_view_choice_source">good_poincare_spread.txt</span><span class="bp_realization_status bp_realization_status_unassessed">? not assessed</span></button></div><div class="bp_view_menu_footer"><label class="bp_view_everywhere"><input type="checkbox" data-bp-view-everywhere/> Use this view on every card</label><span class="bp_view_menu_note">The document's default view is Lean.</span></div></div></template></span></span></div></div><div class="bp_content bp_kind_theorem_content theorem_thmcontent"><p><strong>One translate.</strong> For <code>s</code> in the finite group <code>Ḡ = D.chosenGL</code>, the map <code>D.goodPoincare s</code> is
 <code>#Ḡ · e₀ s Π</code>: the unscaled Poincaré map <code>Π = D.poincare</code> from the source forms <code>D.SourceForm</code> to
 the forms on <code>Y₀</code>, then the translation by <code>s</code>, then the projector <code>e₀ = D.e₀</code> onto the target
 forms. These maps spread (<code>TauCeti.IsSpread</code>): for every space <code>F</code> of target forms, with share <code>α</code>
@@ -9687,7 +10093,7 @@ the forms on <code>Y₀</code>, then the translation by <code>s</code>, then the
 forms. These maps spread (<code>TauCeti.IsSpread</code>): for every space <code>F</code> of target forms, with share <code>α</code>
 of the dimension of the target, the preimage of <code>F</code> under one of them has dimension at most
 <code>(1 + α + 3 ε₀) / 2 · D_X</code>, where <code>ε₀ = b⁻² / 8</code>. Here <code>b = D.b</code> is the weight at the places
-<code>D.bPlaces</code>, and <code>D_X</code> is the dimension of <code>D.SourceForm</code>.</p></div></div></div></div></li></ul></details></div><div class="bp_wrapper bp_kind_proof_wrapper proof_thmwrapper proof_wrapper bp_kind_proof bp_style_proof" title="good_poincare_spread" id="--informal-preview-good_poincare_spread--proof" data-bp-owner="good_poincare_spread"><div class="bp_heading bp_kind_proof_heading proof_heading"><div class="bp_heading_title_row"><span class="bp_caption bp_kind_proof_caption proof_caption" title="good_poincare_spread">Proof<span class="bp_proof_of"> of Theorem 6.2.2</span>.</span></div><div class="bp_extras thm_header_extras bp_extras_with_uses"><span class="bp_extra_slot bp_extra_slot_uses"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Proof uses · 3" data-bp-relation-title="Theorem 6.2.2" data-bp-relation-label="good_poincare_spread" data-bp-relation-href="Spanning-and-the-second-moment/#--informal-preview-good_poincare_spread--statement"><button type="button" class="bp_relation_chip" title="Proof dependencies used by good_poincare_spread" aria-haspopup="dialog" aria-expanded="false">uses 3</button><script type="application/json" class="bp-relation-entries">[["Definition 6.1.2","filling_data--statement","filling_data","Spanning-and-the-second-moment/#--informal-preview-filling_data--statement",[],true,["✓","proved"],false],["Lemma 6.1.7","target_weighted_second_moment--statement","target_weighted_second_moment","Spanning-and-the-second-moment/#--informal-preview-target_weighted_second_moment--statement",[],false,["✓","proved"],false],["Theorem 6.2.1","good_poincare_near_isometry--statement","good_poincare_near_isometry","Spanning-and-the-second-moment/#--informal-preview-good_poincare_near_isometry--statement",[],false,["✓","proved"],false]]</script></div></span></div></div><div class="bp_content bp_kind_proof_content proof_content"><p>Centrality makes <code class="bp_math inline">e_0</code> commute with the unitary action. The size of <code class="bp_math inline">b</code> lets us use the common
+<code>D.bPlaces</code>, and <code>D_X</code> is the dimension of <code>D.SourceForm</code>.</p></div></div></div></div></li></ul></details></div><div class="bp_wrapper bp_realizations_wrapper" data-bp-owner="good_poincare_spread"><section class="bp_realizations" aria-label="Realizations"><span class="bp_realizations_eyebrow">Realizations</span><table class="bp_realizations_table"><thead><tr><th scope="col"><span class="bp_visually_hidden">Language</span></th><th scope="col"><span class="bp_visually_hidden">Source</span></th><th scope="col">Statement</th><th scope="col">Proof</th></tr></thead><tbody><tr><th scope="row">Lean</th><td class="bp_realization_source"><code>New.Data.isSpread_goodPoincare</code></td><td><button type="button" class="bp_realization_open" aria-haspopup="dialog" aria-expanded="false" data-bp-popup="realization" data-bp-popup-address="good_poincare_spread/lean.statement" data-bp-popup-eyebrow="Realization · Lean" data-bp-popup-title="Lean statement" title="Open Lean statement"><span class="bp_realization_status bp_realization_status_complete">✓ checked</span></button><template data-bp-popup-template><div class="bp_realization_detail"><section class="bp_realization_detail_part"><span class="bp_comparison_label">Content</span><div class="bp_comparison_side"><div class="bp_comparison_side_body"><p class="bp_comparison_note"><code>New.Data.isSpread_goodPoincare</code></p></div></div></section><section class="bp_realization_detail_part"><span class="bp_comparison_label">Requirements</span><ul class="bp_realization_requirements"><li class="bp_realization_requirement"><span class="bp_realization_requirement_text">Lean checks the statement of <code>New.Data.isSpread_goodPoincare</code></span><span class="bp_realization_status bp_realization_status_complete">✓ met</span></li></ul></section><section class="bp_realization_detail_part"><span class="bp_comparison_label">Links</span><ul class="bp_realization_popup_links"><li><button type="button" class="bp_realization_compare" data-bp-popup-opens="compare good_poincare_spread/good_poincare_spread.readerCorrespondence">Reader statement → Lean statement, Markdown statement</button><span class="bp_realization_status bp_realization_status_complete">✓ reviewed</span></li></ul></section></div></template></td><td><button type="button" class="bp_realization_open" aria-haspopup="dialog" aria-expanded="false" data-bp-popup="realization" data-bp-popup-address="good_poincare_spread/lean.proof" data-bp-popup-eyebrow="Realization · Lean" data-bp-popup-title="Lean proof" title="Open Lean proof"><span class="bp_realization_status bp_realization_status_complete">✓ complete</span></button><template data-bp-popup-template><div class="bp_realization_detail"><section class="bp_realization_detail_part"><span class="bp_comparison_label">Content</span><div class="bp_comparison_side"><div class="bp_comparison_side_body"><p class="bp_comparison_note"><code>New.Data.isSpread_goodPoincare</code></p></div></div></section><section class="bp_realization_detail_part"><span class="bp_comparison_label">Requirements</span><ul class="bp_realization_requirements"><li class="bp_realization_requirement"><span class="bp_realization_requirement_text">Lean checks that <code>New.Data.isSpread_goodPoincare</code> is complete</span><span class="bp_realization_status bp_realization_status_complete">✓ met</span><ul class="bp_evidence_list"><li class="bp_evidence bp_evidence_axioms">Relies on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></li></ul></li></ul></section><section class="bp_realization_detail_part"><span class="bp_comparison_label">Links</span><p class="bp_comparison_note">No links touch this realization.</p></section></div></template></td></tr><tr><th scope="row">Markdown</th><td class="bp_realization_source"></td><td><button type="button" class="bp_realization_open" aria-haspopup="dialog" aria-expanded="false" data-bp-popup="realization" data-bp-popup-address="good_poincare_spread/markdown.statement" data-bp-popup-eyebrow="Realization · Markdown" data-bp-popup-title="Markdown statement" title="Open Markdown statement"><span class="bp_realization_status bp_realization_status_unassessed">not assessed</span></button><template data-bp-popup-template><div class="bp_realization_detail"><section class="bp_realization_detail_part"><span class="bp_comparison_label">Content</span><div class="bp_comparison_side"><div class="bp_comparison_side_body"><figure class="bp_comparison_document"><figcaption></figcaption><pre data-bp-document-node="good_poincare_spread" data-bp-document-slug="markdown.statement" data-bp-document-index="0"></pre></figure></div></div></section><section class="bp_explain" aria-label="Why not complete?"><span class="bp_comparison_label">Why not complete?</span><p class="bp_explain_note"><code>no-requirements</code> Nothing checks this yet, so it is not assessed.</p></section><section class="bp_realization_detail_part"><span class="bp_comparison_label">Links</span><ul class="bp_realization_popup_links"><li><button type="button" class="bp_realization_compare" data-bp-popup-opens="compare good_poincare_spread/good_poincare_spread.readerCorrespondence">Reader statement → Lean statement, Markdown statement</button><span class="bp_realization_status bp_realization_status_complete">✓ reviewed</span></li></ul></section></div></template></td><td><span class="bp_realization_status bp_realization_status_none">—</span></td></tr><tr><th scope="row">Reader</th><td class="bp_realization_source">good_poincare_spread.txt</td><td><button type="button" class="bp_realization_open" aria-haspopup="dialog" aria-expanded="false" data-bp-popup="realization" data-bp-popup-address="good_poincare_spread/reader.statement" data-bp-popup-eyebrow="Realization · Reader" data-bp-popup-title="Reader statement" title="Open Reader statement"><span class="bp_realization_status bp_realization_status_unassessed">not assessed</span></button><template data-bp-popup-template><div class="bp_realization_detail"><section class="bp_realization_detail_part"><span class="bp_comparison_label">Content</span><div class="bp_comparison_side"><div class="bp_comparison_side_body"><figure class="bp_comparison_document"><figcaption>good_poincare_spread.txt</figcaption><pre data-bp-document-node="good_poincare_spread" data-bp-document-slug="reader.statement" data-bp-document-index="0"></pre></figure></div></div></section><section class="bp_explain" aria-label="Why not complete?"><span class="bp_comparison_label">Why not complete?</span><p class="bp_explain_note"><code>no-requirements</code> Nothing checks this yet, so it is not assessed.</p></section><section class="bp_realization_detail_part"><span class="bp_comparison_label">Links</span><ul class="bp_realization_popup_links"><li><button type="button" class="bp_realization_compare" data-bp-popup-opens="compare good_poincare_spread/good_poincare_spread.readerCorrespondence">Reader statement → Lean statement, Markdown statement</button><span class="bp_realization_status bp_realization_status_complete">✓ reviewed</span></li></ul></section></div></template></td><td><span class="bp_realization_status bp_realization_status_none">—</span></td></tr></tbody></table><ul class="bp_realization_links" aria-label="Links between realizations"><li class="bp_realization_link"><button type="button" class="bp_realization_link_ends bp_realization_compare" aria-haspopup="dialog" aria-expanded="false" data-bp-popup="compare" data-bp-popup-address="good_poincare_spread/good_poincare_spread.readerCorrespondence" data-bp-popup-eyebrow="Compare · Correspondence" data-bp-popup-title="Reader statement → Lean statement, Markdown statement" title="Compare these realizations">Reader statement → Lean statement, Markdown statement</button><template data-bp-popup-template><div class="bp_comparison"><div class="bp_comparison_claims"><section class="bp_comparison_claim"><p class="bp_comparison_claim_text">The reader statement faithfully restates the Lean statement (signature, with named propositions unfolded). The adopted Markdown docstring is included as context.</p><p class="bp_comparison_review"><span class="bp_realization_status bp_realization_status_complete">✓ reviewed by Astra</span></p><div class="bp_contract"><span class="bp_explain_group_label">Requires</span><ul class="bp_realization_requirements"><li class="bp_realization_requirement"><span class="bp_realization_requirement_text">Mathematical correspondence review by Astra</span><span class="bp_realization_status bp_realization_status_complete">✓ met</span><ul class="bp_evidence_list"><li class="bp_evidence bp_evidence_review bp_evidence_selected">Astra approves<span class="bp_evidence_marks"> · selected</span><q class="bp_evidence_note">Unfolded the spreading condition and checked the full source, the translate of the scaled good projection, and the exact preimage bound with error 3/(16b²).</q></li></ul></li></ul></div></section></div><div class="bp_comparison_sides"><section class="bp_comparison_side"><div class="bp_comparison_side_header"><span class="bp_comparison_side_name">Reader statement</span><span class="bp_realization_status bp_realization_status_unassessed">not assessed</span></div><div class="bp_comparison_side_body"><figure class="bp_comparison_document"><figcaption>good_poincare_spread.txt</figcaption><pre data-bp-document-node="good_poincare_spread" data-bp-document-slug="reader.statement" data-bp-document-index="0"></pre></figure></div></section><section class="bp_comparison_side"><div class="bp_comparison_side_header"><span class="bp_comparison_side_name">Lean statement</span><span class="bp_realization_status bp_realization_status_complete">✓ checked</span></div><div class="bp_comparison_side_body"><p class="bp_comparison_note"><code>New.Data.isSpread_goodPoincare</code></p></div></section><section class="bp_comparison_side"><div class="bp_comparison_side_header"><span class="bp_comparison_side_name">Markdown statement</span><span class="bp_realization_status bp_realization_status_unassessed">not assessed</span></div><div class="bp_comparison_side_body"><figure class="bp_comparison_document"><figcaption></figcaption><pre data-bp-document-node="good_poincare_spread" data-bp-document-slug="markdown.statement" data-bp-document-index="0"></pre></figure></div></section></div></div></template><span class="bp_realization_status bp_realization_status_complete">✓ reviewed</span><span class="bp_realization_claim">The reader statement faithfully restates the Lean statement (signature, with named propositions unfolded). The adopted Markdown docstring is included as context.</span></li></ul></section></div><div class="bp_wrapper bp_realization_view_wrapper" data-bp-owner="good_poincare_spread" data-bp-view-panel="markdown" hidden><section class="bp_realization_view" aria-label="Markdown realization"><div class="bp_realization_view_head"><span class="bp_realizations_eyebrow">Markdown</span><span class="bp_realization_source"></span><span class="bp_realization_view_statuses"><span class="bp_realization_status bp_realization_status_unassessed" title="Markdown statement: not assessed">? statement</span></span></div><div class="bp_realization_detail_part"><span class="bp_comparison_label">Requirements</span><div class="bp_explain_of"><span class="bp_explain_of_name">Markdown statement</span><section class="bp_explain" aria-label="Why not complete?"><span class="bp_comparison_label">Why not complete?</span><p class="bp_explain_note"><code>no-requirements</code> Nothing checks this yet, so it is not assessed.</p></section></div></div><div class="bp_realization_detail_part"><span class="bp_comparison_label">Links from Markdown</span><ul class="bp_realization_popup_links"><li><button type="button" class="bp_realization_compare" data-bp-popup-opens="compare good_poincare_spread/good_poincare_spread.readerCorrespondence">Reader statement → Lean statement, Markdown statement</button><span class="bp_realization_status bp_realization_status_complete">✓ reviewed</span></li></ul></div><div class="bp_view_also_row"><span>Also realized in</span><button type="button" class="bp_view_also" data-bp-view-choice="lean"><span class="bp_realization_status_complete" aria-hidden="true">✓</span> Lean</button><button type="button" class="bp_view_also" data-bp-view-choice="reader"><span class="bp_realization_status_unassessed" aria-hidden="true">?</span> Reader</button></div></section></div><div class="bp_wrapper bp_realization_view_wrapper" data-bp-owner="good_poincare_spread" data-bp-view-panel="reader" hidden><section class="bp_realization_view" aria-label="Reader realization"><div class="bp_realization_view_head"><span class="bp_realizations_eyebrow">Reader</span><span class="bp_realization_source">good_poincare_spread.txt</span><span class="bp_realization_view_statuses"><span class="bp_realization_status bp_realization_status_unassessed" title="Reader statement: not assessed">? statement</span></span></div><div class="bp_realization_view_content"><figure class="bp_comparison_document"><figcaption>good_poincare_spread.txt</figcaption><pre data-bp-document-node="good_poincare_spread" data-bp-document-slug="reader.statement" data-bp-document-index="0"></pre></figure></div><div class="bp_realization_detail_part"><span class="bp_comparison_label">Requirements</span><div class="bp_explain_of"><span class="bp_explain_of_name">Reader statement</span><section class="bp_explain" aria-label="Why not complete?"><span class="bp_comparison_label">Why not complete?</span><p class="bp_explain_note"><code>no-requirements</code> Nothing checks this yet, so it is not assessed.</p></section></div></div><div class="bp_realization_detail_part"><span class="bp_comparison_label">Links from Reader</span><ul class="bp_realization_popup_links"><li><button type="button" class="bp_realization_compare" data-bp-popup-opens="compare good_poincare_spread/good_poincare_spread.readerCorrespondence">Reader statement → Lean statement, Markdown statement</button><span class="bp_realization_status bp_realization_status_complete">✓ reviewed</span></li></ul></div><div class="bp_view_also_row"><span>Also realized in</span><button type="button" class="bp_view_also" data-bp-view-choice="lean"><span class="bp_realization_status_complete" aria-hidden="true">✓</span> Lean</button><button type="button" class="bp_view_also" data-bp-view-choice="markdown"><span class="bp_realization_status_unassessed" aria-hidden="true">?</span> Markdown</button></div></section></div><div class="bp_wrapper bp_kind_proof_wrapper proof_thmwrapper proof_wrapper bp_kind_proof bp_style_proof" title="good_poincare_spread" id="--informal-preview-good_poincare_spread--proof" data-bp-owner="good_poincare_spread"><div class="bp_heading bp_kind_proof_heading proof_heading"><div class="bp_heading_title_row"><span class="bp_caption bp_kind_proof_caption proof_caption" title="good_poincare_spread">Proof<span class="bp_proof_of"> of Theorem 6.2.2</span>.</span></div><div class="bp_extras thm_header_extras bp_extras_with_uses"><span class="bp_extra_slot bp_extra_slot_uses"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Proof uses · 3" data-bp-relation-title="Theorem 6.2.2" data-bp-relation-label="good_poincare_spread" data-bp-relation-href="Spanning-and-the-second-moment/#--informal-preview-good_poincare_spread--statement"><button type="button" class="bp_relation_chip" title="Proof dependencies used by good_poincare_spread" aria-haspopup="dialog" aria-expanded="false">uses 3</button><script type="application/json" class="bp-relation-entries">[["Definition 6.1.2","filling_data--statement","filling_data","Spanning-and-the-second-moment/#--informal-preview-filling_data--statement",[],true,["✓","proved"],false],["Lemma 6.1.7","target_weighted_second_moment--statement","target_weighted_second_moment","Spanning-and-the-second-moment/#--informal-preview-target_weighted_second_moment--statement",[],false,["✓","proved"],false],["Theorem 6.2.1","good_poincare_near_isometry--statement","good_poincare_near_isometry","Spanning-and-the-second-moment/#--informal-preview-good_poincare_near_isometry--statement",[],false,["✓","proved"],false]]</script></div></span></div></div><div class="bp_content bp_kind_proof_content proof_content"><p>Centrality makes <code class="bp_math inline">e_0</code> commute with the unitary action. The size of <code class="bp_math inline">b</code> lets us use the common
 error <code class="bp_math inline">\varepsilon_0=(8b^2)^{-1}</code> in both hypotheses of the spreading theorem. The
 <span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses-target-005Fweighted-005Fsecond-005Fmoment----statement" data-bp-preview-title="Lemma 6.1.7" data-bp-preview-key="target_weighted_second_moment--statement" data-bp-preview-header-label="target_weighted_second_moment" data-bp-preview-header-href="Spanning-and-the-second-moment/#--informal-preview-target_weighted_second_moment--statement" data-bp-preview-eyebrow="Reference" data-bp-preview-status-symbol="✓" data-bp-preview-status-class="proved"><a href="Spanning-and-the-second-moment/#--informal-preview-target_weighted_second_moment--statement" title="target_weighted_second_moment">second-moment bound</a></span></span> controls the average squared norm
 of the translates projected onto a target subspace <code class="bp_math inline">F</code>. Choose a translate with squared
