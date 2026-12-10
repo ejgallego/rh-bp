@@ -3610,6 +3610,38 @@ and its border extension paints the outline triangle with the box's border color
   white-space: pre-wrap;
 }
 
+</style><style>.grh-figure {
+  --grh-paint-ink: var(--bp-color-text-strong, rgb(24,38,59));
+  --grh-paint-muted: var(--bp-color-text-subtle, rgb(70,88,115));
+  --grh-paint-outline: var(--bp-color-text-faint, rgb(115,134,160));
+  --grh-paint-blue: rgb(23,72,139);
+  --grh-paint-blue-tint: var(--bp-color-focus-surface, rgb(237,243,252));
+  --grh-paint-teal: rgb(17,107,102);
+  --grh-paint-teal-tint: rgb(232,244,241);
+  --grh-paint-amber: var(--bp-color-status-warning-strong, rgb(143,74,22));
+  --grh-paint-amber-tint: var(--bp-color-surface-warn, rgb(255,241,223));
+  --grh-paint-surface: var(--bp-color-surface, rgb(255,255,255));
+}
+.grh-figure [fill="rgb(24,38,59)"] { fill: var(--grh-paint-ink); }
+.grh-figure [stroke="rgb(24,38,59)"] { stroke: var(--grh-paint-ink); }
+.grh-figure [fill="rgb(70,88,115)"] { fill: var(--grh-paint-muted); }
+.grh-figure [stroke="rgb(70,88,115)"] { stroke: var(--grh-paint-muted); }
+.grh-figure [fill="rgb(115,134,160)"] { fill: var(--grh-paint-outline); }
+.grh-figure [stroke="rgb(115,134,160)"] { stroke: var(--grh-paint-outline); }
+.grh-figure [fill="rgb(23,72,139)"] { fill: var(--grh-paint-blue); }
+.grh-figure [stroke="rgb(23,72,139)"] { stroke: var(--grh-paint-blue); }
+.grh-figure [fill="rgb(237,243,252)"] { fill: var(--grh-paint-blue-tint); }
+.grh-figure [stroke="rgb(237,243,252)"] { stroke: var(--grh-paint-blue-tint); }
+.grh-figure [fill="rgb(17,107,102)"] { fill: var(--grh-paint-teal); }
+.grh-figure [stroke="rgb(17,107,102)"] { stroke: var(--grh-paint-teal); }
+.grh-figure [fill="rgb(232,244,241)"] { fill: var(--grh-paint-teal-tint); }
+.grh-figure [stroke="rgb(232,244,241)"] { stroke: var(--grh-paint-teal-tint); }
+.grh-figure [fill="rgb(143,74,22)"] { fill: var(--grh-paint-amber); }
+.grh-figure [stroke="rgb(143,74,22)"] { stroke: var(--grh-paint-amber); }
+.grh-figure [fill="rgb(255,241,223)"] { fill: var(--grh-paint-amber-tint); }
+.grh-figure [stroke="rgb(255,241,223)"] { stroke: var(--grh-paint-amber-tint); }
+.grh-figure [fill="rgb(255,255,255)"] { fill: var(--grh-paint-surface); }
+.grh-figure [stroke="rgb(255,255,255)"] { stroke: var(--grh-paint-surface); }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
 .bp_build_metadata {
@@ -3672,60 +3704,6 @@ and its border extension paints the outline triangle with the box's border color
   .bp_build_metadata {
     justify-content: flex-start;
   }
-}
-</style><style>
-.grh-cutoff-explorer {
-  max-inline-size: min(100%, 30rem);
-  margin: 1.25rem auto;
-}
-.grh-cutoff-explorer fieldset { margin: .5rem 0; border: 0; padding: 0; }
-.grh-cutoff-explorer label { display: inline-flex; gap: .25rem; padding: .35rem .65rem .35rem 0; }
-.grh-cutoff-explorer img { display: block; width: 100%; background: white; }
-.grh-cutoff-explorer output { display: block; margin: .4rem 0; }
-@media screen { #grh-figure-cutoff-kernel.exploring { display: none; } }
-@media print { .grh-cutoff-explorer { display: none; } }
-.grh-figure {
-  max-inline-size: min(100%, 30rem);
-  margin-block: 1.75rem;
-  margin-inline: auto;
-}
-/* Lay figure text out from unrounded font metrics, so label widths scale exactly with the figure
-   and match the advances Lean measures (Chromium otherwise rounds advances at small sizes). */
-.grh-figure text {
-  text-rendering: geometricPrecision;
-}
-.grh-figure > svg {
-  display: block;
-  box-sizing: border-box;
-  inline-size: 100%;
-  block-size: auto;
-  background: var(--bp-color-surface, #ffffff);
-  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
-  border-radius: var(--bp-radius-lg, 0.5rem);
-}
-/* Keep linked figure titles below the view controls after a fragment jump. */
-#grh-figure-exchange {
-  scroll-margin-top: max(8rem, calc(64rem - 100dvh));
-}
-/* The taller completion diagram needs more clearance when Reader controls wrap. */
-#grh-figure-long-forms {
-  scroll-margin-top: max(8rem, calc(86rem - 100dvh));
-}
-#grh-figure-spine .grh-spine-link {
-  cursor: pointer;
-}
-#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
-  text-decoration: underline;
-}
-#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
-  stroke: #18263b;
-  stroke-width: 5;
-}
-.grh-figure > figcaption {
-  color: var(--bp-color-text-muted, #334155);
-  margin-block-start: .65rem;
-  line-height: 1.5;
-  font-size: .95em;
 }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 .bp_summary {
@@ -3991,6 +3969,60 @@ and its border extension paints the outline triangle with the box's border color
     padding-left: 0.6rem;
     padding-right: 0.6rem;
   }
+}
+</style><style>
+.grh-cutoff-explorer {
+  max-inline-size: min(100%, 30rem);
+  margin: 1.25rem auto;
+}
+.grh-cutoff-explorer fieldset { margin: .5rem 0; border: 0; padding: 0; }
+.grh-cutoff-explorer label { display: inline-flex; gap: .25rem; padding: .35rem .65rem .35rem 0; }
+.grh-cutoff-explorer img { display: block; width: 100%; background: white; }
+.grh-cutoff-explorer output { display: block; margin: .4rem 0; }
+@media screen { #grh-figure-cutoff-kernel.exploring { display: none; } }
+@media print { .grh-cutoff-explorer { display: none; } }
+.grh-figure {
+  max-inline-size: min(100%, 30rem);
+  margin-block: 1.75rem;
+  margin-inline: auto;
+}
+/* Lay figure text out from unrounded font metrics, so label widths scale exactly with the figure
+   and match the advances Lean measures (Chromium otherwise rounds advances at small sizes). */
+.grh-figure text {
+  text-rendering: geometricPrecision;
+}
+.grh-figure > svg {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  background: var(--bp-color-surface, #ffffff);
+  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
+  border-radius: var(--bp-radius-lg, 0.5rem);
+}
+/* Keep linked figure titles below the view controls after a fragment jump. */
+#grh-figure-exchange {
+  scroll-margin-top: max(8rem, calc(64rem - 100dvh));
+}
+/* The taller completion diagram needs more clearance when Reader controls wrap. */
+#grh-figure-long-forms {
+  scroll-margin-top: max(8rem, calc(86rem - 100dvh));
+}
+#grh-figure-spine .grh-spine-link {
+  cursor: pointer;
+}
+#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
+  text-decoration: underline;
+}
+#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
+  stroke: #18263b;
+  stroke-width: 5;
+}
+.grh-figure > figcaption {
+  color: var(--bp-color-text-muted, #334155);
+  margin-block-start: .65rem;
+  line-height: 1.5;
+  font-size: .95em;
 }
 </style><style>
 .namedocs {
@@ -10273,7 +10305,7 @@ at most <code class="bp_math inline">16\varepsilon_0=2/b^2</code>. Let <code cla
 <code class="bp_math inline">\#t\,b^{-8}D_X\le 2d_T/b^2</code> further dimensions. The normalized maps have the same images as the restricted translates,
 since the normalization multiplies each map by a nonzero scalar. The two losses add to at most
 <code class="bp_math inline">4d_T/b^2</code>, and <code class="bp_math inline">\dim_{\mathbb C}\mathrm{src}\le D_X</code> gives the claimed budget for the
-ramified source.</p></div></div><figure id="grh-figure-greedy-translates" class="grh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 628" width="640" height="628" role="img" aria-labelledby="grh-figure-greedy-translates-title" aria-describedby="grh-figure-greedy-translates-desc"><title id="grh-figure-greedy-translates-title">How many translates suffice?</title><desc id="grh-figure-greedy-translates-desc">Until the stopping threshold is met, one can choose translates so that the full-source missing fraction contracts by a factor at most 3/5 when the source and target dimensions agree, or 4/5 when the source dimension is half the target dimension. Starting at one, the two envelopes first cross 1/32 at 7 and 16 steps. With γ = 2D_X/(5d_T), the proof budget ⌈log 32 / γ⌉ gives 9 and 18 steps, respectively.</desc><g transform="scale(1,-1)">
+ramified source.</p></div></div><figure id="grh-figure-greedy-translates" class="grh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 628" width="640" height="628" role="img" aria-labelledby="grh-figure-greedy-translates-title" aria-describedby="grh-figure-greedy-translates-desc"><title id="grh-figure-greedy-translates-title">How many translates suffice?</title><desc id="grh-figure-greedy-translates-desc">Until the stopping threshold is met, one can choose translates so that the full-source missing fraction contracts by a factor at most 3/5 when the source and target dimensions agree, or 4/5 when the source dimension is half the target dimension. Starting at one, the two envelopes first cross the stopping threshold 2/b², which is 1/32 for b = 8, at 7 and 16 steps. With γ = 2D_X/(5d_T), the proof budget ⌈log 32 / γ⌉ gives 9 and 18 steps, respectively.</desc><g transform="scale(1,-1)">
 <g transform="matrix(1,0,0,1,320,-38)">
 <text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="35" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">How many translates suffice?</text>
 </g>
@@ -10336,8 +10368,68 @@ ramified source.</p></div></div><figure id="grh-figure-greedy-translates" class=
 <text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="25" font-weight="normal" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">16</text>
 </g>
 <path d="M84.4737 -423.1111 L605.5263 -423.1111" fill="none" stroke="rgb(143,74,22)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="10 5"/>
-<g transform="matrix(1,0,0,1,390,-406.1111)">
-<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">stop at 2/b² = 1/32</text>
+<g transform="matrix(1,0,0,1,275.7742,-403.0697)">
+<g class="grh-math" data-label="stop at 2/b^{2} = 1/32" stroke="none">
+<g transform="matrix(1,0,0,1,0,0)">
+<g transform="matrix(1,0,0,1,0,8.3203)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">stop at</text>
+</g>
+</g>
+<g class="grh-frac">
+<g class="grh-num">
+<g transform="matrix(1,0,0,1,95.8778,11.4305)">
+<g transform="matrix(1,0,0,1,0,8.3203)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">2</text>
+</g>
+</g>
+</g>
+<g class="grh-rule">
+<g transform="matrix(1,0,0,1,102.5516,7.9805)">
+<path d="M-14.8157 -1.05 L14.8157 -1.05 L14.8157 1.05 L-14.8157 1.05 Z" fill="rgb(143,74,22)" fill-opacity="1"/>
+</g>
+</g>
+<g class="grh-den">
+<g transform="matrix(1,0,0,1,89.6559,-16.7774)">
+<g transform="matrix(1,0,0,1,0,8.3203)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">b</text>
+</g>
+</g>
+<g class="grh-sup">
+<g transform="matrix(1,0,0,1,105.0361,-8.5406)">
+<g transform="matrix(1,0,0,1,0,6.4898)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="18.72" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">2</text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,126.4339,0)">
+<g transform="matrix(1,0,0,1,0,8.3203)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">=</text>
+</g>
+</g>
+<g class="grh-frac">
+<g class="grh-num">
+<g transform="matrix(1,0,0,1,158.11,11.4305)">
+<g transform="matrix(1,0,0,1,0,8.3203)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">1</text>
+</g>
+</g>
+</g>
+<g class="grh-rule">
+<g transform="matrix(1,0,0,1,164.7839,7.9805)">
+<path d="M-15.2676 -1.05 L15.2676 -1.05 L15.2676 1.05 L-15.2676 1.05 Z" fill="rgb(143,74,22)" fill-opacity="1"/>
+</g>
+</g>
+<g class="grh-den">
+<g transform="matrix(1,0,0,1,151.4362,-12.2273)">
+<g transform="matrix(1,0,0,1,0,8.3203)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">32</text>
+</g>
+</g>
+</g>
+</g>
+</g>
 </g>
 <g transform="matrix(1,0,0,1,345,-327)">
 <defs><clipPath id="clipgreedy-translates-1"><path d="M-275 -173 L275 -173 L275 173 L-275 173 Z"/></clipPath></defs><g clip-path="url(#clipgreedy-translates-1)">

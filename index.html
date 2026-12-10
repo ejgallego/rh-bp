@@ -3610,6 +3610,38 @@ and its border extension paints the outline triangle with the box's border color
   white-space: pre-wrap;
 }
 
+</style><style>.grh-figure {
+  --grh-paint-ink: var(--bp-color-text-strong, rgb(24,38,59));
+  --grh-paint-muted: var(--bp-color-text-subtle, rgb(70,88,115));
+  --grh-paint-outline: var(--bp-color-text-faint, rgb(115,134,160));
+  --grh-paint-blue: rgb(23,72,139);
+  --grh-paint-blue-tint: var(--bp-color-focus-surface, rgb(237,243,252));
+  --grh-paint-teal: rgb(17,107,102);
+  --grh-paint-teal-tint: rgb(232,244,241);
+  --grh-paint-amber: var(--bp-color-status-warning-strong, rgb(143,74,22));
+  --grh-paint-amber-tint: var(--bp-color-surface-warn, rgb(255,241,223));
+  --grh-paint-surface: var(--bp-color-surface, rgb(255,255,255));
+}
+.grh-figure [fill="rgb(24,38,59)"] { fill: var(--grh-paint-ink); }
+.grh-figure [stroke="rgb(24,38,59)"] { stroke: var(--grh-paint-ink); }
+.grh-figure [fill="rgb(70,88,115)"] { fill: var(--grh-paint-muted); }
+.grh-figure [stroke="rgb(70,88,115)"] { stroke: var(--grh-paint-muted); }
+.grh-figure [fill="rgb(115,134,160)"] { fill: var(--grh-paint-outline); }
+.grh-figure [stroke="rgb(115,134,160)"] { stroke: var(--grh-paint-outline); }
+.grh-figure [fill="rgb(23,72,139)"] { fill: var(--grh-paint-blue); }
+.grh-figure [stroke="rgb(23,72,139)"] { stroke: var(--grh-paint-blue); }
+.grh-figure [fill="rgb(237,243,252)"] { fill: var(--grh-paint-blue-tint); }
+.grh-figure [stroke="rgb(237,243,252)"] { stroke: var(--grh-paint-blue-tint); }
+.grh-figure [fill="rgb(17,107,102)"] { fill: var(--grh-paint-teal); }
+.grh-figure [stroke="rgb(17,107,102)"] { stroke: var(--grh-paint-teal); }
+.grh-figure [fill="rgb(232,244,241)"] { fill: var(--grh-paint-teal-tint); }
+.grh-figure [stroke="rgb(232,244,241)"] { stroke: var(--grh-paint-teal-tint); }
+.grh-figure [fill="rgb(143,74,22)"] { fill: var(--grh-paint-amber); }
+.grh-figure [stroke="rgb(143,74,22)"] { stroke: var(--grh-paint-amber); }
+.grh-figure [fill="rgb(255,241,223)"] { fill: var(--grh-paint-amber-tint); }
+.grh-figure [stroke="rgb(255,241,223)"] { stroke: var(--grh-paint-amber-tint); }
+.grh-figure [fill="rgb(255,255,255)"] { fill: var(--grh-paint-surface); }
+.grh-figure [stroke="rgb(255,255,255)"] { stroke: var(--grh-paint-surface); }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
 .bp_build_metadata {
@@ -3672,60 +3704,6 @@ and its border extension paints the outline triangle with the box's border color
   .bp_build_metadata {
     justify-content: flex-start;
   }
-}
-</style><style>
-.grh-cutoff-explorer {
-  max-inline-size: min(100%, 30rem);
-  margin: 1.25rem auto;
-}
-.grh-cutoff-explorer fieldset { margin: .5rem 0; border: 0; padding: 0; }
-.grh-cutoff-explorer label { display: inline-flex; gap: .25rem; padding: .35rem .65rem .35rem 0; }
-.grh-cutoff-explorer img { display: block; width: 100%; background: white; }
-.grh-cutoff-explorer output { display: block; margin: .4rem 0; }
-@media screen { #grh-figure-cutoff-kernel.exploring { display: none; } }
-@media print { .grh-cutoff-explorer { display: none; } }
-.grh-figure {
-  max-inline-size: min(100%, 30rem);
-  margin-block: 1.75rem;
-  margin-inline: auto;
-}
-/* Lay figure text out from unrounded font metrics, so label widths scale exactly with the figure
-   and match the advances Lean measures (Chromium otherwise rounds advances at small sizes). */
-.grh-figure text {
-  text-rendering: geometricPrecision;
-}
-.grh-figure > svg {
-  display: block;
-  box-sizing: border-box;
-  inline-size: 100%;
-  block-size: auto;
-  background: var(--bp-color-surface, #ffffff);
-  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
-  border-radius: var(--bp-radius-lg, 0.5rem);
-}
-/* Keep linked figure titles below the view controls after a fragment jump. */
-#grh-figure-exchange {
-  scroll-margin-top: max(8rem, calc(64rem - 100dvh));
-}
-/* The taller completion diagram needs more clearance when Reader controls wrap. */
-#grh-figure-long-forms {
-  scroll-margin-top: max(8rem, calc(86rem - 100dvh));
-}
-#grh-figure-spine .grh-spine-link {
-  cursor: pointer;
-}
-#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
-  text-decoration: underline;
-}
-#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
-  stroke: #18263b;
-  stroke-width: 5;
-}
-.grh-figure > figcaption {
-  color: var(--bp-color-text-muted, #334155);
-  margin-block-start: .65rem;
-  line-height: 1.5;
-  font-size: .95em;
 }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 .bp_summary {
@@ -3991,6 +3969,60 @@ and its border extension paints the outline triangle with the box's border color
     padding-left: 0.6rem;
     padding-right: 0.6rem;
   }
+}
+</style><style>
+.grh-cutoff-explorer {
+  max-inline-size: min(100%, 30rem);
+  margin: 1.25rem auto;
+}
+.grh-cutoff-explorer fieldset { margin: .5rem 0; border: 0; padding: 0; }
+.grh-cutoff-explorer label { display: inline-flex; gap: .25rem; padding: .35rem .65rem .35rem 0; }
+.grh-cutoff-explorer img { display: block; width: 100%; background: white; }
+.grh-cutoff-explorer output { display: block; margin: .4rem 0; }
+@media screen { #grh-figure-cutoff-kernel.exploring { display: none; } }
+@media print { .grh-cutoff-explorer { display: none; } }
+.grh-figure {
+  max-inline-size: min(100%, 30rem);
+  margin-block: 1.75rem;
+  margin-inline: auto;
+}
+/* Lay figure text out from unrounded font metrics, so label widths scale exactly with the figure
+   and match the advances Lean measures (Chromium otherwise rounds advances at small sizes). */
+.grh-figure text {
+  text-rendering: geometricPrecision;
+}
+.grh-figure > svg {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  background: var(--bp-color-surface, #ffffff);
+  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
+  border-radius: var(--bp-radius-lg, 0.5rem);
+}
+/* Keep linked figure titles below the view controls after a fragment jump. */
+#grh-figure-exchange {
+  scroll-margin-top: max(8rem, calc(64rem - 100dvh));
+}
+/* The taller completion diagram needs more clearance when Reader controls wrap. */
+#grh-figure-long-forms {
+  scroll-margin-top: max(8rem, calc(86rem - 100dvh));
+}
+#grh-figure-spine .grh-spine-link {
+  cursor: pointer;
+}
+#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
+  text-decoration: underline;
+}
+#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
+  stroke: #18263b;
+  stroke-width: 5;
+}
+.grh-figure > figcaption {
+  color: var(--bp-color-text-muted, #334155);
+  margin-block-start: .65rem;
+  line-height: 1.5;
+  font-size: .95em;
 }
 </style><style>
 .namedocs {
@@ -9885,7 +9917,7 @@ div.theorem-style-definition div[class$="_thmheading"] {
         }
       }
       </style><script type="module" src="-verso-data/blueprint-page-runtime.mjs"></script></head><body><header><div class="header-logo-wrapper"></div><div class="header-title-wrapper"><a href class="header-title"><h1>The Generalized Riemann Hypothesis</h1></a></div></header><label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc"><div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div><nav id="toc"><input type="checkbox" id="toggle-toc"/><div class="first"><a href class="toc-title"><h1>The Generalized Riemann Hypothesis</h1></a><div class="split-tocs"><div class="split-toc book"><div class="title"><label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"/></label><span class>Table of Contents</span></div><table><tr class="numbered"><td class="num">1.</td><td><a href="Zeros-on-the-critical-line/#The-Generalized-Riemann-Hypothesis--Zeros-on-the-critical-line">Zeros on the critical line</a></td></tr><tr class="numbered"><td class="num">2.</td><td><a href="The-one-sided-bound-and-nonvanishing/#The-Generalized-Riemann-Hypothesis--The-one-sided-bound-and-nonvanishing">The one-sided bound and nonvanishing</a></td></tr><tr class="numbered"><td class="num">3.</td><td><a href="The-main-inequality/#The-Generalized-Riemann-Hypothesis--The-main-inequality">The main inequality</a></td></tr><tr class="numbered"><td class="num">4.</td><td><a href="Short-forms-and-enough-forms/#The-Generalized-Riemann-Hypothesis--Short-forms-and-enough-forms">Short forms and enough forms</a></td></tr><tr class="numbered"><td class="num">5.</td><td><a href="The-seesaw-identity-and-bounds-for-the-composite-lift/#The-Generalized-Riemann-Hypothesis--The-seesaw-identity-and-bounds-for-the-composite-lift">The seesaw identity and bounds for the composite lift</a></td></tr><tr class="numbered"><td class="num">6.</td><td><a href="Spanning-and-the-second-moment/#The-Generalized-Riemann-Hypothesis--Spanning-and-the-second-moment">Spanning and the second moment</a></td></tr><tr class="numbered"><td class="num">7.</td><td><a href="Integral-forms-are-long/#The-Generalized-Riemann-Hypothesis--Integral-forms-are-long">Integral forms are long</a></td></tr><tr class="numbered"><td class="num">8.</td><td><a href="The-determinant-lower-bound/#The-Generalized-Riemann-Hypothesis--The-determinant-lower-bound">The determinant lower bound</a></td></tr><tr class="numbered"><td class="num">9.</td><td><a href="Admissible-data-and-the-target-lattice/#The-Generalized-Riemann-Hypothesis--Admissible-data-and-the-target-lattice">Admissible data and the target lattice</a></td></tr><tr class="numbered"><td class="num">10.</td><td><a href="Prime-sums-and-the-main-amount/#The-Generalized-Riemann-Hypothesis--Prime-sums-and-the-main-amount">Prime sums and the main amount</a></td></tr><tr class="numbered"><td class="num">11.</td><td><a href="Weighted-prime-remainders-and-their-poles/#The-Generalized-Riemann-Hypothesis--Weighted-prime-remainders-and-their-poles">Weighted prime remainders and their poles</a></td></tr><tr class="numbered"><td class="num">12.</td><td><a href="Twisted-lattices/#The-Generalized-Riemann-Hypothesis--Twisted-lattices">Twisted lattices</a></td></tr><tr class="numbered"><td class="num">13.</td><td><a href="Colength-and-heights/#The-Generalized-Riemann-Hypothesis--Colength-and-heights">Colength and heights</a></td></tr><tr class="unnumbered"><td class="num"></td><td><a href="Dependency-Graph/#The-Generalized-Riemann-Hypothesis--Dependency-Graph">Dependency Graph</a></td></tr><tr class="unnumbered"><td class="num"></td><td><a href="Blueprint-Summary/#The-Generalized-Riemann-Hypothesis--Blueprint-Summary">Blueprint Summary</a></td></tr></table></div></div></div><div class="last"></div></nav><div class="toc-resize-handle"></div><main><div class="content-wrapper"><nav class="prev-next-buttons"><div></div><a class="local-button active" href="Zeros-on-the-critical-line/#The-Generalized-Riemann-Hypothesis--Zeros-on-the-critical-line" rel="next" title="1. Zeros on the critical line"><span class="where">1. Zeros on the critical line</span><span class="arrow">→</span></a></nav><section><div class="titlepage"><h1 id="The-Generalized-Riemann-Hypothesis"> The Generalized Riemann Hypothesis<span class="permalink-widget inline"><a href="find/?domain=Verso.Genre.Manual.section&amp;name=The-Generalized-Riemann-Hypothesis" title="Permalink">🔗</a></span></h1>
-<div class="bp_build_metadata" aria-label="Build metadata"><span class="bp_build_metadata_item"><span class="bp_build_metadata_label">Compiled</span><span class="bp_build_metadata_value">2026-12-09T16:21:47Z</span></span><span class="bp_build_metadata_item"><a class="bp_build_metadata_label bp_build_metadata_link" href="https://github.com/ejgallego/verso-riemann-hypothesis">Project</a><a class="bp_build_metadata_commit_link" href="https://github.com/ejgallego/verso-riemann-hypothesis/commit/88a7e6ef8255b914528191c0e1a9b6a8fb7382c9"><code class="bp_build_metadata_commit">88a7e6e</code></a><span class="bp_build_metadata_subject">Share Blueprint audit inputs across isolated negative controls</span></span><span class="bp_build_metadata_item"><span class="bp_build_metadata_label">Lean</span><span class="bp_build_metadata_value">leanprover/lean4:v4.37.0-rc1</span></span><span class="bp_build_metadata_item"><a class="bp_build_metadata_label bp_build_metadata_link" href="https://github.com/leanprover/verso-blueprint">VersoBlueprint</a><a class="bp_build_metadata_commit_link" href="https://github.com/leanprover/verso-blueprint/commit/391c6c493134d738d1a0bc96ff85e46be6dcf6ce"><code class="bp_build_metadata_commit">391c6c493134d738d1a0bc96ff85e46be6dcf6ce@391c6c493134</code></a></span><span class="bp_build_metadata_item"><a class="bp_build_metadata_label bp_build_metadata_link" href="https://github.com/leanprover-community/mathlib4">Mathlib</a><a class="bp_build_metadata_commit_link" href="https://github.com/leanprover-community/mathlib4/commit/31ce06eaadf4a200c0e1407c5f10953cf606b8f8"><code class="bp_build_metadata_commit">31ce06ea</code></a></span></div><div class="authors"></div><p><strong>Overview</strong></p><p>For a Dirichlet character <code class="bp_math inline">\chi</code> of modulus <code class="bp_math inline">N\ge1</code>, where can <code class="bp_math inline">L(s,\chi)</code> vanish?
+<div class="bp_build_metadata" aria-label="Build metadata"><span class="bp_build_metadata_item"><span class="bp_build_metadata_label">Compiled</span><span class="bp_build_metadata_value">2026-12-09T22:30:32Z</span></span><span class="bp_build_metadata_item"><a class="bp_build_metadata_label bp_build_metadata_link" href="https://github.com/ejgallego/verso-riemann-hypothesis">Project</a><a class="bp_build_metadata_commit_link" href="https://github.com/ejgallego/verso-riemann-hypothesis/commit/88a7e6ef8255b914528191c0e1a9b6a8fb7382c9"><code class="bp_build_metadata_commit">88a7e6e</code></a><span class="bp_build_metadata_subject">Share Blueprint audit inputs across isolated negative controls</span></span><span class="bp_build_metadata_item"><span class="bp_build_metadata_label">Lean</span><span class="bp_build_metadata_value">leanprover/lean4:v4.37.0-rc1</span></span><span class="bp_build_metadata_item"><a class="bp_build_metadata_label bp_build_metadata_link" href="https://github.com/leanprover/verso-blueprint">VersoBlueprint</a><a class="bp_build_metadata_commit_link" href="https://github.com/leanprover/verso-blueprint/commit/391c6c493134d738d1a0bc96ff85e46be6dcf6ce"><code class="bp_build_metadata_commit">391c6c493134d738d1a0bc96ff85e46be6dcf6ce@391c6c493134</code></a></span><span class="bp_build_metadata_item"><a class="bp_build_metadata_label bp_build_metadata_link" href="https://github.com/leanprover-community/mathlib4">Mathlib</a><a class="bp_build_metadata_commit_link" href="https://github.com/leanprover-community/mathlib4/commit/31ce06eaadf4a200c0e1407c5f10953cf606b8f8"><code class="bp_build_metadata_commit">31ce06ea</code></a></span></div><div class="authors"></div><p><strong>Overview</strong></p><p>For a Dirichlet character <code class="bp_math inline">\chi</code> of modulus <code class="bp_math inline">N\ge1</code>, where can <code class="bp_math inline">L(s,\chi)</code> vanish?
 The <span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses-public-005Fhalf-005Fplane----statement" data-bp-preview-title="Theorem 1.3" data-bp-preview-key="public_half_plane--statement" data-bp-preview-header-label="public_half_plane" data-bp-preview-header-href="Zeros-on-the-critical-line/#--informal-preview-public_half_plane--statement" data-bp-preview-eyebrow="Reference" data-bp-preview-status-symbol="✓" data-bp-preview-status-class="proved"><a href="Zeros-on-the-critical-line/#--informal-preview-public_half_plane--statement" title="public_half_plane">half-plane theorem</a></span></span> gives nonvanishing for
 <code class="bp_math inline">\operatorname{Re}s&gt;1/2</code> whenever <code class="bp_math inline">s\ne 1</code> or <code class="bp_math inline">\chi</code> is nonprincipal.
 The principal character’s <code class="bp_math inline">L</code>-function has a pole at <code class="bp_math inline">s=1</code>.

@@ -3609,6 +3609,38 @@ and its border extension paints the outline triangle with the box's border color
   white-space: pre-wrap;
 }
 
+</style><style>.grh-figure {
+  --grh-paint-ink: var(--bp-color-text-strong, rgb(24,38,59));
+  --grh-paint-muted: var(--bp-color-text-subtle, rgb(70,88,115));
+  --grh-paint-outline: var(--bp-color-text-faint, rgb(115,134,160));
+  --grh-paint-blue: rgb(23,72,139);
+  --grh-paint-blue-tint: var(--bp-color-focus-surface, rgb(237,243,252));
+  --grh-paint-teal: rgb(17,107,102);
+  --grh-paint-teal-tint: rgb(232,244,241);
+  --grh-paint-amber: var(--bp-color-status-warning-strong, rgb(143,74,22));
+  --grh-paint-amber-tint: var(--bp-color-surface-warn, rgb(255,241,223));
+  --grh-paint-surface: var(--bp-color-surface, rgb(255,255,255));
+}
+.grh-figure [fill="rgb(24,38,59)"] { fill: var(--grh-paint-ink); }
+.grh-figure [stroke="rgb(24,38,59)"] { stroke: var(--grh-paint-ink); }
+.grh-figure [fill="rgb(70,88,115)"] { fill: var(--grh-paint-muted); }
+.grh-figure [stroke="rgb(70,88,115)"] { stroke: var(--grh-paint-muted); }
+.grh-figure [fill="rgb(115,134,160)"] { fill: var(--grh-paint-outline); }
+.grh-figure [stroke="rgb(115,134,160)"] { stroke: var(--grh-paint-outline); }
+.grh-figure [fill="rgb(23,72,139)"] { fill: var(--grh-paint-blue); }
+.grh-figure [stroke="rgb(23,72,139)"] { stroke: var(--grh-paint-blue); }
+.grh-figure [fill="rgb(237,243,252)"] { fill: var(--grh-paint-blue-tint); }
+.grh-figure [stroke="rgb(237,243,252)"] { stroke: var(--grh-paint-blue-tint); }
+.grh-figure [fill="rgb(17,107,102)"] { fill: var(--grh-paint-teal); }
+.grh-figure [stroke="rgb(17,107,102)"] { stroke: var(--grh-paint-teal); }
+.grh-figure [fill="rgb(232,244,241)"] { fill: var(--grh-paint-teal-tint); }
+.grh-figure [stroke="rgb(232,244,241)"] { stroke: var(--grh-paint-teal-tint); }
+.grh-figure [fill="rgb(143,74,22)"] { fill: var(--grh-paint-amber); }
+.grh-figure [stroke="rgb(143,74,22)"] { stroke: var(--grh-paint-amber); }
+.grh-figure [fill="rgb(255,241,223)"] { fill: var(--grh-paint-amber-tint); }
+.grh-figure [stroke="rgb(255,241,223)"] { stroke: var(--grh-paint-amber-tint); }
+.grh-figure [fill="rgb(255,255,255)"] { fill: var(--grh-paint-surface); }
+.grh-figure [stroke="rgb(255,255,255)"] { stroke: var(--grh-paint-surface); }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
 .bp_build_metadata {
@@ -3671,60 +3703,6 @@ and its border extension paints the outline triangle with the box's border color
   .bp_build_metadata {
     justify-content: flex-start;
   }
-}
-</style><style>
-.grh-cutoff-explorer {
-  max-inline-size: min(100%, 30rem);
-  margin: 1.25rem auto;
-}
-.grh-cutoff-explorer fieldset { margin: .5rem 0; border: 0; padding: 0; }
-.grh-cutoff-explorer label { display: inline-flex; gap: .25rem; padding: .35rem .65rem .35rem 0; }
-.grh-cutoff-explorer img { display: block; width: 100%; background: white; }
-.grh-cutoff-explorer output { display: block; margin: .4rem 0; }
-@media screen { #grh-figure-cutoff-kernel.exploring { display: none; } }
-@media print { .grh-cutoff-explorer { display: none; } }
-.grh-figure {
-  max-inline-size: min(100%, 30rem);
-  margin-block: 1.75rem;
-  margin-inline: auto;
-}
-/* Lay figure text out from unrounded font metrics, so label widths scale exactly with the figure
-   and match the advances Lean measures (Chromium otherwise rounds advances at small sizes). */
-.grh-figure text {
-  text-rendering: geometricPrecision;
-}
-.grh-figure > svg {
-  display: block;
-  box-sizing: border-box;
-  inline-size: 100%;
-  block-size: auto;
-  background: var(--bp-color-surface, #ffffff);
-  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
-  border-radius: var(--bp-radius-lg, 0.5rem);
-}
-/* Keep linked figure titles below the view controls after a fragment jump. */
-#grh-figure-exchange {
-  scroll-margin-top: max(8rem, calc(64rem - 100dvh));
-}
-/* The taller completion diagram needs more clearance when Reader controls wrap. */
-#grh-figure-long-forms {
-  scroll-margin-top: max(8rem, calc(86rem - 100dvh));
-}
-#grh-figure-spine .grh-spine-link {
-  cursor: pointer;
-}
-#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
-  text-decoration: underline;
-}
-#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
-  stroke: #18263b;
-  stroke-width: 5;
-}
-.grh-figure > figcaption {
-  color: var(--bp-color-text-muted, #334155);
-  margin-block-start: .65rem;
-  line-height: 1.5;
-  font-size: .95em;
 }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 .bp_summary {
@@ -3990,6 +3968,60 @@ and its border extension paints the outline triangle with the box's border color
     padding-left: 0.6rem;
     padding-right: 0.6rem;
   }
+}
+</style><style>
+.grh-cutoff-explorer {
+  max-inline-size: min(100%, 30rem);
+  margin: 1.25rem auto;
+}
+.grh-cutoff-explorer fieldset { margin: .5rem 0; border: 0; padding: 0; }
+.grh-cutoff-explorer label { display: inline-flex; gap: .25rem; padding: .35rem .65rem .35rem 0; }
+.grh-cutoff-explorer img { display: block; width: 100%; background: white; }
+.grh-cutoff-explorer output { display: block; margin: .4rem 0; }
+@media screen { #grh-figure-cutoff-kernel.exploring { display: none; } }
+@media print { .grh-cutoff-explorer { display: none; } }
+.grh-figure {
+  max-inline-size: min(100%, 30rem);
+  margin-block: 1.75rem;
+  margin-inline: auto;
+}
+/* Lay figure text out from unrounded font metrics, so label widths scale exactly with the figure
+   and match the advances Lean measures (Chromium otherwise rounds advances at small sizes). */
+.grh-figure text {
+  text-rendering: geometricPrecision;
+}
+.grh-figure > svg {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  background: var(--bp-color-surface, #ffffff);
+  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
+  border-radius: var(--bp-radius-lg, 0.5rem);
+}
+/* Keep linked figure titles below the view controls after a fragment jump. */
+#grh-figure-exchange {
+  scroll-margin-top: max(8rem, calc(64rem - 100dvh));
+}
+/* The taller completion diagram needs more clearance when Reader controls wrap. */
+#grh-figure-long-forms {
+  scroll-margin-top: max(8rem, calc(86rem - 100dvh));
+}
+#grh-figure-spine .grh-spine-link {
+  cursor: pointer;
+}
+#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
+  text-decoration: underline;
+}
+#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
+  stroke: #18263b;
+  stroke-width: 5;
+}
+.grh-figure > figcaption {
+  color: var(--bp-color-text-muted, #334155);
+  margin-block-start: .65rem;
+  line-height: 1.5;
+  font-size: .95em;
 }
 </style><style>
 .namedocs {

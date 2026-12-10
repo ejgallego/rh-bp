@@ -3610,6 +3610,38 @@ and its border extension paints the outline triangle with the box's border color
   white-space: pre-wrap;
 }
 
+</style><style>.grh-figure {
+  --grh-paint-ink: var(--bp-color-text-strong, rgb(24,38,59));
+  --grh-paint-muted: var(--bp-color-text-subtle, rgb(70,88,115));
+  --grh-paint-outline: var(--bp-color-text-faint, rgb(115,134,160));
+  --grh-paint-blue: rgb(23,72,139);
+  --grh-paint-blue-tint: var(--bp-color-focus-surface, rgb(237,243,252));
+  --grh-paint-teal: rgb(17,107,102);
+  --grh-paint-teal-tint: rgb(232,244,241);
+  --grh-paint-amber: var(--bp-color-status-warning-strong, rgb(143,74,22));
+  --grh-paint-amber-tint: var(--bp-color-surface-warn, rgb(255,241,223));
+  --grh-paint-surface: var(--bp-color-surface, rgb(255,255,255));
+}
+.grh-figure [fill="rgb(24,38,59)"] { fill: var(--grh-paint-ink); }
+.grh-figure [stroke="rgb(24,38,59)"] { stroke: var(--grh-paint-ink); }
+.grh-figure [fill="rgb(70,88,115)"] { fill: var(--grh-paint-muted); }
+.grh-figure [stroke="rgb(70,88,115)"] { stroke: var(--grh-paint-muted); }
+.grh-figure [fill="rgb(115,134,160)"] { fill: var(--grh-paint-outline); }
+.grh-figure [stroke="rgb(115,134,160)"] { stroke: var(--grh-paint-outline); }
+.grh-figure [fill="rgb(23,72,139)"] { fill: var(--grh-paint-blue); }
+.grh-figure [stroke="rgb(23,72,139)"] { stroke: var(--grh-paint-blue); }
+.grh-figure [fill="rgb(237,243,252)"] { fill: var(--grh-paint-blue-tint); }
+.grh-figure [stroke="rgb(237,243,252)"] { stroke: var(--grh-paint-blue-tint); }
+.grh-figure [fill="rgb(17,107,102)"] { fill: var(--grh-paint-teal); }
+.grh-figure [stroke="rgb(17,107,102)"] { stroke: var(--grh-paint-teal); }
+.grh-figure [fill="rgb(232,244,241)"] { fill: var(--grh-paint-teal-tint); }
+.grh-figure [stroke="rgb(232,244,241)"] { stroke: var(--grh-paint-teal-tint); }
+.grh-figure [fill="rgb(143,74,22)"] { fill: var(--grh-paint-amber); }
+.grh-figure [stroke="rgb(143,74,22)"] { stroke: var(--grh-paint-amber); }
+.grh-figure [fill="rgb(255,241,223)"] { fill: var(--grh-paint-amber-tint); }
+.grh-figure [stroke="rgb(255,241,223)"] { stroke: var(--grh-paint-amber-tint); }
+.grh-figure [fill="rgb(255,255,255)"] { fill: var(--grh-paint-surface); }
+.grh-figure [stroke="rgb(255,255,255)"] { stroke: var(--grh-paint-surface); }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
 .bp_build_metadata {
@@ -3672,60 +3704,6 @@ and its border extension paints the outline triangle with the box's border color
   .bp_build_metadata {
     justify-content: flex-start;
   }
-}
-</style><style>
-.grh-cutoff-explorer {
-  max-inline-size: min(100%, 30rem);
-  margin: 1.25rem auto;
-}
-.grh-cutoff-explorer fieldset { margin: .5rem 0; border: 0; padding: 0; }
-.grh-cutoff-explorer label { display: inline-flex; gap: .25rem; padding: .35rem .65rem .35rem 0; }
-.grh-cutoff-explorer img { display: block; width: 100%; background: white; }
-.grh-cutoff-explorer output { display: block; margin: .4rem 0; }
-@media screen { #grh-figure-cutoff-kernel.exploring { display: none; } }
-@media print { .grh-cutoff-explorer { display: none; } }
-.grh-figure {
-  max-inline-size: min(100%, 30rem);
-  margin-block: 1.75rem;
-  margin-inline: auto;
-}
-/* Lay figure text out from unrounded font metrics, so label widths scale exactly with the figure
-   and match the advances Lean measures (Chromium otherwise rounds advances at small sizes). */
-.grh-figure text {
-  text-rendering: geometricPrecision;
-}
-.grh-figure > svg {
-  display: block;
-  box-sizing: border-box;
-  inline-size: 100%;
-  block-size: auto;
-  background: var(--bp-color-surface, #ffffff);
-  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
-  border-radius: var(--bp-radius-lg, 0.5rem);
-}
-/* Keep linked figure titles below the view controls after a fragment jump. */
-#grh-figure-exchange {
-  scroll-margin-top: max(8rem, calc(64rem - 100dvh));
-}
-/* The taller completion diagram needs more clearance when Reader controls wrap. */
-#grh-figure-long-forms {
-  scroll-margin-top: max(8rem, calc(86rem - 100dvh));
-}
-#grh-figure-spine .grh-spine-link {
-  cursor: pointer;
-}
-#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
-  text-decoration: underline;
-}
-#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
-  stroke: #18263b;
-  stroke-width: 5;
-}
-.grh-figure > figcaption {
-  color: var(--bp-color-text-muted, #334155);
-  margin-block-start: .65rem;
-  line-height: 1.5;
-  font-size: .95em;
 }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 .bp_summary {
@@ -3991,6 +3969,60 @@ and its border extension paints the outline triangle with the box's border color
     padding-left: 0.6rem;
     padding-right: 0.6rem;
   }
+}
+</style><style>
+.grh-cutoff-explorer {
+  max-inline-size: min(100%, 30rem);
+  margin: 1.25rem auto;
+}
+.grh-cutoff-explorer fieldset { margin: .5rem 0; border: 0; padding: 0; }
+.grh-cutoff-explorer label { display: inline-flex; gap: .25rem; padding: .35rem .65rem .35rem 0; }
+.grh-cutoff-explorer img { display: block; width: 100%; background: white; }
+.grh-cutoff-explorer output { display: block; margin: .4rem 0; }
+@media screen { #grh-figure-cutoff-kernel.exploring { display: none; } }
+@media print { .grh-cutoff-explorer { display: none; } }
+.grh-figure {
+  max-inline-size: min(100%, 30rem);
+  margin-block: 1.75rem;
+  margin-inline: auto;
+}
+/* Lay figure text out from unrounded font metrics, so label widths scale exactly with the figure
+   and match the advances Lean measures (Chromium otherwise rounds advances at small sizes). */
+.grh-figure text {
+  text-rendering: geometricPrecision;
+}
+.grh-figure > svg {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  background: var(--bp-color-surface, #ffffff);
+  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
+  border-radius: var(--bp-radius-lg, 0.5rem);
+}
+/* Keep linked figure titles below the view controls after a fragment jump. */
+#grh-figure-exchange {
+  scroll-margin-top: max(8rem, calc(64rem - 100dvh));
+}
+/* The taller completion diagram needs more clearance when Reader controls wrap. */
+#grh-figure-long-forms {
+  scroll-margin-top: max(8rem, calc(86rem - 100dvh));
+}
+#grh-figure-spine .grh-spine-link {
+  cursor: pointer;
+}
+#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
+  text-decoration: underline;
+}
+#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
+  stroke: #18263b;
+  stroke-width: 5;
+}
+.grh-figure > figcaption {
+  color: var(--bp-color-text-muted, #334155);
+  margin-block-start: .65rem;
+  line-height: 1.5;
+  font-size: .95em;
 }
 </style><style>
 .namedocs {
@@ -10216,7 +10248,7 @@ principal term, and the constant contributes <code class="bp_math inline">-c_q/(
 with at most simple poles. Here their residues compare total orders of zeros before and
 after quadratic twisting.</p><p>The logarithmic derivative detects a zero by its order of vanishing, which appears as the
 residue of a simple pole. The weighted average therefore compares multiplicities even when
-several characters have a zero at the same point.</p><figure id="grh-figure-prime-remainders" class="grh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1216" width="640" height="1216" role="img" aria-labelledby="grh-figure-prime-remainders-title" aria-describedby="grh-figure-prime-remainders-desc"><title id="grh-figure-prime-remainders-title">Which poles survive smoothing?</title><desc id="grh-figure-prime-remainders-desc">Two rays compare real parts. For s with real part greater than one, the Dirichlet series and Laplace integral converge absolutely. The series equals s divided by the product of φ of q and the quantity s minus one, plus G sub q of s. The integral is called Φ sub q of s. It integrates R sub q of e to the v times exp((1−s)v) over nonnegative v. To evaluate it, divide G sub q of s by s, subtract c sub q, and divide the result by s minus one. The logarithmic main term cancels the double-pole term from smoothing. The amber dot at one marks a removable singularity. There G sub q equals c sub q, and the analytic value of Φ sub q is the derivative at one of the function s mapped to G sub q of s divided by s. The continuation reaches the right half-plane. At a point ρ with real part greater than zero, other than 1, the residue of G sub q is W sub ρ minus U sub ρ, divided by φ of q. The residue of Φ sub q is U sub ρ minus W sub ρ, divided by φ of q times ρ times the quantity one minus ρ. The dark diamond between one half and one is hypothetical. A simple pole there requires unequal total orders U and W for the untwisted and twisted factors, respectively.</desc><g transform="scale(1,-1)">
+several characters have a zero at the same point.</p><figure id="grh-figure-prime-remainders" class="grh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1261" width="640" height="1261" role="img" aria-labelledby="grh-figure-prime-remainders-title" aria-describedby="grh-figure-prime-remainders-desc"><title id="grh-figure-prime-remainders-title">Which poles survive smoothing?</title><desc id="grh-figure-prime-remainders-desc">Two rays compare real parts. For s with real part greater than one, the Dirichlet series and Laplace integral converge absolutely. The series equals s divided by the product of φ of q and the quantity s minus one, plus G sub q of s. The integral is called Φ sub q of s. It integrates R sub q of e to the v times exp((1−s)v) over nonnegative v. To evaluate it, divide G sub q of s by s, subtract c sub q, and divide the result by s minus one. The logarithmic main term cancels the double-pole term from smoothing. The amber dot at one marks a removable singularity. There G sub q equals c sub q, and the analytic value of Φ sub q is the derivative at one of the function s mapped to G sub q of s divided by s. The continuation reaches the right half-plane. At a point ρ with real part greater than zero, other than 1, the residue of G sub q is W sub ρ minus U sub ρ, divided by φ of q. The residue of Φ sub q is U sub ρ minus W sub ρ, divided by φ of q times ρ times the quantity one minus ρ. The dark diamond between one half and one is hypothetical. A simple pole there requires unequal total orders U and W for the untwisted and twisted factors, respectively.</desc><g transform="scale(1,-1)">
 <g transform="matrix(1,0,0,1,320,-35)">
 <text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="33" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Which poles survive smoothing?</text>
 </g>
@@ -10290,8 +10322,8 @@ several characters have a zero at the same point.</p><figure id="grh-figure-prim
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>= [G</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">q</tspan><tspan>(s)/s − c</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">q</tspan><tspan>]/(s − 1)</tspan></text>
 
 </g>
-<g transform="matrix(1,0,0,1,320,-716)">
-<path d="M-284 83 L284 83 A12 12 0 0 0 296 71 L296 -71 A12 12 0 0 0 284 -83 L-284 -83 A12 12 0 0 0 -296 -71 L-296 71 A12 12 0 0 0 -284 83 Z" fill="rgb(255,241,223)" fill-opacity="1"/>
+<g transform="matrix(1,0,0,1,320,-738.5)">
+<path d="M-284 105.5 L284 105.5 A12 12 0 0 0 296 93.5 L296 -93.5 A12 12 0 0 0 284 -105.5 L-284 -105.5 A12 12 0 0 0 -296 -93.5 L-296 93.5 A12 12 0 0 0 -284 105.5 Z" fill="rgb(255,241,223)" fill-opacity="1"/>
 </g>
 <g transform="matrix(1,0,0,1,54,-665)">
 <path d="M8 0 A8 8 0 0 1 -8 0 A8 8 0 0 1 8 0 Z" fill="rgb(143,74,22)" fill-opacity="1"/>
@@ -10300,40 +10332,128 @@ several characters have a zero at the same point.</p><figure id="grh-figure-prim
 <g transform="matrix(1,0,0,1,77,-665)">
 <text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Removable singularity at one</text>
 </g>
-<g transform="matrix(1,0,0,1,320,-717)">
+<g transform="matrix(1,0,0,1,320,-708)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>G</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">q</tspan><tspan>(1) = c</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">q</tspan></text>
 
 </g>
-<g transform="matrix(1,0,0,1,320,-764)">
-<text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>Φ</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">q</tspan><tspan>(1) = (G</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">q</tspan><tspan>(s)/s)′|</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">s=1</tspan></text>
-
+<g transform="matrix(1,0,0,1,189.7777,-796.0537)">
+<g class="grh-math" data-label="Φ_q(1) = (G_q(s)/s)′|_s=1" stroke="none">
+<g transform="matrix(1,0,0,1,0,0)">
+<g transform="matrix(1,0,0,1,0,10.0537)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="29" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Φ</text>
 </g>
-<g transform="matrix(1,0,0,1,320,-1007.5)">
+</g>
+<g class="grh-sub">
+<g transform="matrix(1,0,0,1,24.0932,-5.4288)">
+<g transform="matrix(1,0,0,1,0,7.8419)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22.62" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">q</text>
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,37.9104,0)">
+<g transform="matrix(1,0,0,1,0,10.0537)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="29" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">(1)</text>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,81.4089,0)">
+<g transform="matrix(1,0,0,1,0,10.0537)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="29" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">=</text>
+</g>
+</g>
+<g class="grh-delim">
+<g transform="matrix(1,0,0,1,106.3999,-11.8727)">
+<g transform="matrix(1,0,0,2.8696,0,0)">
+<g transform="matrix(1,0,0,1,0,10.0537)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="29" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">(</text>
+</g>
+</g>
+</g>
+<g class="grh-frac">
+<g class="grh-num">
+<g transform="matrix(1,0,0,1,121.2772,25.6748)">
+<g transform="matrix(1,0,0,1,0,10.0537)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="29" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">G</text>
+</g>
+</g>
+<g class="grh-sub">
+<g transform="matrix(1,0,0,1,144.1243,20.246)">
+<g transform="matrix(1,0,0,1,0,7.8419)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22.62" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">q</text>
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,157.9415,25.6748)">
+<g transform="matrix(1,0,0,1,0,10.0537)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="29" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">(s)</text>
+</g>
+</g>
+</g>
+<g class="grh-rule">
+<g transform="matrix(1,0,0,1,157.3308,9.6431)">
+<path d="M-38.3736 -1.2688 L38.3736 -1.2688 L38.3736 1.2688 L-38.3736 1.2688 Z" fill="rgb(24,38,59)" fill-opacity="1"/>
+</g>
+</g>
+<g class="grh-den">
+<g transform="matrix(1,0,0,1,149.2666,-11.8843)">
+<g transform="matrix(1,0,0,1,0,10.0537)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="29" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">s</text>
+</g>
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,198.6044,-11.8727)">
+<g transform="matrix(1,0,0,2.8696,0,0)">
+<g transform="matrix(1,0,0,1,0,10.0537)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="29" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">)</text>
+</g>
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,208.2616,28.4768)">
+<g transform="matrix(1,0,0,1,0,10.0537)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="29" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">′</text>
+</g>
+</g>
+<g class="grh-bar">
+<g transform="matrix(1,0,0,1,218.6445,9.6431)">
+<path d="M-1.1102 -39.9454 L1.1102 -39.9454 L1.1102 39.9454 L-1.1102 39.9454 Z" fill="rgb(24,38,59)" fill-opacity="1"/>
+</g>
+</g>
+<g class="grh-sub">
+<g transform="matrix(1,0,0,1,222.0747,-31.1723)">
+<g transform="matrix(1,0,0,1,0,7.8419)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="22.62" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">s=1</text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,320,-1052.5)">
 <path d="M-284 184.5 L284 184.5 A12 12 0 0 0 296 172.5 L296 -172.5 A12 12 0 0 0 284 -184.5 L-284 -184.5 A12 12 0 0 0 -296 -172.5 L-296 172.5 A12 12 0 0 0 -284 184.5 Z" fill="rgb(237,243,252)" fill-opacity="1"/>
 </g>
-<g transform="matrix(1,0,0,1,44,-855)">
+<g transform="matrix(1,0,0,1,44,-900)">
 <text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Meromorphic continuation</text>
 </g>
-<g transform="matrix(1,0,0,1,44,-902)">
+<g transform="matrix(1,0,0,1,44,-947)">
 <text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="25" font-weight="normal" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Residues for Re ρ &gt; 0,  ρ ≠ 1</text>
 </g>
-<g transform="matrix(1,0,0,1,320,-955)">
+<g transform="matrix(1,0,0,1,320,-1000)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>Res</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ρ</tspan><tspan> G</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">q</tspan><tspan> = (W</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ρ</tspan><tspan> − U</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ρ</tspan><tspan>)/φ(q)</tspan></text>
 
 </g>
-<g transform="matrix(1,0,0,1,320,-1011)">
+<g transform="matrix(1,0,0,1,320,-1056)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>Res</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ρ</tspan><tspan> Φ</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">q</tspan><tspan> = (U</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ρ</tspan><tspan> − W</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ρ</tspan><tspan>)/[φ(q)ρ(1 − ρ)]</tspan></text>
 
 </g>
-<path d="M44 -1050 L596 -1050" fill="none" stroke="rgb(255,255,255)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
-<g transform="matrix(1,0,0,1,58,-1095)">
+<path d="M44 -1095 L596 -1095" fill="none" stroke="rgb(255,255,255)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+<g transform="matrix(1,0,0,1,58,-1140)">
 <path d="M0 9 L9 0 L0 -9 L-9 0 Z" fill="rgb(24,38,59)" fill-opacity="1"/>
 <path d="M0 9 L9 0 L0 -9 L-9 0 Z" fill="none" stroke="rgb(255,255,255)" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
-<g transform="matrix(1,0,0,1,82,-1095)">
+<g transform="matrix(1,0,0,1,82,-1140)">
 <text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="25" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Hypothetical point with ½ &lt; Re ρ &lt; 1</text>
 </g>
-<g transform="matrix(1,0,0,1,320,-1152)">
+<g transform="matrix(1,0,0,1,320,-1197)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>Possible simple pole only if U</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ρ</tspan><tspan> ≠ W</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ρ</tspan></text>
 
 </g>

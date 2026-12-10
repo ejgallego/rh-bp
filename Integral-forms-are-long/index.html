@@ -3610,6 +3610,38 @@ and its border extension paints the outline triangle with the box's border color
   white-space: pre-wrap;
 }
 
+</style><style>.grh-figure {
+  --grh-paint-ink: var(--bp-color-text-strong, rgb(24,38,59));
+  --grh-paint-muted: var(--bp-color-text-subtle, rgb(70,88,115));
+  --grh-paint-outline: var(--bp-color-text-faint, rgb(115,134,160));
+  --grh-paint-blue: rgb(23,72,139);
+  --grh-paint-blue-tint: var(--bp-color-focus-surface, rgb(237,243,252));
+  --grh-paint-teal: rgb(17,107,102);
+  --grh-paint-teal-tint: rgb(232,244,241);
+  --grh-paint-amber: var(--bp-color-status-warning-strong, rgb(143,74,22));
+  --grh-paint-amber-tint: var(--bp-color-surface-warn, rgb(255,241,223));
+  --grh-paint-surface: var(--bp-color-surface, rgb(255,255,255));
+}
+.grh-figure [fill="rgb(24,38,59)"] { fill: var(--grh-paint-ink); }
+.grh-figure [stroke="rgb(24,38,59)"] { stroke: var(--grh-paint-ink); }
+.grh-figure [fill="rgb(70,88,115)"] { fill: var(--grh-paint-muted); }
+.grh-figure [stroke="rgb(70,88,115)"] { stroke: var(--grh-paint-muted); }
+.grh-figure [fill="rgb(115,134,160)"] { fill: var(--grh-paint-outline); }
+.grh-figure [stroke="rgb(115,134,160)"] { stroke: var(--grh-paint-outline); }
+.grh-figure [fill="rgb(23,72,139)"] { fill: var(--grh-paint-blue); }
+.grh-figure [stroke="rgb(23,72,139)"] { stroke: var(--grh-paint-blue); }
+.grh-figure [fill="rgb(237,243,252)"] { fill: var(--grh-paint-blue-tint); }
+.grh-figure [stroke="rgb(237,243,252)"] { stroke: var(--grh-paint-blue-tint); }
+.grh-figure [fill="rgb(17,107,102)"] { fill: var(--grh-paint-teal); }
+.grh-figure [stroke="rgb(17,107,102)"] { stroke: var(--grh-paint-teal); }
+.grh-figure [fill="rgb(232,244,241)"] { fill: var(--grh-paint-teal-tint); }
+.grh-figure [stroke="rgb(232,244,241)"] { stroke: var(--grh-paint-teal-tint); }
+.grh-figure [fill="rgb(143,74,22)"] { fill: var(--grh-paint-amber); }
+.grh-figure [stroke="rgb(143,74,22)"] { stroke: var(--grh-paint-amber); }
+.grh-figure [fill="rgb(255,241,223)"] { fill: var(--grh-paint-amber-tint); }
+.grh-figure [stroke="rgb(255,241,223)"] { stroke: var(--grh-paint-amber-tint); }
+.grh-figure [fill="rgb(255,255,255)"] { fill: var(--grh-paint-surface); }
+.grh-figure [stroke="rgb(255,255,255)"] { stroke: var(--grh-paint-surface); }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 
 .bp_build_metadata {
@@ -3672,60 +3704,6 @@ and its border extension paints the outline triangle with the box's border color
   .bp_build_metadata {
     justify-content: flex-start;
   }
-}
-</style><style>
-.grh-cutoff-explorer {
-  max-inline-size: min(100%, 30rem);
-  margin: 1.25rem auto;
-}
-.grh-cutoff-explorer fieldset { margin: .5rem 0; border: 0; padding: 0; }
-.grh-cutoff-explorer label { display: inline-flex; gap: .25rem; padding: .35rem .65rem .35rem 0; }
-.grh-cutoff-explorer img { display: block; width: 100%; background: white; }
-.grh-cutoff-explorer output { display: block; margin: .4rem 0; }
-@media screen { #grh-figure-cutoff-kernel.exploring { display: none; } }
-@media print { .grh-cutoff-explorer { display: none; } }
-.grh-figure {
-  max-inline-size: min(100%, 30rem);
-  margin-block: 1.75rem;
-  margin-inline: auto;
-}
-/* Lay figure text out from unrounded font metrics, so label widths scale exactly with the figure
-   and match the advances Lean measures (Chromium otherwise rounds advances at small sizes). */
-.grh-figure text {
-  text-rendering: geometricPrecision;
-}
-.grh-figure > svg {
-  display: block;
-  box-sizing: border-box;
-  inline-size: 100%;
-  block-size: auto;
-  background: var(--bp-color-surface, #ffffff);
-  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
-  border-radius: var(--bp-radius-lg, 0.5rem);
-}
-/* Keep linked figure titles below the view controls after a fragment jump. */
-#grh-figure-exchange {
-  scroll-margin-top: max(8rem, calc(64rem - 100dvh));
-}
-/* The taller completion diagram needs more clearance when Reader controls wrap. */
-#grh-figure-long-forms {
-  scroll-margin-top: max(8rem, calc(86rem - 100dvh));
-}
-#grh-figure-spine .grh-spine-link {
-  cursor: pointer;
-}
-#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
-  text-decoration: underline;
-}
-#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
-  stroke: #18263b;
-  stroke-width: 5;
-}
-.grh-figure > figcaption {
-  color: var(--bp-color-text-muted, #334155);
-  margin-block-start: .65rem;
-  line-height: 1.5;
-  font-size: .95em;
 }
 </style><style>/* verso-blueprint stylesheet, rank 3 */
 .bp_summary {
@@ -3991,6 +3969,60 @@ and its border extension paints the outline triangle with the box's border color
     padding-left: 0.6rem;
     padding-right: 0.6rem;
   }
+}
+</style><style>
+.grh-cutoff-explorer {
+  max-inline-size: min(100%, 30rem);
+  margin: 1.25rem auto;
+}
+.grh-cutoff-explorer fieldset { margin: .5rem 0; border: 0; padding: 0; }
+.grh-cutoff-explorer label { display: inline-flex; gap: .25rem; padding: .35rem .65rem .35rem 0; }
+.grh-cutoff-explorer img { display: block; width: 100%; background: white; }
+.grh-cutoff-explorer output { display: block; margin: .4rem 0; }
+@media screen { #grh-figure-cutoff-kernel.exploring { display: none; } }
+@media print { .grh-cutoff-explorer { display: none; } }
+.grh-figure {
+  max-inline-size: min(100%, 30rem);
+  margin-block: 1.75rem;
+  margin-inline: auto;
+}
+/* Lay figure text out from unrounded font metrics, so label widths scale exactly with the figure
+   and match the advances Lean measures (Chromium otherwise rounds advances at small sizes). */
+.grh-figure text {
+  text-rendering: geometricPrecision;
+}
+.grh-figure > svg {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  background: var(--bp-color-surface, #ffffff);
+  border: 1px solid var(--bp-color-border-panel, #dbe4ee);
+  border-radius: var(--bp-radius-lg, 0.5rem);
+}
+/* Keep linked figure titles below the view controls after a fragment jump. */
+#grh-figure-exchange {
+  scroll-margin-top: max(8rem, calc(64rem - 100dvh));
+}
+/* The taller completion diagram needs more clearance when Reader controls wrap. */
+#grh-figure-long-forms {
+  scroll-margin-top: max(8rem, calc(86rem - 100dvh));
+}
+#grh-figure-spine .grh-spine-link {
+  cursor: pointer;
+}
+#grh-figure-spine .grh-spine-link:is(:hover, :focus-visible) text {
+  text-decoration: underline;
+}
+#grh-figure-spine .grh-spine-link:focus-visible > g:first-child > path[stroke] {
+  stroke: #18263b;
+  stroke-width: 5;
+}
+.grh-figure > figcaption {
+  color: var(--bp-color-text-muted, #334155);
+  margin-block-start: .65rem;
+  line-height: 1.5;
+  font-size: .95em;
 }
 </style><style>
 .namedocs {
@@ -9912,91 +9944,275 @@ family.</p><p>To compare twisted and untwisted covolumes, first use
 <code class="bp_math inline">Z(\xi)=\det(\Theta_\xi^*\Theta_\xi)</code> is the Gram determinant of the images of an orthonormal basis
 of the full target space. The auxiliary forms supply the missing vectors, and the height
 estimate controls the determinant ratio. Both enter the
-<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses-long-005Fforms-005Fcompletion-005Fcost----statement" data-bp-preview-title="Theorem 8.3.2" data-bp-preview-key="long_forms_completion_cost--statement" data-bp-preview-header-label="long_forms_completion_cost" data-bp-preview-header-href="The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement" data-bp-preview-eyebrow="Reference" data-bp-preview-status-symbol="✓" data-bp-preview-status-class="proved"><a href="The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement" title="long_forms_completion_cost">bound with an explicit completion cost</a></span></span>.</p><figure id="grh-figure-long-forms" class="grh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1118" width="640" height="1118" role="img" aria-labelledby="grh-figure-long-forms-title" aria-describedby="grh-figure-long-forms-desc"><title id="grh-figure-long-forms-title">Why a nearly full family is long</title><desc id="grh-figure-long-forms-desc">Complete the n independent forms to a basis with n′ auxiliary forms, one per missing dimension. The lifted Gram determinant is the squared volume Z of the whole lift times a basis determinant that cancels between twists. Choose the local twists supplied by the inverse-height estimate. At each pair ι, use the same twist for both ratios. The family of twisted to untwisted squared-volume ratios has height at most c + 2δ + n′(2x₁²b² + b). The reciprocal family has height at most the target dimension times (b + S − M), where M is the main amount and S = f a (log b)⁴. Their pointwise product is one, so the two signed upper bounds sum to at least zero. Near-full rank gives at most 4/b² times the target dimension in missing directions. Since 4(2x₁² + 1/b) ≤ b, completion costs at most b times the target dimension. Using b ≤ S for both error terms gives c + 2δ at least the target dimension times (M − 3S).</desc><g transform="scale(1,-1)">
-<g transform="matrix(1,0,0,1,320,-35)">
+<span><span class="bp_inline_preview_ref" data-bp-preview-id="bp-uses-long-005Fforms-005Fcompletion-005Fcost----statement" data-bp-preview-title="Theorem 8.3.2" data-bp-preview-key="long_forms_completion_cost--statement" data-bp-preview-header-label="long_forms_completion_cost" data-bp-preview-header-href="The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement" data-bp-preview-eyebrow="Reference" data-bp-preview-status-symbol="✓" data-bp-preview-status-class="proved"><a href="The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement" title="long_forms_completion_cost">bound with an explicit completion cost</a></span></span>.</p><figure id="grh-figure-long-forms" class="grh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1046" width="640" height="1046" role="img" aria-labelledby="grh-figure-long-forms-title" aria-describedby="grh-figure-long-forms-desc"><title id="grh-figure-long-forms-title">Why a nearly full family is long</title><desc id="grh-figure-long-forms-desc">Complete the n independent forms to a basis with n′ auxiliary forms, one per missing dimension. The lifted Gram determinant is the squared volume Z of the whole lift times a basis determinant that cancels between twists. Choose the local twists supplied by the inverse-height estimate. At each pair ι, use the same twist for both ratios. The family of twisted to untwisted squared-volume ratios has height at most c + 2δ + n′(2x₁²b² + b). The reciprocal family has height at most the target dimension times (b + S − M), where M is the main amount and S = f a (log b)⁴. Their pointwise product is one, so the two signed upper bounds sum to at least zero. Near-full rank gives at most 4/b² times the target dimension in missing directions. Since 4(2x₁² + 1/b) ≤ b, completion costs at most b times the target dimension. Using b ≤ S for both error terms gives c + 2δ at least the target dimension times (M − 3S).</desc><g transform="scale(1,-1)">
+<g transform="matrix(1,0,0,1,320,-522.8696)">
+<g transform="matrix(1,0,0,1,-0,486.7758)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="32" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Why a nearly full family is long</text>
 </g>
-<g transform="matrix(1,0,0,1,320,-162)">
-<path d="M-284 90 L284 90 A12 12 0 0 0 296 78 L296 -78 A12 12 0 0 0 284 -90 L-284 -90 A12 12 0 0 0 -296 -78 L-296 78 A12 12 0 0 0 -284 90 Z" fill="rgb(237,243,252)" fill-opacity="1"/>
 </g>
-<g transform="matrix(1,0,0,1,44,-101)">
-<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Complete the basis</text>
+<g transform="matrix(1,0,0,1,0,-28.8749)">
 </g>
-<g transform="matrix(1,0,0,1,320,-151)">
+<g transform="matrix(1,0,0,1,0,-113.0817)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<path d="M-216.0747 73.2069 L216.0747 73.2069 A12 12 0 0 0 228.0747 61.2069 L228.0747 -61.2069 A12 12 0 0 0 216.0747 -73.2069 L-216.0747 -73.2069 A12 12 0 0 0 -228.0747 -61.2069 L-228.0747 61.2069 A12 12 0 0 0 -216.0747 73.2069 Z" fill="rgb(237,243,252)" fill-opacity="1"/>
+<g transform="matrix(1,0,0,1,0,-0)">
+<g transform="matrix(1,0,0,1,-0,45.0028)">
+<g transform="matrix(1,0,0,1,-80.2939,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(23,72,139)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Complete the basis</text>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,-40.4198)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="30" fill="rgb(24,38,59)"><tspan>n forms  +  n′ auxiliary forms</tspan></text>
 
 </g>
-<g transform="matrix(1,0,0,1,320,-202)">
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,-82.8934)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="31" fill="rgb(23,72,139)"><tspan>n′ = d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan> − n</tspan></text>
 
 </g>
-<g transform="matrix(1,0,0,1,320,-278)">
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,-195.2886)">
+</g>
+<g transform="matrix(1,0,0,1,0,-213.7369)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="25" font-weight="normal" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">The basis factor cancels between twists.</text>
 </g>
-<g transform="matrix(1,0,0,1,320,-330)">
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,-235.5919)">
+</g>
+<g transform="matrix(1,0,0,1,0,-260.9962)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="31" fill="rgb(24,38,59)"><tspan>Z(ξ) = det(Θ</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ξ</tspan><tspan baseline-shift="0.44em" font-size="0.78em">∗</tspan><tspan>Θ</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ξ</tspan><tspan>)</tspan></text>
 
 </g>
-<path d="M24 -361 L616 -361" fill="none" stroke="rgb(115,134,160)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
-<g transform="matrix(1,0,0,1,44,-396)">
-<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Use the same local twist in both ratios</text>
 </g>
-<g transform="matrix(1,0,0,1,320,-486)">
-<path d="M-284 56 L284 56 A12 12 0 0 0 296 44 L296 -44 A12 12 0 0 0 284 -56 L-284 -56 A12 12 0 0 0 -296 -44 L-296 44 A12 12 0 0 0 -284 56 Z" fill="rgb(232,244,241)" fill-opacity="1"/>
-<path d="M-284 56 L284 56 A12 12 0 0 0 296 44 L296 -44 A12 12 0 0 0 284 -56 L-284 -56 A12 12 0 0 0 -296 -44 L-296 44 A12 12 0 0 0 -284 56 Z" fill="none" stroke="rgb(17,107,102)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
-<g transform="matrix(1,0,0,1,320,-459)">
+<g transform="matrix(1,0,0,1,0,-289.9165)">
+</g>
+<g transform="matrix(1,0,0,1,0,-300.4165)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<path d="M-296 -0 L296 -0" fill="none" stroke="rgb(115,134,160)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,-310.9165)">
+</g>
+<g transform="matrix(1,0,0,1,0,-331.1206)">
+<g transform="matrix(1,0,0,1,-30.6929,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Use the same local twist in both ratios</text>
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,-355.2026)">
+</g>
+<g transform="matrix(1,0,0,1,0,-416.3616)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<path d="M-219.1064 52.1591 L219.1064 52.1591 A12 12 0 0 0 231.1064 40.1591 L231.1064 -40.1591 A12 12 0 0 0 219.1064 -52.1591 L-219.1064 -52.1591 A12 12 0 0 0 -231.1064 -40.1591 L-231.1064 40.1591 A12 12 0 0 0 -219.1064 52.1591 Z" fill="rgb(232,244,241)" fill-opacity="1"/>
+<path d="M-219.1064 52.1591 L219.1064 52.1591 A12 12 0 0 0 231.1064 40.1591 L231.1064 -40.1591 A12 12 0 0 0 219.1064 -52.1591 L-219.1064 -52.1591 A12 12 0 0 0 -231.1064 -40.1591 L-231.1064 40.1591 A12 12 0 0 0 -219.1064 52.1591 Z" fill="none" stroke="rgb(17,107,102)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+<g transform="matrix(1,0,0,1,0,-0)">
+<g transform="matrix(1,0,0,1,-0,23.1991)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(17,107,102)"><tspan>Z(ξ</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ι</tspan><tspan>) / Z(1)</tspan></text>
 
 </g>
-<g transform="matrix(1,0,0,1,320,-509)">
+</g>
+<g transform="matrix(1,0,0,1,0,-41.1591)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>Height ≤ c + 2δ + n′(2x₁²b² + b)</tspan></text>
 
 </g>
-<g transform="matrix(1,0,0,1,320,-613)">
-<path d="M-284 56 L284 56 A12 12 0 0 0 296 44 L296 -44 A12 12 0 0 0 284 -56 L-284 -56 A12 12 0 0 0 -296 -44 L-296 44 A12 12 0 0 0 -284 56 Z" fill="rgb(237,243,252)" fill-opacity="1"/>
-<path d="M-284 56 L284 56 A12 12 0 0 0 296 44 L296 -44 A12 12 0 0 0 284 -56 L-284 -56 A12 12 0 0 0 -296 -44 L-296 44 A12 12 0 0 0 -284 56 Z" fill="none" stroke="rgb(23,72,139)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
-<g transform="matrix(1,0,0,1,320,-587)">
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,52.1591)">
+</g>
+<g transform="matrix(1,0,0,1,0,-52.1591)">
+</g>
+<g transform="matrix(1,0,0,1,231.1064,0)">
+</g>
+<g transform="matrix(1,0,0,1,-231.1064,0)">
+</g>
+<g transform="matrix(1,0,0,1,231.1064,52.1591)">
+</g>
+<g transform="matrix(1,0,0,1,-231.1064,52.1591)">
+</g>
+<g transform="matrix(1,0,0,1,231.1064,-52.1591)">
+</g>
+<g transform="matrix(1,0,0,1,-231.1064,-52.1591)">
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,-476.5207)">
+</g>
+<g transform="matrix(1,0,0,1,0,-536.6798)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<path d="M-219.1064 52.1591 L219.1064 52.1591 A12 12 0 0 0 231.1064 40.1591 L231.1064 -40.1591 A12 12 0 0 0 219.1064 -52.1591 L-219.1064 -52.1591 A12 12 0 0 0 -231.1064 -40.1591 L-231.1064 40.1591 A12 12 0 0 0 -219.1064 52.1591 Z" fill="rgb(237,243,252)" fill-opacity="1"/>
+<path d="M-219.1064 52.1591 L219.1064 52.1591 A12 12 0 0 0 231.1064 40.1591 L231.1064 -40.1591 A12 12 0 0 0 219.1064 -52.1591 L-219.1064 -52.1591 A12 12 0 0 0 -231.1064 -40.1591 L-231.1064 40.1591 A12 12 0 0 0 -219.1064 52.1591 Z" fill="none" stroke="rgb(23,72,139)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+<g transform="matrix(1,0,0,1,0,-0)">
+<g transform="matrix(1,0,0,1,-0,23.1991)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(23,72,139)"><tspan>Z(1) / Z(ξ</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">ι</tspan><tspan>)</tspan></text>
 
 </g>
-<g transform="matrix(1,0,0,1,320,-637)">
+</g>
+<g transform="matrix(1,0,0,1,0,-41.1591)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>Height ≤ d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>(b + S − M)</tspan></text>
 
 </g>
-<g transform="matrix(1,0,0,1,320,-707)">
+</g>
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,52.1591)">
+</g>
+<g transform="matrix(1,0,0,1,0,-52.1591)">
+</g>
+<g transform="matrix(1,0,0,1,231.1064,0)">
+</g>
+<g transform="matrix(1,0,0,1,-231.1064,0)">
+</g>
+<g transform="matrix(1,0,0,1,231.1064,52.1591)">
+</g>
+<g transform="matrix(1,0,0,1,-231.1064,52.1591)">
+</g>
+<g transform="matrix(1,0,0,1,231.1064,-52.1591)">
+</g>
+<g transform="matrix(1,0,0,1,-231.1064,-52.1591)">
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,-599.8389)">
+</g>
+<g transform="matrix(1,0,0,1,0,-621.4209)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="28" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Pointwise product = 1</text>
 </g>
-<g transform="matrix(1,0,0,1,320,-747)">
+<g transform="matrix(1,0,0,1,0,10.5821)">
+</g>
+<g transform="matrix(1,0,0,1,0,-15.6405)">
+</g>
+<g transform="matrix(1,0,0,1,145.0791,0)">
+</g>
+<g transform="matrix(1,0,0,1,-145.0791,0)">
+</g>
+<g transform="matrix(1,0,0,1,145.0791,10.5821)">
+</g>
+<g transform="matrix(1,0,0,1,-145.0791,10.5821)">
+</g>
+<g transform="matrix(1,0,0,1,145.0791,-15.6405)">
+</g>
+<g transform="matrix(1,0,0,1,-145.0791,-15.6405)">
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,-644.0614)">
+</g>
+<g transform="matrix(1,0,0,1,0,-659.7538)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" font-style="normal" fill="rgb(70,88,115)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">The two signed height bounds sum to at least zero.</text>
 </g>
-<g transform="matrix(1,0,0,1,320,-797)">
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,-679.5004)">
+</g>
+<g transform="matrix(1,0,0,1,0,-697.4604)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>(M − S − b) ≤ c + 2δ + n′(2x₁²b² + b)</tspan></text>
 
 </g>
-<path d="M24 -838 L616 -838" fill="none" stroke="rgb(115,134,160)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
-<g transform="matrix(1,0,0,1,44,-871)">
-<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="start" dominant-baseline="central" transform="scale(1,-1)">Absorb the two error terms</text>
 </g>
-<g transform="matrix(1,0,0,1,320,-915)">
+</g>
+<g transform="matrix(1,0,0,1,0,-723.6595)">
+</g>
+<g transform="matrix(1,0,0,1,0,-734.1595)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<path d="M-296 -0 L296 -0" fill="none" stroke="rgb(115,134,160)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,-744.6595)">
+</g>
+<g transform="matrix(1,0,0,1,0,-764.8636)">
+<g transform="matrix(1,0,0,1,-101.97,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
+<text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" font-style="normal" fill="rgb(143,74,22)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Absorb the two error terms</text>
+</g>
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,-787.9456)">
+</g>
+<g transform="matrix(1,0,0,1,0,-806.9055)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="29" fill="rgb(24,38,59)"><tspan>n′ ≤ 4d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>/b²     4(2x₁² + 1/b) ≤ b ≤ S</tspan></text>
 
 </g>
-<g transform="matrix(1,0,0,1,320,-959)">
+</g>
+</g>
+<g transform="matrix(1,0,0,1,0,-829.1046)">
+</g>
+<g transform="matrix(1,0,0,1,0,-845.6867)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="28" fill="rgb(24,38,59)"><tspan>n′(2x₁²b² + b) ≤ 4d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>(2x₁² + 1/b) ≤ d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan> b</tspan></text>
 
 </g>
-<g transform="matrix(1,0,0,1,320,-1048.5)">
-<path d="M-284 51.5 L284 51.5 A12 12 0 0 0 296 39.5 L296 -39.5 A12 12 0 0 0 284 -51.5 L-284 -51.5 A12 12 0 0 0 -296 -39.5 L-296 39.5 A12 12 0 0 0 -284 51.5 Z" fill="rgb(255,241,223)" fill-opacity="1"/>
-<path d="M-284 51.5 L284 51.5 A12 12 0 0 0 296 39.5 L296 -39.5 A12 12 0 0 0 284 -51.5 L-284 -51.5 A12 12 0 0 0 -296 -39.5 L-296 39.5 A12 12 0 0 0 -284 51.5 Z" fill="none" stroke="rgb(143,74,22)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
-<g transform="matrix(1,0,0,1,320,-1026)">
+</g>
+<g transform="matrix(1,0,0,1,0,-871.3272)">
+</g>
+<g transform="matrix(1,0,0,1,0,-933.4863)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<path d="M-233.3301 52.1591 L233.3301 52.1591 A12 12 0 0 0 245.3301 40.1591 L245.3301 -40.1591 A12 12 0 0 0 233.3301 -52.1591 L-233.3301 -52.1591 A12 12 0 0 0 -245.3301 -40.1591 L-245.3301 40.1591 A12 12 0 0 0 -233.3301 52.1591 Z" fill="rgb(255,241,223)" fill-opacity="1"/>
+<path d="M-233.3301 52.1591 L233.3301 52.1591 A12 12 0 0 0 245.3301 40.1591 L245.3301 -40.1591 A12 12 0 0 0 233.3301 -52.1591 L-233.3301 -52.1591 A12 12 0 0 0 -245.3301 -40.1591 L-245.3301 40.1591 A12 12 0 0 0 -233.3301 52.1591 Z" fill="none" stroke="rgb(143,74,22)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+<g transform="matrix(1,0,0,1,0,-0)">
+<g transform="matrix(1,0,0,1,-0,21.3094)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)" xml:space="preserve" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="34" fill="rgb(143,74,22)"><tspan>d</tspan><tspan baseline-shift="-0.24em" font-size="0.78em">T</tspan><tspan>(M − 3S) ≤ c + 2δ</tspan></text>
 
 </g>
-<g transform="matrix(1,0,0,1,320,-1080)">
+</g>
+<g transform="matrix(1,0,0,1,0,-42.0624)">
+<g transform="matrix(1,0,0,1,-0,0)">
+<g transform="matrix(1,0,0,1,0,-0)">
 <text x="0" y="0" font-family="GRH Figure Sans, Liberation Sans, Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="bold" font-style="normal" fill="rgb(24,38,59)" text-anchor="middle" dominant-baseline="central" transform="scale(1,-1)">Theorem C · joint bound for the family</text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<path d="M233.1064 70.4141 L253.1064 70.4141 L253.1064 -134.6451 L155.0791 -134.6451" fill="none" stroke="rgb(115,134,160)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+<path d="M162.4476 -131.5298 L155.0791 -134.6451 L162.4476 -137.7605" fill="none" stroke="rgb(115,134,160)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+<path d="M233.1064 -49.904 L253.1064 -49.904 L253.1064 -134.6451 L155.0791 -134.6451" fill="none" stroke="rgb(115,134,160)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
+<path d="M162.4476 -131.5298 L155.0791 -134.6451 L162.4476 -137.7605" fill="none" stroke="rgb(115,134,160)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="none"/>
 </g>
 </g></svg><figcaption>Fix admissible data. Suppose the independent forms span at least a fraction 1 − 4/b² of the target dimension. Here M is the main amount and S = f a (log b)⁴. The certificates c (V in the overview) and δ bound the logarithm of the squared covolume and the logarithmic index of this same family. The Gram pairing uses ι and its conjugate, hence two index costs. For each height bound, one nonzero multiplier controls the finite-place denominators across all ι. The budget adds a logarithmic bound on the multiplier’s archimedean conjugates to the denominator losses over any finite set of primes.</figcaption></figure><div class="bp_wrapper bp_kind_theorem_wrapper theorem_thmwrapper theorem_thmwrapper theorem-style-plain bp_kind_theorem bp_style_plain" title="long_forms" id="--informal-preview-long_forms--statement" data-bp-owner="long_forms"><div class="bp_heading bp_kind_theorem_heading theorem_thmheading"><div class="bp_heading_title_row bp_heading_title_row_statement"><span class="bp_caption bp_kind_theorem_caption theorem_thmcaption" title="long_forms">Theorem</span><span class="bp_label bp_kind_theorem_label theorem_thmlabel">7.1</span></div><div class="bp_extras thm_header_extras bp_extras_with_group bp_extras_with_uses bp_extras_with_used_by bp_extras_with_code"><span class="bp_extra_slot bp_extra_slot_group"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Group · 14 blocks" data-bp-relation-title="Lower bound (Theorem C)" data-bp-relation-label="determinant_bound"><button type="button" class="bp_relation_chip" title="Other entries in group Lower bound (Theorem C)" aria-haspopup="dialog" aria-expanded="false">group</button><script type="application/json" class="bp-relation-entries">[["Theorem 7.1","long_forms--statement","long_forms","Integral-forms-are-long/#--informal-preview-long_forms--statement",[],false,["✓","proved"],true],["Definition 8.1.1","chain_determinant--statement","chain_determinant","The-determinant-lower-bound/#--informal-preview-chain_determinant--statement",[],true,["✓","proved"],false],["Definition 8.1.2","lift_determinant--statement","lift_determinant","The-determinant-lower-bound/#--informal-preview-lift_determinant--statement",[],false,["✓","proved"],false],["Theorem 8.1.3","exchange_identity--statement","exchange_identity","The-determinant-lower-bound/#--informal-preview-exchange_identity--statement",[],false,["✓","proved"],false],["Lemma 8.1.4","exchange_square--statement","exchange_square","The-determinant-lower-bound/#--informal-preview-exchange_square--statement",[],false,["✓","proved"],false],["Theorem 8.1.5","chain_gram--statement","chain_gram","The-determinant-lower-bound/#--informal-preview-chain_gram--statement",[],false,["✓","proved"],false],["Theorem 8.1.6","chain_determinant_factorization--statement","chain_determinant_factorization","The-determinant-lower-bound/#--informal-preview-chain_determinant_factorization--statement",[],false,["✓","proved"],false],["Definition 8.2.1","regular_twist_family--statement","regular_twist_family","The-determinant-lower-bound/#--informal-preview-regular_twist_family--statement",[],false,["✓","proved"],false],["Lemma 8.2.2","regular_twists_exist--statement","regular_twists_exist","The-determinant-lower-bound/#--informal-preview-regular_twists_exist--statement",[],false,["✓","proved"],false],["Lemma 8.2.3","one_lift_height--statement","one_lift_height","The-determinant-lower-bound/#--informal-preview-one_lift_height--statement",[],false,["✓","proved"],false],["Theorem 8.2.4","good_twist_lift_heights--statement","good_twist_lift_heights","The-determinant-lower-bound/#--informal-preview-good_twist_lift_heights--statement",[],false,["✓","proved"],false],["Lemma 8.2.5","chain_determinant_inverse_height--statement","chain_determinant_inverse_height","The-determinant-lower-bound/#--informal-preview-chain_determinant_inverse_height--statement",[],false,["✓","proved"],false],["Theorem 8.3.1","auxiliary_forms_span--statement","auxiliary_forms_span","The-determinant-lower-bound/#--informal-preview-auxiliary_forms_span--statement",[],false,["✓","proved"],false],["Theorem 8.3.2","long_forms_completion_cost--statement","long_forms_completion_cost","The-determinant-lower-bound/#--informal-preview-long_forms_completion_cost--statement",[],false,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_uses"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Statement uses · 5" data-bp-relation-title="Theorem 7.1" data-bp-relation-label="long_forms" data-bp-relation-href="Integral-forms-are-long/#--informal-preview-long_forms--statement"><button type="button" class="bp_relation_chip" title="Statement dependencies used by long_forms" aria-haspopup="dialog" aria-expanded="false">uses 5</button><script type="application/json" class="bp-relation-entries">[["Definition 9.2","admissible_data--statement","admissible_data","Admissible-data-and-the-target-lattice/#--informal-preview-admissible_data--statement",[],true,["✓","proved"],false],["Definition 9.3","target_lattice--statement","target_lattice","Admissible-data-and-the-target-lattice/#--informal-preview-target_lattice--statement",[],false,["✓","proved"],false],["Definition 10.4","main_amount--statement","main_amount","Prime-sums-and-the-main-amount/#--informal-preview-main_amount--statement",[],false,["✓","proved"],false],["Definition 12.3","index_le--statement","index_le","Twisted-lattices/#--informal-preview-index_le--statement",[],false,["✓","proved"],false],["Definition 12.5","covolume_le--statement","covolume_le","Twisted-lattices/#--informal-preview-covolume_le--statement",[],false,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_used_by"><div class="bp_relation_wrap" data-bp-preview-mode="hover" data-bp-relation-eyebrow="Used by · 1" data-bp-relation-title="Theorem 7.1" data-bp-relation-label="long_forms" data-bp-relation-href="Integral-forms-are-long/#--informal-preview-long_forms--statement"><button type="button" class="bp_relation_chip" title="Reverse dependencies for long_forms" aria-haspopup="dialog" aria-expanded="false">used by 1</button><script type="application/json" class="bp-relation-entries">[["Theorem 3.1","main_inequality--statement","main_inequality","The-main-inequality/#--informal-preview-main_inequality--statement",["p"],true,["✓","proved"],false]]</script></div></span><span class="bp_extra_slot bp_extra_slot_code"><span class="bp_code_summary_preview_root" data-bp-template-preview-root="true" data-bp-template-preview-panel-class="bp_code_summary_preview_panel" data-bp-template-preview-template-selector="template.bp_code_summary_preview_tpl[data-bp-preview-id]" data-bp-template-preview-trigger-selector=".bp_code_summary_preview_wrap_active[data-bp-preview-id]" data-bp-template-preview-key-attr="data-bp-preview-id" data-bp-template-preview-title-attr="data-bp-preview-title" data-bp-template-preview-trigger-bound-attr="data-bp-bound" data-bp-template-preview-mode="hover" data-bp-template-preview-placement="anchored" data-bp-template-preview-close-label="Close Lean code preview" data-bp-template-preview-eyebrow="Lean code"><span class="bp_code_summary_preview_wrap bp_code_summary_preview_wrap_active" data-bp-preview-id="bp-code-summary" data-bp-preview-title="Theorem 7.1" tabindex="0" role="button" aria-label="This block's Lean code checks, and so does everything it relies on. Native statement: passed. Native body: passed. Native Lean requirements: complete. Selected Lean prerequisites complete." data-bp-preview-header-label="long_forms"><span class="bp_code_link bp_code_link_status bp_code_link_status_proved" title="This block's Lean code checks, and so does everything it relies on. Native statement: passed. Native body: passed. Native Lean requirements: complete. Selected Lean prerequisites complete."><span class="bp_code_status_symbol">✓</span><span class="bp_code_link_label">L∃∀N</span></span></span><template class="bp_code_summary_preview_tpl" data-bp-preview-id="bp-code-summary"><div class="bp_code_summary_preview_content"><ul class="bp_code_decl_list"><li class="bp_code_decl_item"><span class="bp_code_decl_mark bp_code_link_status_proved" aria-hidden="true"><span class="bp_code_status_symbol">✓</span></span><span class="bp_code_decl_name"><span class="bp_inline_preview_ref" data-bp-preview-id="bp-lean-code-Informal-002ELeanCodePreview-002ENew-002EData-002Eintegral-005Fforms-005Flong" data-bp-preview-title="New.Data.integral_forms_long" data-bp-preview-key="Informal.LeanCodePreview.New.Data.integral_forms_long" data-bp-preview-eyebrow="Lean declaration"><a href="Integral-forms-are-long/#--informal-external-decl-1106-New___Data___integral_forms_long"><code>New.Data.integral_forms_long</code></a></span></span><span class="bp_code_decl_kind">theorem</span><span class="bp_code_decl_status bp_code_decl_status_ok">complete</span></li></ul><p class="bp_code_summary_status">This block's Lean code checks, and so does everything it relies on.</p></div></template></span><span class="bp_view_switcher" data-bp-view-switcher="long_forms" data-bp-view-default="lean" data-bp-view-default-name="Lean"><span class="bp_view_mark bp_realization_status_linked" data-bp-view-mark="markdown" title="Viewing the Markdown realization: reviewed against Lean" hidden><span class="bp_view_mark_symbol" aria-hidden="true">✓</span><span class="bp_view_mark_name">Markdown</span></span><span class="bp_view_mark bp_realization_status_linked" data-bp-view-mark="reader" title="Viewing the Reader realization: reviewed against Lean" hidden><span class="bp_view_mark_symbol" aria-hidden="true">✓</span><span class="bp_view_mark_name">Reader</span></span><button type="button" class="bp_view_switcher_button" aria-haspopup="menu" aria-expanded="false" title="View this card as another realization (2 more)" aria-label="Switch realization: 2 more"><span class="bp_view_switcher_count">+2</span><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"></path></svg></button><template data-bp-view-menu><div class="bp_view_menu"><div role="menu" aria-label="View long_forms as"><button type="button" role="menuitemradio" aria-checked="false" class="bp_view_choice" data-bp-view-choice="lean" data-bp-view-name="Lean" data-bp-view-symbol="✓" data-bp-view-status="complete" data-bp-view-status-text="complete"><span class="bp_view_choice_check" aria-hidden="true"></span><span class="bp_view_choice_name">Lean</span><span class="bp_view_choice_source"><code>New.<wbr/>Data.<wbr/>integral_<wbr/>forms_<wbr/>long</code></span><span class="bp_realization_status bp_realization_status_complete">✓ complete</span></button><button type="button" role="menuitemradio" aria-checked="false" class="bp_view_choice" data-bp-view-choice="markdown" data-bp-view-name="Markdown" data-bp-view-symbol="✓" data-bp-view-status="linked" data-bp-view-status-text="reviewed against Lean" data-bp-view-informal><span class="bp_view_choice_check" aria-hidden="true"></span><span class="bp_view_choice_name">Markdown</span><span class="bp_view_choice_source"></span><span class="bp_realization_status bp_realization_status_linked">✓ reviewed against Lean</span></button><button type="button" role="menuitemradio" aria-checked="false" class="bp_view_choice" data-bp-view-choice="reader" data-bp-view-name="Reader" data-bp-view-symbol="✓" data-bp-view-status="linked" data-bp-view-status-text="reviewed against Lean"><span class="bp_view_choice_check" aria-hidden="true"></span><span class="bp_view_choice_name">Reader</span><span class="bp_view_choice_source">long_forms.txt</span><span class="bp_realization_status bp_realization_status_linked">✓ reviewed against Lean</span></button></div><div class="bp_view_menu_footer"><label class="bp_view_everywhere"><input type="checkbox" data-bp-view-everywhere/> Use this view on every card</label><span class="bp_view_menu_note">The document's default view is Lean.</span></div></div></template></span></span></div></div><div class="bp_content bp_kind_theorem_content theorem_thmcontent"><p><strong>Theorem C: integral forms are long.</strong> Let <code>y_1, …, y_n</code> be independent target forms with
 <code>n ≥ (1 - 4 / b²) d</code>. Suppose that <code>y</code> has index at most <code>δ</code>: there are <code>δ_l ≥ 0</code> with
