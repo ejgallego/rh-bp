@@ -1,0 +1,10 @@
+**Size of the composite lift.** Let `Ψ` be a chain datum for the trivial twist and `σ` an
+automorphism of `ℂ`. `compositeLift TameChar.one Ψ φ` lifts the form `φ` from the hermitian space
+`X_0` over `E = D.E` to `X_m` by `m = D.m` theta lifts, with the glued tensor as Schwartz data, and
+restricts to `Y_m`; `Gf` denotes finite adelic points. If the values of `σ φ` have squared norm at
+most `exp B`, then those of the `σ`-conjugate of the lift have squared norm at most `exp (B + β)`,
+where `β = h_main - m rem + 2 ∑ gain_p log p + f a log³ b`. Here `h_main = D.mainAmount` is a
+difference of archimedean sizes and prime sums, and `rem = D.totalRemainder` one of prime sums and
+their expected mean `D.mainPrimeSum`, `gain_p` is the divisibility asked at a prime `p < D.x₁` that
+does not split in `ℚ(√-d)`, `f` is the number of infinite places of `E`, and `a = x b` for the
+scales `x`, `b`.

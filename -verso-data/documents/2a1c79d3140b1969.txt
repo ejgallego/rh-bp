@@ -1,0 +1,2 @@
+The number `‖Θ₁ y‖_σ² = ⟨σ Θ₁ y, σ Θ₁ y⟩`, with the product given by the rational matrix
+`L.gramMatrix` on coordinate vectors.

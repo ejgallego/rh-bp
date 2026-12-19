@@ -1,0 +1,2 @@
+The composite lift: the chain of double lifts with the glued tensor of `Ψ` as data, followed by
+the restriction of forms from `X_m` to `Y_m`.

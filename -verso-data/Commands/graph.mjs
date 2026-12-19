@@ -1,4 +1,5 @@
 import * as graphRuntimeCoreModule from "./graph-runtime-core.mjs";
+import { encodeGraphKey } from "./graph-runtime-id.mjs";
 import {
   getGraphData,
   decodeGraphData
@@ -51,25 +52,6 @@ function dotForVariantOptions(variant, options) {
 // then feeds the generated block into the same initializer used by page graphs.
 let runtimeGraphIdCounter = 0;
 
-function htmlIdKey(value) {
-  let out = "";
-  for (const char of String(value || "")) {
-    if (/^[A-Za-z0-9]$/.test(char)) {
-      out += char;
-    } else if (char === "-") {
-      out += "--";
-    } else {
-      out += "-" + char.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
-    }
-  }
-  return out;
-}
-
-function prefixedHtmlId(prefix, value) {
-  const body = htmlIdKey(value);
-  return body ? prefix + "-" + body : prefix;
-}
-
 function graphOptionsFromRenderOptions(options, variants) {
   const opts = options && typeof options === "object" ? options : {};
   const rawOptions =
@@ -112,9 +94,10 @@ function appendJsonScript(doc, parent, className, value) {
   return script;
 }
 
-function graphControlId(data, suffix) {
+function graphControlId(encodedKey, suffix) {
   runtimeGraphIdCounter += 1;
-  return prefixedHtmlId("bp-runtime-graph", (data && data.key ? data.key : "graph") + "-" + runtimeGraphIdCounter) + suffix;
+  // ASCII digits and the doubled hyphen compose with the encoded graph key.
+  return "bp-runtime-graph-" + encodedKey + "--" + runtimeGraphIdCounter + suffix;
 }
 
 function createLegendSection(doc, legend) {
@@ -153,22 +136,23 @@ function createLegendSection(doc, legend) {
   return section;
 }
 
-export function createGraphBlock(graphData, options) {
+export async function createGraphBlock(graphData, options) {
   const opts = options && typeof options === "object" ? options : {};
   const data = decodeGraphData(graphData);
   if (!data) return null;
+  const encodedKey = await encodeGraphKey(data.key);
   const doc = opts.document && typeof opts.document.createElement === "function" ? opts.document : document;
   const variants = data.variants;
   const graphOptions = graphOptionsFromRenderOptions(opts, variants);
   const block = createEl(doc, "div", { class: "bp_graph_fullwidth", "data-bp-graph-source": "runtime" });
   if (opts.layout) block.setAttribute("data-bp-graph-layout", graphLayoutMode(block, opts));
-  const graphViewSelectId = graphControlId(data, "--view");
-  const graphDirectionSelectId = graphControlId(data, "--direction");
-  const graphPackInputId = graphControlId(data, "--pack");
-  const graphPreviewModeSelectId = graphControlId(data, "--preview-mode");
-  const graphPreviewPlacementSelectId = graphControlId(data, "--preview-placement");
-  const graphLegendPanelId = graphControlId(data, "--legend");
-  const graphOptionsPanelId = graphControlId(data, "--options");
+  const graphViewSelectId = graphControlId(encodedKey, "--view");
+  const graphDirectionSelectId = graphControlId(encodedKey, "--direction");
+  const graphPackInputId = graphControlId(encodedKey, "--pack");
+  const graphPreviewModeSelectId = graphControlId(encodedKey, "--preview-mode");
+  const graphPreviewPlacementSelectId = graphControlId(encodedKey, "--preview-placement");
+  const graphLegendPanelId = graphControlId(encodedKey, "--legend");
+  const graphOptionsPanelId = graphControlId(encodedKey, "--options");
   const previewMode = String(opts.previewMode || "pinned");
   const previewPlacement = String(opts.previewPlacement || "docked");
 
@@ -337,27 +321,24 @@ function attachPreviewHandlers(previewUtils, graphBlock, graphContainer, preview
     previewController.hide();
     return;
   }
-  if (!previewController.title || !previewController.body || previewKeys.size === 0) {
+  if (previewKeys.size === 0) {
     previewController.hide();
     return;
   }
-  const show = async function (label, anchorNode) {
-    const requestToken = ++graphState.previewRequestToken;
+  // The surface chooses the preview's typed content or rendered fragment, and drops
+  // a request that a later show or hide supersedes.
+  const show = function (label, anchorNode) {
     const nodeId = anchorNode instanceof Element ? graphNodeId(anchorNode) : "";
     const previewKey = nodeId ? (previewKeys.get(nodeId) || "") : "";
     if (!previewKey) return;
-    const resolved = await previewUtils.resolvePreviewHtml(previewKey);
-    if (resolved && resolved.reason === "semantic-preview-body-missing") return;
-    const html = resolved.html || "";
-    if (requestToken !== graphState.previewRequestToken) return;
-    if (!html) return;
-    graphState.previewActiveNode = anchorNode instanceof Element ? anchorNode : null;
-    previewController.showContent({
+    const anchor = anchorNode instanceof Element ? anchorNode : null;
+    previewController.showPreview({
+      previewKey,
       heading: graphPreviewHeading(graphState.graphData, label, previewKey),
-      headingHref: graphPreviewHref(graphState.graphData, graphState.previewActiveNode, label, previewKey),
+      headingHref: graphPreviewHref(graphState.graphData, anchor, label, previewKey),
       headingTitle: graphPreviewLinkTitle(graphState.graphData, label, previewKey),
-      html: html,
-      anchor: graphState.previewActiveNode
+      anchor,
+      onShown: function () { graphState.previewActiveNode = anchor; }
     });
   };
   const canPreviewNode = function (node) {
@@ -383,10 +364,7 @@ function attachPreviewHandlers(previewUtils, graphBlock, graphContainer, preview
   });
   const showFromNode = function (node) {
     if (!(node instanceof Element) || !canPreviewNode(node)) return false;
-    if (graphState.previewActiveNode === node && !previewController.panel.hidden) {
-      previewController.position(node);
-      return true;
-    }
+    // Reselecting the visible node must supersede any other pending preview.
     const label = graphNodeLabel(node);
     show(label, node);
     return true;
@@ -522,23 +500,7 @@ function bindGraphPopover(previewUtils, graphBlock, buttonSelector, panelSelecto
     close: popoverClose,
     boundAttr: boundAttr,
     offset: 8,
-    position: function (_controller, rootNode, triggerNode, panelNode) {
-      if (!(rootNode instanceof Element)) return;
-      if (!(triggerNode instanceof Element)) return;
-      if (!(panelNode instanceof HTMLElement)) return;
-      const rootRect = rootNode.getBoundingClientRect();
-      const triggerRect = triggerNode.getBoundingClientRect();
-      const top = Math.max(0, Math.round(triggerRect.bottom - rootRect.top + 8));
-      panelNode.style.top = top + "px";
-      if (rootRect.width <= 720) {
-        panelNode.style.left = "0px";
-        panelNode.style.right = "0px";
-        return;
-      }
-      const right = Math.max(0, Math.round(rootRect.right - triggerRect.right));
-      panelNode.style.left = "";
-      panelNode.style.right = right + "px";
-    }
+    responsive: true
   });
 }
 
@@ -632,7 +594,6 @@ export function initGraphBlock(previewUtils, graphBlock, options) {
           placement: previewPanelBehavior.placement
         },
         onHide: function () {
-          graphState.previewRequestToken += 1;
           graphState.previewActiveNode = null;
         }
       });
@@ -757,16 +718,10 @@ export function initGraphBlock(previewUtils, graphBlock, options) {
             .height(height)
             .renderDot(dotForVariantOptions(variant, getActiveOptions()));
         },
-        positionPanel: function (panel, anchorNode) {
-          const behavior = groupHoverController ? groupHoverController.behavior : groupHoverBehavior;
-          const anchored = behavior && behavior.isAnchored && anchorNode instanceof Element;
-          previewUtils.placeAnchoredPanel(panel, anchored ? anchorNode : null, {
-            side: "beside",
-            boundary: graphBlock,
-            margin: 10,
-            offset: 10
-          });
-        },
+        side: "beside",
+        boundary: graphBlock,
+        margin: 10,
+        offset: 10,
         onHide: function () {
           graphState.groupHoverAnchorNode = null;
           graphState.groupHoverShownKey = "";
@@ -805,7 +760,6 @@ export function initGraphBlock(previewUtils, graphBlock, options) {
         lifecycleSurface.bindDismissal({
           owner: graphBlock,
           boundAttr: "data-bp-graph-panel-dismiss-bound",
-          closeButton: null,
           bindTrigger: false,
           bindOutside: false,
           bindEscape: true,
@@ -1267,7 +1221,7 @@ export function getGraphRenderApi(options) {
     return Promise.resolve(opts.previewUtils);
   }
   return Promise.reject(
-    new Error("Blueprint graph rendering requires options.previewUtils from createPreview().")
+    new Error("Blueprint graph rendering requires the page preview context.")
   );
 }
 
@@ -1311,7 +1265,7 @@ function normalizeGraphRenderArgs(root, options) {
 export async function renderGraphBlock(graphBlock, options) {
   const opts = options && typeof options === "object" ? options : {};
   const previewUtils = await getGraphRenderApi(opts);
-  await ensureGraphRuntimeLibraries(opts);
+  await Promise.all([ensureGraphRuntimeLibraries(opts), previewUtils.mountPageUi()]);
   const controller = initGraphBlock(previewUtils, graphBlock, opts);
   if (opts.refresh && controller && typeof controller.render === "function") {
     controller.render();
@@ -1324,7 +1278,7 @@ export async function renderGraphs(root, options) {
   const blocks = graphBlocksIn(args.root);
   if (blocks.length === 0) return [];
   const previewUtils = await getGraphRenderApi(args.options);
-  await ensureGraphRuntimeLibraries(args.options);
+  await Promise.all([ensureGraphRuntimeLibraries(args.options), previewUtils.mountPageUi()]);
   return blocks
     .map(function (block) {
       const controller = initGraphBlock(previewUtils, block, args.options);
@@ -1339,7 +1293,7 @@ export async function renderGraphs(root, options) {
 export async function renderGraphData(host, graphData, options) {
   const opts = options && typeof options === "object" ? options : {};
   if (!(host instanceof Element)) return null;
-  const block = createGraphBlock(graphData, Object.assign({}, opts, { document: host.ownerDocument || document }));
+  const block = await createGraphBlock(graphData, Object.assign({}, opts, { document: host.ownerDocument || document }));
   if (!block) return null;
   if (opts.replace === false) {
     host.appendChild(block);
@@ -1349,58 +1303,12 @@ export async function renderGraphData(host, graphData, options) {
   return renderGraphBlock(block, opts);
 }
 
-export function installGraphRenderApi(previewUtils, options) {
-  if (!previewUtils || typeof previewUtils !== "object") return {};
-  const installed = {
-    ensureGraphRuntimeLibraries: ensureGraphRuntimeLibraries,
-    createGraphBlock: function (graphData, nextOptions) {
-      return createGraphBlock(
-        graphData,
-        Object.assign({}, options || {}, nextOptions || {})
-      );
-    },
-    initGraphBlock: function (graphBlock, nextOptions) {
-      return initGraphBlock(
-        previewUtils,
-        graphBlock,
-        Object.assign({}, options || {}, nextOptions || {})
-      );
-    },
-    renderGraphBlock: function (graphBlock, nextOptions) {
-      return renderGraphBlock(
-        graphBlock,
-        Object.assign({}, options || {}, nextOptions || {}, { previewUtils: previewUtils })
-      );
-    },
-    renderGraphs: function (root, nextOptions) {
-      if (!isGraphSearchRoot(root) && root && typeof root === "object" && !nextOptions) {
-        return renderGraphs(
-          Object.assign({}, options || {}, root, { previewUtils: previewUtils })
-        );
-      }
-      return renderGraphs(
-        root,
-        Object.assign({}, options || {}, nextOptions || {}, { previewUtils: previewUtils })
-      );
-    },
-    renderGraphData: function (host, graphData, nextOptions) {
-      return renderGraphData(
-        host,
-        graphData,
-        Object.assign({}, options || {}, nextOptions || {}, { previewUtils: previewUtils })
-      );
-    }
-  };
-  Object.assign(previewUtils, installed);
-  return installed;
-}
-
 export function bindGraphs(previewUtils, options) {
     const opts = options && typeof options === "object" ? options : {};
     const root = isGraphSearchRoot(opts.root) ? opts.root : document;
     const graphBlocks = graphBlocksIn(root);
     if (graphBlocks.length === 0) return Promise.resolve([]);
-    return ensureGraphRuntimeLibraries(opts)
+    return Promise.all([ensureGraphRuntimeLibraries(opts), previewUtils.mountPageUi()])
       .then(function () {
         return graphBlocks
           .map(function (graphBlock) {
@@ -1414,7 +1322,6 @@ export function bindGraphs(previewUtils, options) {
 }
 
 export function startGraphRuntime(previewUtils, options) {
-  installGraphRenderApi(previewUtils, options);
   if (document.readyState === "loading") {
     return new Promise(function (resolve, reject) {
       document.addEventListener("DOMContentLoaded", function () {
@@ -1434,7 +1341,6 @@ export const graphRuntime = {
   renderGraphBlock,
   renderGraphs,
   renderGraphData,
-  installGraphRenderApi,
   bindGraphs,
   startGraphRuntime
 };

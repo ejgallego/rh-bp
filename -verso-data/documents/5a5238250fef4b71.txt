@@ -1,0 +1,5 @@
+The divisibility at one prime. There are a natural number `l ≤ allowedLoss p * dim`, where `dim`
+is the dimension of the space of source forms, and a module `S` of source forms whose integral
+members have index dividing `p ^ l` in the integral source forms (`New.ColengthDvd`), such that for
+every twist `ϑ` of level prime to `p` and every chain datum `Ψ` (`New.Data.IsChainDatum`) the
+composite lift of a ramified source form in `S` has valuation at least `gain p - allowedLoss p`.

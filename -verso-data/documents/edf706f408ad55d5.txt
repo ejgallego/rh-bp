@@ -1,0 +1,6 @@
+The one-sided bound at integers. Let `q₀ = P.q₀` and `d = P.d` be the modulus and the prime of
+the parameters `P`, and let `0 < ε < 1/100`. Let
+`R(y) = primeRemainder d q₀ y = ∑_{n ≤ y} λ(n) (1/n - 1/y) - log y / φ(q₀) - c`, where
+`λ(n) = Λ(n) (1 - (n/d))` for `n ≡ 1` modulo `q₀` and `0` otherwise, `(·/d)` is the Legendre symbol,
+and `c` is the constant with `R(y) → 0`. Then `R(x) ≤ (64 φ(q₀) + 3) x ^ (-1/2 + 6 ε)` for all large
+integers `x`.

@@ -1,0 +1,1 @@
+The constant family `1` cannot have height bounded by a negative number.

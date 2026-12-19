@@ -1,0 +1,3 @@
+A family of `m`-fold twists `θ ι`, one for each prime `ℓ` and `ι : ℂ ≃ ℚ̄_ℓ`, is regular if it
+has small ratios (`HasSmallRatios`) and, for `1 ≤ j ≤ m`, the `j`-th powers `(θ ι).powTwist j`
+have denominators within the budget `denominatorBudget` (`IsDenominatorBound`).

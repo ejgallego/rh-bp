@@ -1,0 +1,3 @@
+If reals `e l` have sum at most `c` over every finite set of primes, and `y ι` has `l`-adic norm
+at most `exp (e l)` under `ι.iso` for every pair `ι` of a prime `l = ι.prime` and an isomorphism
+`ι.iso : ℂ ≃+* ℚ̄_l`, then the family `y` has height at most `c`. The `e l` may have any sign.

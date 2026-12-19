@@ -1,0 +1,13 @@
+Let `Λ` be a marked set of primes above `p` and `l ∈ Λ`. Let `T` be a Frobenius cycle on the
+valuation ring `W` of `l`: ring maps `T.embedding i` to `embValRing` for `i` modulo `N`, alternately
+even and odd, each congruent modulo `p` to the `P`-th power of the one before, with
+`P = p ^ T.frobExp` and `P ^ N` the size of the residue field. Assume that `T.p = p` is not a unit,
+that `t` numbers the a-places that induce `l` or `star l`, that `T.embedding i` is the embedding
+`Φ (t i)`, composed with conjugation unless `i` is even, and that `heckeScalingExponent l` is `a`
+times the number of even letters. With `k = D.k`, `a = D.a` and `r` the least natural number with
+`D.m ≤ p ^ r` (`D.ceilLogLifts p`), assume the size conditions `IsLargeDegree`: `0 < r`, `2 r ≤ k`,
+`0 < θ ≤ 1`, `a ^ 4 ≤ q` and `(N k log q / θ) ^ 5 P ^ (3 r) ≤ a`, where `q = P ^ N`. Let `Y` be the
+scaled Hecke operator at `l`. Then `Y` preserves the module `M` of integral source forms, and for
+every natural `j₀` the index of `Y M + p ^ j₀ M` in `M` divides `p ^ e` for a natural
+`e ≤ (3 c + θ j₀) * dim`. Here `c = T.divisorConstant k a r = N a (P ^ (-2 r) + r ^ 2 / (k P))`, and
+`dim` is the complex dimension of `D.SourceForm`.

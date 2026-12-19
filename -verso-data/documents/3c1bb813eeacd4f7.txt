@@ -1,0 +1,3 @@
+The family `y` has covolume at most `c`: for every automorphism `σ` of `ℂ` the determinant of
+the products `⟨σ Θ₁ y_i, σ Θ₁ y_k⟩`, taken by the rational Gram matrix on the coordinate vectors
+`L.conjCoord σ (y i)`, has absolute value at most `exp c`.

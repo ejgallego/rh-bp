@@ -1,0 +1,5 @@
+The second moment with the bound for the dimension of the target: `D.targetDim` times the sum
+over `s` in `D.chosenGL` of `‖L* s L‖²` is at most
+`#D.chosenGL (1 + 9 / D.b ^ 4) D.filling.sourceDim²`. Here `L = D.scaledPoincare` is the Poincaré
+map times `D.poincareScale`, and `L*` is its adjoint. `‖·‖` is the Hilbert–Schmidt norm, `D.b` is
+the scale `b` of the data, and `D.filling.sourceDim` is the dimension of the source.

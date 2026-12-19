@@ -1,0 +1,12 @@
+**Seesaw identity**. Let `D` be admissible data, with field `E = D.E`, number of lifts
+`m = D.m`, and hermitian spaces `X_j` (upper chain) and `Y_j` over `E`. Let `t` be a linear form on
+the values of forms on `X_0` and `g` an archimedean point of `U(Y_0)`. Then there is a number
+`c ≠ 0` such that every twist `ϑ` has a chain datum `Ψ` with
+`lowerChain ϑ (𝒫 φ) = c • compositeLift ϑ Ψ φ` for all ramified source forms `φ` on `X_0`, where
+`𝒫 = D.poincareAt g t` is the Poincaré map from forms on `X_0` to forms on `Y_0`. The datum
+`Ψ` is a finitely supported function on `D.Translations`, the tuples of finite adelic matrices, one
+for each lift of the upper chain; its glued tensor is the sum of `Ψ x` times the vacuum data
+translated by `x`, and `compositeLift ϑ Ψ` is the upper chain from `X_0` to `X_m` with this tensor
+as data, restricted to `Y_m`. That `Ψ` is a chain datum (`IsChainDatum`) means that its support is
+admissible and supported at the level, its values are integral away from the modulus of `ϑ` and
+bounded if this is empty, and its glued tensor is invariant under the levels of the `X_j`.

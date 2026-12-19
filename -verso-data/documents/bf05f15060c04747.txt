@@ -1,0 +1,1 @@
+For `1 ≤ y ≤ z`, the change in the weighted prime remainder is at most `13 (z - y) / y`.

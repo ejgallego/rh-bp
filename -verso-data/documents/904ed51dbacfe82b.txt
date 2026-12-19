@@ -1,0 +1,4 @@
+A twisted lattice on `V`, with twists `ξ : T` and trivial twist `1`: linear maps `Θ_ξ` to inner
+product spaces, in each of them a module of vectors integral at `ι`, such that, if `ξ` is allowed at
+the prime of `ι`, products of vectors integral at `ῑ` with vectors integral at `ι` are integral at
+`ι`, and coordinates for the trivial twist in which the inner product has a rational matrix.

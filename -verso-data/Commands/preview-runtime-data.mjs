@@ -1,22 +1,8 @@
-import { dataApiModuleUrl as coreDataApiModuleUrl, dataUrl as coreDataUrl, graphApiModuleUrl as coreGraphApiModuleUrl, htmlCacheUrl as coreHtmlCacheUrl, manifestUrl as coreManifestUrl, previewApiModuleUrl as corePreviewApiModuleUrl, previewKey as corePreviewKey, statementPreviewKey as coreStatementPreviewKey } from "../blueprint-preview-core.mjs";
+import { dataUrl as coreDataUrl, htmlCacheUrl as coreHtmlCacheUrl, manifestUrl as coreManifestUrl, previewKey } from "../blueprint-preview-core.mjs";
 import { escapeHtml, previewDebug } from "./preview-runtime-base.mjs";
 import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
-
-  // Generated-data URL helpers.
-
-  function normalizeBlueprintDataOptions(options) {
-    return options && typeof options === "object" ? options : {};
-  }
-
-  function readOptionString(options, name) {
-    const opts = normalizeBlueprintDataOptions(options);
-    return typeof opts[name] === "string" ? opts[name] : "";
-  }
-
-  function readOptionFunction(options, name) {
-    const opts = normalizeBlueprintDataOptions(options);
-    return typeof opts[name] === "function" ? opts[name] : null;
-  }
+import { getBlueprintProgram } from "./blueprint-vir-client.mjs";
+import { resolveLabelWithVir, resolveDeclarationWithVir } from "./manifest-resolver.mjs";
 
   function createBlueprintStore(fields) {
     return Object.assign({
@@ -57,10 +43,6 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
     };
   }
 
-  function manifestEntryHref(entry) {
-    return entry && typeof entry.href === "string" ? entry.href : "";
-  }
-
   function validateManifestEntrySourceLocation(entry, index) {
     const sourceLocation = entry.sourceLocation;
     if (!sourceLocation || typeof sourceLocation !== "object" || Array.isArray(sourceLocation)) {
@@ -80,16 +62,6 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
     }, fields || {});
   }
 
-  function successfulPreviewLookupResult(fields, manifestEntry) {
-    return Object.assign({
-      ok: true,
-      reason: "",
-      manifestEntry: manifestEntry,
-      href: manifestEntryHref(manifestEntry),
-      sourceLocation: manifestEntry.sourceLocation
-    }, fields || {});
-  }
-
   function labelLookupOptions(options) {
     let rawFacet = null;
     if (typeof options === "string") {
@@ -104,173 +76,21 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
     };
   }
 
-  function entryMatchesLabel(entry, label) {
-    return !!(
-      entry &&
-      typeof entry === "object" &&
-      !Array.isArray(entry) &&
-      (entry.label === label || entry.authoredLabel === label)
-    );
-  }
-
-  function isBlockEntryForLabel(entry, label) {
-    return entryMatchesLabel(entry, label) && entry.targetKind === "block";
-  }
-
-  function isExternalMarkupEntryForLabel(entry, label) {
-    return (
-      entryMatchesLabel(entry, label) &&
-      entry.targetKind === "externalMarkup" &&
-      entry.facet === "statement"
-    );
-  }
-
-  function findManifestEntryByLabel(file, label, options) {
-    const manifestMap = file.previews;
-    const lookup = labelLookupOptions(options);
-    if (!lookup.explicitFacet) {
-      const prepared = file.defaultPreviewsByLabel.get(label);
-      if (prepared) return prepared;
-    }
-    const key = previewKey(label, lookup.facet);
-    const exact = manifestMap.get(key);
-    if (isBlockEntryForLabel(exact, label)) {
-      return exact;
-    }
-    let first = null;
-    let blockStatement = null;
-    let externalStatement = null;
-    for (const entry of manifestMap.values()) {
-      if (isBlockEntryForLabel(entry, label)) {
-        if (!first) first = entry;
-        if (lookup.explicitFacet && entry.facet === lookup.facet) return entry;
-        if (entry.facet === "statement" && !blockStatement) blockStatement = entry;
-      } else if (isExternalMarkupEntryForLabel(entry, label)) {
-        if (!first) first = entry;
-        if (!externalStatement) externalStatement = entry;
-      }
-    }
-    if (lookup.explicitFacet) {
-      return lookup.facet === "statement" ? externalStatement : null;
-    }
-    return blockStatement || externalStatement || first;
-  }
-
-  function isLeanDeclEntry(entry) {
-    return !!(
-      entry &&
-      typeof entry === "object" &&
-      !Array.isArray(entry) &&
-      entry.targetKind === "leanDecl"
-    );
-  }
-
-  function findLeanDeclManifestEntry(manifestMap, declName) {
-    if (!(manifestMap instanceof Map)) return null;
-    const trimmedDecl = typeof declName === "string" ? declName.trim() : "";
-    const key = declarationPreviewKey(trimmedDecl);
-    const exact = manifestMap.get(key);
-    if (isLeanDeclEntry(exact)) {
-      return exact;
-    }
-    for (const entry of manifestMap.values()) {
-      if (!isLeanDeclEntry(entry)) continue;
-      if (entry.label === trimmedDecl || entry.key === key) {
-        return entry;
-      }
-    }
-    return null;
-  }
-
-  export function createBlueprintDataApi(options) {
-    const initialOptions = normalizeBlueprintDataOptions(options);
-    let blueprintDataBaseUrl = readOptionString(initialOptions, "dataBaseUrl");
-    let blueprintFetchJson = readOptionFunction(initialOptions, "fetchJson");
-
-    function readBlueprintDataBaseUrl() {
-      return blueprintDataBaseUrl || undefined;
-    }
-
-    function readBlueprintFetchJson() {
-      return blueprintFetchJson;
-    }
-
-    function setBlueprintDataBaseUrlForApi(baseUrl) {
-      const nextBaseUrl = typeof baseUrl === "string" ? baseUrl : "";
-      if (blueprintDataBaseUrl === nextBaseUrl) return;
-      blueprintDataBaseUrl = nextBaseUrl;
-      resetBlueprintDataStoresForApi();
-    }
-
-    function setBlueprintFetchJsonForApi(fetchJson) {
-      const nextFetchJson = typeof fetchJson === "function" ? fetchJson : null;
-      if (blueprintFetchJson === nextFetchJson) return;
-      blueprintFetchJson = nextFetchJson;
-      resetBlueprintDataStoresForApi();
-    }
-
-    function blueprintDataUrlForApi(filename) {
-      return coreDataUrl(filename, readBlueprintDataBaseUrl());
-    }
-
-    function blueprintDataLoadOptions(options) {
-      const opts = normalizeBlueprintDataOptions(options);
-      const loadOptions = Object.assign({}, opts);
-      if (typeof loadOptions.fetchJson !== "function") {
-        const fetchJson = readBlueprintFetchJson();
-        if (fetchJson) loadOptions.fetchJson = fetchJson;
-      }
-      return loadOptions;
-    }
-
-    function fetchBlueprintJsonForApi(url, options) {
-      const opts = blueprintDataLoadOptions(options);
-      if (typeof opts.fetchJson === "function") {
-        return Promise.resolve(opts.fetchJson(url, opts));
-      }
-      const globalScope = typeof globalThis !== "undefined" ? globalThis : {};
-      const fetchFn = globalScope && globalScope.fetch;
-      if (typeof fetchFn !== "function") {
-        return Promise.reject(
-          new Error("Blueprint preview API requires fetch or createPreview({ fetchJson })")
-        );
-      }
-      const fetchOptions =
-        opts.fetchOptions && typeof opts.fetchOptions === "object"
-          ? opts.fetchOptions
-          : undefined;
-      return fetchFn.call(globalScope, url, fetchOptions).then(function (resp) {
-        if (!resp.ok) {
-          throw new Error("HTTP " + resp.status + " while loading " + url);
-        }
-        return resp.json();
-      });
-    }
-
-    function blueprintManifestUrlForApi() {
-      return coreManifestUrl(readBlueprintDataBaseUrl());
-    }
-
-    function dataApiModuleUrlForApi() {
-      return coreDataApiModuleUrl(readBlueprintDataBaseUrl());
-    }
-
-    function previewApiModuleUrlForApi() {
-      return corePreviewApiModuleUrl(readBlueprintDataBaseUrl());
-    }
-
-    function graphApiModuleUrlForApi() {
-      return coreGraphApiModuleUrl(readBlueprintDataBaseUrl());
-    }
-
-    function blueprintHtmlCacheUrlForApi() {
-      return coreHtmlCacheUrl(readBlueprintDataBaseUrl());
+  export function createBlueprintDataApi(options = {}) {
+    // A site owns one provider. No pending or warm lookup can switch providers.
+    const { dataBaseUrl, fetchJson, fetchOptions } = options ?? {};
+    const dataUrl = filename => coreDataUrl(filename, dataBaseUrl);
+    async function fetchData(url) {
+      if (fetchJson) return fetchJson(url);
+      const response = await fetch(url, fetchOptions);
+      if (!response.ok) throw new Error("HTTP " + response.status + " while loading " + url);
+      return response.json();
     }
 
     // Manifest/cache status, loading, and diagnostics.
 
-    const blueprintManifestStoreForApi = createBlueprintStore({
-      url: blueprintManifestUrlForApi,
+    const manifestStore = createBlueprintStore({
+      url: coreManifestUrl(dataBaseUrl),
       decode: decodeBlueprintManifest,
       decodeFile: decodeBlueprintManifestFile,
       debugLabel: "manifest.loadFailed",
@@ -281,9 +101,17 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
       missingReadyText: "The site emitted a Blueprint manifest, but this preview key was not present."
     });
 
-    const blueprintHtmlCacheStoreForApi = createBlueprintStore({
-      url: blueprintHtmlCacheUrlForApi,
+    const htmlStore = createBlueprintStore({
+      url: coreHtmlCacheUrl(dataBaseUrl),
       decode: decodeBlueprintHtmlCache,
+      decodeFile: function (data) {
+        return {
+          texPrelude:
+            data && typeof data === "object" && typeof data.texPrelude === "string"
+              ? data.texPrelude
+              : ""
+        };
+      },
       debugLabel: "htmlCache.loadFailed",
       consoleLabel: "Blueprint HTML cache",
       unavailableTitle: "Preview HTML cache unavailable.",
@@ -292,59 +120,24 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
       missingReadyText: "The site emitted a rendered-fragment cache, but this preview key was not present."
     });
 
-    function resetBlueprintStoreForApi(store) {
-      store.status = null;
-      store.map = null;
-      store.decodedFile = null;
-      store.promise = null;
+    function readStatus(store) {
+      return store.status ?? {state: "idle", attempts: 0, url: store.url, lastError: "", entryCount: 0};
     }
 
-    function resetBlueprintDataStoresForApi() {
-      resetBlueprintStoreForApi(blueprintManifestStoreForApi);
-      resetBlueprintStoreForApi(blueprintHtmlCacheStoreForApi);
+    function readHtmlCacheTexPrelude() {
+      const decoded = htmlStore.decodedFile;
+      if (!decoded || typeof decoded !== "object") return null;
+      return typeof decoded.texPrelude === "string" ? decoded.texPrelude : "";
     }
 
-    function defaultBlueprintStoreStatusForApi(store) {
-      return {
-        state: "idle",
-        attempts: 0,
-        url: store.url(),
-        lastError: "",
-        entryCount: 0
-      };
+    function readManifestTexPrelude() {
+      const decoded = manifestStore.decodedFile;
+      if (!decoded || typeof decoded !== "object") return null;
+      return typeof decoded.texPrelude === "string" ? decoded.texPrelude : "";
     }
 
-    function cloneBlueprintStoreStatusForApi(store, status) {
-      const fallback = defaultBlueprintStoreStatusForApi(store);
-      if (!status || typeof status !== "object") return fallback;
-      return {
-        state: typeof status.state === "string" ? status.state : fallback.state,
-        attempts: Number.isFinite(status.attempts) ? status.attempts : fallback.attempts,
-        url: typeof status.url === "string" ? status.url : fallback.url,
-        lastError: typeof status.lastError === "string" ? status.lastError : fallback.lastError,
-        entryCount: Number.isFinite(status.entryCount) ? status.entryCount : fallback.entryCount
-      };
-    }
-
-    function readBlueprintStoreStatusForApi(store) {
-      return cloneBlueprintStoreStatusForApi(store, store.status);
-    }
-
-    function setBlueprintStoreStatusForApi(store, status) {
-      store.status = status;
-      return status;
-    }
-
-    function readBlueprintManifestStatusForApi() {
-      return readBlueprintStoreStatusForApi(blueprintManifestStoreForApi);
-    }
-
-    function readBlueprintHtmlCacheStatusForApi() {
-      return readBlueprintStoreStatusForApi(blueprintHtmlCacheStoreForApi);
-    }
-
-    function blueprintStoreDiagnosticHtmlForApi(store, previewKey) {
-      const status = readBlueprintStoreStatusForApi(store);
+    function diagnosticHtml(store, previewKey) {
+      const status = readStatus(store);
       const trimmedKey = typeof previewKey === "string" ? previewKey.trim() : "";
       const keyHtml = trimmedKey ? "<code>" + escapeHtml(trimmedKey) + "</code>" : "this preview";
       if (status.state === "error") {
@@ -373,174 +166,59 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
       return "";
     }
 
-    function blueprintManifestDiagnosticHtmlForApi(previewKey) {
-      return blueprintStoreDiagnosticHtmlForApi(blueprintManifestStoreForApi, previewKey);
+    function manifestDiagnosticHtml(previewKey) {
+      return diagnosticHtml(manifestStore, previewKey);
     }
 
-    function blueprintHtmlCacheDiagnosticHtmlForApi(previewKey) {
-      return blueprintStoreDiagnosticHtmlForApi(blueprintHtmlCacheStoreForApi, previewKey);
+    function htmlCacheDiagnosticHtml(previewKey) {
+      return diagnosticHtml(htmlStore, previewKey);
     }
 
-    function fetchBlueprintStoreDataForApi(store, options) {
-      const jsonUrl = store.url();
-      return fetchBlueprintJsonForApi(jsonUrl, options).then(function (data) {
-        return { data: data, url: jsonUrl };
-      });
+    // Share an in-flight request. Publish only a fully decoded file and
+    // allow the next caller to retry a failed fetch or decode.
+    function loadStore(store) {
+      if (store.map) return Promise.resolve(store.map);
+      if (store.promise) return store.promise;
+      const {url} = store;
+      const attempts = readStatus(store).attempts + 1;
+      store.status = {state: "loading", attempts, url, lastError: "", entryCount: 0};
+      store.promise = fetchData(url).then(data => {
+        const map = store.decode(data);
+        store.decodedFile = store.decodeFile(data, map);
+        store.map = map;
+        store.status = {state: "ready", attempts, url, lastError: "", entryCount: map.size};
+        return map;
+      }).catch(error => {
+        const lastError = error instanceof Error ? error.message : String(error);
+        store.status = {state: "error", attempts, url, lastError, entryCount: 0};
+        previewDebug(store.debugLabel, {url, attempts, error: lastError});
+        console.error("[bp-preview] " + store.consoleLabel + " load failed", {url, error: lastError});
+        return new Map();
+      }).finally(() => { store.promise = null; });
+      return store.promise;
     }
 
-    function loadBlueprintStoreForApi(store, options) {
-      const existing = store.map;
-      if (existing instanceof Map) {
-        return Promise.resolve(existing);
-      }
-      const existingPromise = store.promise;
-      if (existingPromise) {
-        return existingPromise;
-      }
-      const url = store.url();
-      const previousStatus = readBlueprintStoreStatusForApi(store);
-      const attempts =
-        Number.isFinite(previousStatus.attempts) ? previousStatus.attempts + 1 : 1;
-      setBlueprintStoreStatusForApi(store, {
-        state: "loading",
-        attempts: attempts,
-        url: url,
-        lastError: "",
-        entryCount: 0
-      });
-      let promise = null;
-      promise = fetchBlueprintStoreDataForApi(store, blueprintDataLoadOptions(options))
-        .then(function (result) {
-          const map = store.decode(result.data);
-          store.map = map;
-          store.decodedFile =
-            typeof store.decodeFile === "function"
-              ? store.decodeFile(result.data, map)
-              : null;
-          setBlueprintStoreStatusForApi(store, {
-            state: "ready",
-            attempts: attempts,
-            url: result.url,
-            lastError: "",
-            entryCount: map.size
-          });
-          return map;
-        })
-        .catch(function (err) {
-          const message =
-            err && typeof err.message === "string" && err.message.length > 0
-              ? err.message
-              : String(err);
-          store.map = null;
-          store.decodedFile = null;
-          setBlueprintStoreStatusForApi(store, {
-            state: "error",
-            attempts: attempts,
-            url: url,
-            lastError: message,
-            entryCount: 0
-          });
-          previewDebug(store.debugLabel, {
-            url: url,
-            attempts: attempts,
-            error: message
-          });
-          try {
-            console.error("[bp-preview] " + store.consoleLabel + " load failed", {
-              url: url,
-              error: message
-            });
-          } catch (_consoleErr) {}
-          return new Map();
-        })
-        .then(function (map) {
-          if (store.promise === promise) {
-            store.promise = null;
-          }
-          return map;
-        });
-      store.promise = promise;
-      return promise;
+    async function withManifestIndex(invoke) {
+      await loadStore(manifestStore);
+      const file = manifestStore.decodedFile;
+      if (!file) return null;
+      const ready = await getBlueprintProgram();
+      return invoke(ready, file);
     }
 
-    function loadBlueprintManifestForApi(options) {
-      return loadBlueprintStoreForApi(blueprintManifestStoreForApi, options);
+    async function loadSourceDocument(id) {
+      const key = typeof id === "string" ? id.trim() : "";
+      if (!key) return null;
+      await loadStore(manifestStore);
+      return manifestStore.decodedFile?.sourceDocumentsById.get(key) ?? null;
     }
 
-    async function loadBlueprintManifestFileForApi(options) {
-      await loadBlueprintManifestForApi(options);
-      return blueprintManifestStoreForApi.decodedFile || {
-        previews: new Map(),
-        nodesByLabel: new Map(),
-        defaultPreviewsByLabel: new Map(),
-        groups: [],
-        groupsByLabel: new Map(),
-        sourceDocuments: [],
-        sourceDocumentsById: new Map()
-      };
+    async function loadEntry(store, key) {
+      const entries = await loadStore(store);
+      return entries.get(key) ?? null;
     }
 
-    async function loadBlueprintGroupsForApi(options) {
-      const file = await loadBlueprintManifestFileForApi(options);
-      return file.groups;
-    }
-
-    async function loadBlueprintGroupForApi(label, options) {
-      const groupLabel = typeof label === "string" ? label.trim() : "";
-      if (!groupLabel) return null;
-      const file = await loadBlueprintManifestFileForApi(options);
-      return file.groupsByLabel.get(groupLabel) || null;
-    }
-
-    async function loadBlueprintSourceDocumentsForApi(options) {
-      const file = await loadBlueprintManifestFileForApi(options);
-      return file.sourceDocuments;
-    }
-
-    async function loadBlueprintSourceDocumentForApi(id, options) {
-      const trimmedId = typeof id === "string" ? id.trim() : "";
-      if (!trimmedId) return null;
-      const file = await loadBlueprintManifestFileForApi(options);
-      return file.sourceDocumentsById.get(trimmedId) || null;
-    }
-
-    function loadBlueprintHtmlCacheForApi(options) {
-      return loadBlueprintStoreForApi(blueprintHtmlCacheStoreForApi, options);
-    }
-
-    function readBlueprintStoreEntryForApi(store, previewKey) {
-      if (typeof previewKey !== "string" || previewKey.length === 0) return null;
-      const map = store.map;
-      if (!(map instanceof Map)) return null;
-      return map.get(previewKey) || null;
-    }
-
-    async function loadBlueprintStoreEntryForApi(store, previewKey, options) {
-      const exact = readBlueprintStoreEntryForApi(store, previewKey);
-      if (exact) return exact;
-      const entryMap = await loadBlueprintStoreForApi(store, options);
-      if (!(entryMap instanceof Map)) return null;
-      if (typeof previewKey === "string" && previewKey.length > 0 && entryMap.has(previewKey)) {
-        return entryMap.get(previewKey) || null;
-      }
-      return null;
-    }
-
-    async function loadBlueprintManifestNodeForApi(label, options) {
-      if (typeof label !== "string" || label.length === 0) return null;
-      const file = await loadBlueprintManifestFileForApi(options);
-      return file.nodesByLabel.get(label) || null;
-    }
-
-    async function loadBlueprintManifestEntryForApi(previewKey, options) {
-      return loadBlueprintStoreEntryForApi(blueprintManifestStoreForApi, previewKey, options);
-    }
-
-    async function loadBlueprintHtmlCacheEntryForApi(previewKey, options) {
-      return loadBlueprintStoreEntryForApi(blueprintHtmlCacheStoreForApi, previewKey, options);
-    }
-
-    async function resolveBlueprintLabelForApi(label, options) {
+    async function resolveLabel(label, options) {
       const normalizedLabel = typeof label === "string" ? label.trim() : "";
       const lookup = labelLookupOptions(options);
       const key = previewKey(normalizedLabel, lookup.facet);
@@ -552,9 +230,16 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
           reason: previewLookupReasons.missingLabel
         }, sourceLocationMessages.labelMissing);
       }
-      const file = await loadBlueprintManifestFileForApi(options);
-      const manifestEntry = findManifestEntryByLabel(file, normalizedLabel, options);
-      if (!manifestEntry) {
+      const resolved = await withManifestIndex(
+        (ready, file) => resolveLabelWithVir(
+          ready,
+          file,
+          normalizedLabel,
+          lookup.explicitFacet ? lookup.facet : "",
+          lookup.explicitFacet
+        )
+      );
+      if (!resolved) {
         return missingPreviewLookupResult({
           label: normalizedLabel,
           facet: lookup.facet,
@@ -562,17 +247,10 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
           reason: previewLookupReasons.labelEntryMissing
         }, sourceLocationMessages.labelEntryMissing);
       }
-      const resolvedKey = typeof manifestEntry.key === "string" ? manifestEntry.key : key;
-      const resolvedFacet =
-        typeof manifestEntry.facet === "string" ? manifestEntry.facet : lookup.facet;
-      return successfulPreviewLookupResult({
-        label: normalizedLabel,
-        facet: resolvedFacet,
-        key: resolvedKey
-      }, manifestEntry);
+      return resolved;
     }
 
-    async function resolveBlueprintDeclarationForApi(declName, options) {
+    async function resolveDeclaration(declName) {
       const normalizedDecl = typeof declName === "string" ? declName.trim() : "";
       const key = declarationPreviewKey(normalizedDecl);
       if (!normalizedDecl) {
@@ -582,74 +260,48 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
           reason: previewLookupReasons.missingDeclaration
         }, sourceLocationMessages.declarationMissing);
       }
-      const manifestMap = await loadBlueprintManifestForApi(options);
-      const manifestEntry = findLeanDeclManifestEntry(manifestMap, normalizedDecl);
-      if (!manifestEntry) {
+      const resolved = await withManifestIndex(
+        (ready, file) => resolveDeclarationWithVir(ready, file, normalizedDecl)
+      );
+      if (!resolved) {
         return missingPreviewLookupResult({
           declaration: normalizedDecl,
           key: key,
           reason: previewLookupReasons.declarationEntryMissing
         }, sourceLocationMessages.declarationEntryMissing);
       }
-      const resolvedKey = typeof manifestEntry.key === "string" ? manifestEntry.key : key;
-      const declaration = typeof manifestEntry.label === "string" ? manifestEntry.label : normalizedDecl;
-      return successfulPreviewLookupResult({
-        declaration: declaration,
-        key: resolvedKey
-      }, manifestEntry);
+      return resolved;
     }
 
-    function resolveBlueprintSourceMetadataForApi(source, options) {
-      const opts = Object.assign({}, normalizeBlueprintDataOptions(options), { dataApi });
-      return resolveSourceMetadata(source, opts);
+    async function resolveCodeGroup(key, entry, cached) {
+      const ready = await getBlueprintProgram();
+      const entries = manifestStore.map;
+      const bodies = htmlStore.map;
+      const overrides = new Map(cached?.codeOverrides);
+      return ready.program.call(
+        ready.entries.manifestCodeGroup, key, entry.leanCodePreviewKeys,
+        entries.get.bind(entries), member => bodies.get(member)?.html, overrides.get.bind(overrides)
+      );
     }
 
-    const dataApi = {
-      dataUrl: blueprintDataUrlForApi,
-      fetchJson: fetchBlueprintJsonForApi,
-      decodeKeyedEntries: decodeBlueprintKeyedEntries,
-      decodeManifest: decodeBlueprintManifest,
-      decodeHtmlCache: decodeBlueprintHtmlCache,
-      manifestUrl: blueprintManifestUrlForApi,
-      dataApiModuleUrl: dataApiModuleUrlForApi,
-      previewApiModuleUrl: previewApiModuleUrlForApi,
-      graphApiModuleUrl: graphApiModuleUrlForApi,
-      missingPreviewKeyDiagnosticHtml: missingPreviewKeyDiagnosticHtml,
-      htmlCacheUrl: blueprintHtmlCacheUrlForApi,
-      manifestStore: blueprintManifestStoreForApi,
-      htmlCacheStore: blueprintHtmlCacheStoreForApi,
-      defaultStoreStatus: defaultBlueprintStoreStatusForApi,
-      cloneStoreStatus: cloneBlueprintStoreStatusForApi,
-      readStoreStatus: readBlueprintStoreStatusForApi,
-      setStoreStatus: setBlueprintStoreStatusForApi,
-      readManifestStatus: readBlueprintManifestStatusForApi,
-      readHtmlCacheStatus: readBlueprintHtmlCacheStatusForApi,
-      storeDiagnosticHtml: blueprintStoreDiagnosticHtmlForApi,
-      manifestDiagnosticHtml: blueprintManifestDiagnosticHtmlForApi,
-      htmlCacheDiagnosticHtml: blueprintHtmlCacheDiagnosticHtmlForApi,
-      fetchStoreData: fetchBlueprintStoreDataForApi,
-      loadStore: loadBlueprintStoreForApi,
-      loadManifest: loadBlueprintManifestForApi,
-      loadGroups: loadBlueprintGroupsForApi,
-      loadGroup: loadBlueprintGroupForApi,
-      loadSourceDocuments: loadBlueprintSourceDocumentsForApi,
-      loadSourceDocument: loadBlueprintSourceDocumentForApi,
-      loadHtmlCache: loadBlueprintHtmlCacheForApi,
-      readStoreEntry: readBlueprintStoreEntryForApi,
-      previewKey: previewKey,
-      statementPreviewKey: statementPreviewKey,
-      resolveLabel: resolveBlueprintLabelForApi,
-      resolveDeclaration: resolveBlueprintDeclarationForApi,
-      loadStoreEntry: loadBlueprintStoreEntryForApi,
-      loadManifestEntry: loadBlueprintManifestEntryForApi,
-      loadManifestNode: loadBlueprintManifestNodeForApi,
-      loadHtmlCacheEntry: loadBlueprintHtmlCacheEntryForApi,
-      resolveSourceMetadata: resolveBlueprintSourceMetadataForApi,
-      setDataBaseUrl: setBlueprintDataBaseUrlForApi,
-      setFetchJson: setBlueprintFetchJsonForApi,
-      resetStore: resetBlueprintStoreForApi,
-      resetStores: resetBlueprintDataStoresForApi
-    };
+    const dataApi = Object.freeze({
+      resolveCodeGroup,
+      dataUrl,
+      fetchJson: fetchData,
+      readManifestStatus: () => ({ ...readStatus(manifestStore) }),
+      readHtmlCacheStatus: () => ({ ...readStatus(htmlStore) }),
+      readHtmlCacheTexPrelude,
+      readManifestTexPrelude,
+      manifestDiagnosticHtml,
+      htmlCacheDiagnosticHtml,
+      loadManifest: () => loadStore(manifestStore),
+      loadSourceDocument,
+      resolveLabel,
+      resolveDeclaration,
+      loadManifestEntry: key => loadEntry(manifestStore, key),
+      loadHtmlCacheEntry: key => loadEntry(htmlStore, key),
+      resolveSourceMetadata: source => resolveSourceMetadata(source, dataApi)
+    });
     return dataApi;
   }
 
@@ -818,7 +470,10 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
       if (!row || typeof row !== "object") return;
       const label = typeof row.label === "string" ? row.label.trim() : "";
       if (label) nodeLabels.add(label);
-      if (row.bodyless && typeof row.bodyless === "object") {
+      if (row.bodyless !== null && typeof row.bodyless !== "undefined") {
+        if (typeof row.bodyless !== "object" || Array.isArray(row.bodyless)) {
+          throw new Error("Blueprint manifest node " + label + " has invalid bodyless metadata");
+        }
         checkJoin("bodyless node " + label, row.label, row.bodyless.parent, row.bodyless.parentTitle);
       }
     });
@@ -879,9 +534,29 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
     const groupData = decodeBlueprintGroups(data);
     validateBlueprintGroupJoins(previewMap, groupData, data.nodes);
     const sourceData = decodeBlueprintSourceDocuments(data);
-    const defaultPreviewsByLabel = new Map();
     const canonicalDefaults = new Set();
+    const defaultByLabel = Object.create(null);
+    const entriesByLabel = Object.create(null);
+    const declsByLabel = Object.create(null);
+    function pushBucket(table, key, value) {
+      const list = table[key];
+      if (list) list.push(value);
+      else table[key] = [value];
+    }
     for (const entry of previewMap.values()) {
+      if (entry.targetKind === "block" || entry.targetKind === "externalMarkup") {
+        if (typeof entry.label === "string" && entry.label) {
+          pushBucket(entriesByLabel, entry.label, entry);
+        }
+        if (typeof entry.authoredLabel === "string" && entry.authoredLabel &&
+            entry.authoredLabel !== entry.label) {
+          pushBucket(entriesByLabel, entry.authoredLabel, entry);
+        }
+      } else if (entry.targetKind === "leanDecl") {
+        if (typeof entry.label === "string" && entry.label) {
+          pushBucket(declsByLabel, entry.label, entry);
+        }
+      }
       if (entry.defaultPreview !== true) continue;
       if (typeof entry.label !== "string" || !entry.label ||
           (entry.targetKind !== "block" && entry.targetKind !== "externalMarkup")) {
@@ -891,22 +566,23 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
         throw new Error("Blueprint manifest contains duplicate default preview for " + entry.label);
       }
       canonicalDefaults.add(entry.label);
-      defaultPreviewsByLabel.set(entry.label, entry);
+      defaultByLabel[entry.label] = entry;
       if (typeof entry.authoredLabel === "string" && entry.authoredLabel &&
-          entry.authoredLabel !== entry.label && !defaultPreviewsByLabel.has(entry.authoredLabel)) {
-        defaultPreviewsByLabel.set(entry.authoredLabel, entry);
+          entry.authoredLabel !== entry.label && !Object.hasOwn(defaultByLabel, entry.authoredLabel)) {
+        defaultByLabel[entry.authoredLabel] = entry;
       }
     }
-    const nodesByLabel = new Map();
-    for (const row of data.nodes) nodesByLabel.set(row.label, row);
     return {
       previews: previewMap,
-      nodesByLabel,
-      defaultPreviewsByLabel,
+      virIndex: { defaultByLabel, entriesByLabel, declsByLabel },
       groups: groupData.groups,
       groupsByLabel: groupData.groupsByLabel,
       sourceDocuments: sourceData.sourceDocuments,
-      sourceDocumentsById: sourceData.sourceDocumentsById
+      sourceDocumentsById: sourceData.sourceDocumentsById,
+      texPrelude:
+        data && typeof data === "object" && typeof data.texPrelude === "string"
+          ? data.texPrelude
+          : ""
     };
   }
 
@@ -918,11 +594,21 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
       entryName: "Blueprint HTML cache entry",
       duplicateMessage: "Blueprint HTML cache contains duplicate key ",
       validateEntry: function (entry, index) {
-        if (typeof entry.html !== "string") {
-          throw new Error("Blueprint HTML cache entry " + index + " is missing html");
+        const owner = "Blueprint HTML cache entry " + index + " (" + entry.key + ")";
+        // Prose with a typed body has no fragment; its record carries only code overrides.
+        if (entry.html === undefined) {
+          if (entry.codeOverrides === undefined) {
+            throw new Error(owner + " has neither html nor codeOverrides");
+          }
+        } else if (typeof entry.html !== "string" || !entry.html.trim()) {
+          throw new Error(owner + " has empty html");
         }
-        if (!entry.html.trim()) {
-          throw new Error("Blueprint HTML cache entry " + index + " has empty html");
+        const overrides = entry.codeOverrides;
+        if (overrides !== undefined && (!Array.isArray(overrides) ||
+            !overrides.every(pair => Array.isArray(pair) && pair.length === 2 &&
+              pair.every(value => typeof value === "string" && value.trim())) ||
+            new Map(overrides).size !== overrides.length)) {
+          throw new Error(owner + " has invalid codeOverrides");
         }
       }
     });
@@ -937,26 +623,3 @@ import { resolveSourceMetadata } from "./preview-runtime-source-metadata.mjs";
       "</div>"
     );
   }
-
-  export function previewKey(label, facet) {
-    return corePreviewKey(label, facet);
-  }
-
-  export function statementPreviewKey(label) {
-    return coreStatementPreviewKey(label);
-  }
-
-  export const previewRuntimeData = {
-    createBlueprintDataApi,
-    decodeBlueprintKeyedEntries,
-    decodeBlueprintManifest,
-    decodeBlueprintGroups,
-    decodeBlueprintSourceDocuments,
-    decodeBlueprintManifestFile,
-    decodeBlueprintHtmlCache,
-    missingPreviewKeyDiagnosticHtml,
-    previewKey,
-    statementPreviewKey
-  };
-
-export default previewRuntimeData;

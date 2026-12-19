@@ -1,0 +1,4 @@
+A family `y = (y_ι)` of complex numbers indexed by the pairs has *height at most `c`* if there
+are `H ≠ 0`, `α ∈ ℝ` and `h_ℓ ≥ 0` for the primes `ℓ` with `|σ(H)| ≤ e^α` for every
+automorphism `σ` of `ℂ`, `|ι(H y_ι)| ≤ ℓ(ι)^{h_{ℓ(ι)}}` for every pair `ι`, and
+`α + ∑_{ℓ ∈ S} h_ℓ log ℓ ≤ c` for every finite set `S` of primes.

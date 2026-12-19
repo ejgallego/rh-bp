@@ -1,0 +1,7 @@
+For an odd prime coprime to the modulus and a one-sided remainder bound with `β ≥ 0`,
+suppose that on the real interval `(β, 1)` the total order of the twisted zeros is at most
+the untwisted total. Then the two totals agree at every complex point to the right of `β`.
+The congruence `d ≡ 7` modulo `8` enters later, when choosing a twist with no zeros in a box.
+
+The proof uses [Suzuki, *On variants of Chebyshev's conjecture*
+(§2.4, Proposition 1, p. 11)][suzuki2024].

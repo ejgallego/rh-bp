@@ -1,0 +1,4 @@
+Transfer the two-cutoff inequality to a one-sided power bound at integer cutoffs. Here `C`
+is the coefficient of the main term, `y` the second cutoff, `L` the logarithmic scale, and `m`
+the lift count. The two remainders need rapid logarithmic decay at `y`, not at the initial
+cutoff.

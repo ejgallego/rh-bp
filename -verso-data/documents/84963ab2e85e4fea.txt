@@ -1,0 +1,2 @@
+The total remainder `rem = ∑ (s_fin(a, τ) - s_main)`, summed over the `a`-places `τ`; `s_fin` is
+`D.primeSum` and `s_main` is `D.mainPrimeSum`.

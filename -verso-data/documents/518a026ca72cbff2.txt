@@ -1,0 +1,5 @@
+The transform `∫₀^∞ E(v) e^{(1-s)v} dv`, the Laplace transform of `E(v) e^v`, converges
+absolutely for `re s > 2` and continues from there to a function `Φ` meromorphic on `re s > 0`
+whose poles there are at most simple (order at least `-1`); for `re ρ > 0`, `r ρ` is the residue at
+`ρ`, which is the trailing coefficient at a pole and `0` where there is no pole. For `E(v) = R(e^v)`
+the transform is `∫₁^∞ R(y) y^{-s} dy`.

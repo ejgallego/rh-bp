@@ -1,0 +1,2 @@
+Let `f` be an endomorphism of `V` with `f(M) ⊆ M`. If `M ⊸_z (f(M) + a • M)` and
+`M ⊸_{z'} (N + a • M)`, then `M ⊸_{z * z'} (f(N) + a • M)`.

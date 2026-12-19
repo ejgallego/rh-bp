@@ -1,0 +1,6 @@
+`Ψ` is a chain datum for the twist `ϑ`, a character of weight 0 whose tame part is non-trivial
+exactly at the places of the finite set `ϑ.Q`. Let `q` be the product of their norms and `M` the
+principal level `D.M`. The translations in the support of `Ψ` vanish at the places prime to `M q`
+and lie in `admissibleTranslations q`; the values of `Ψ` are integral away from `q`, with
+denominator `1`; if `ϑ.Q` is empty, then `∑ x, |σ (Ψ x)| ≤ M ^ (3 f m n_m²)` for every automorphism
+`σ` of `ℂ`; and the glued tensor is jointly invariant.

@@ -1,0 +1,4 @@
+Height of the forward volume ratio for a completed basis. Suppose the completed family
+`y, z` has log squared covolume at most `a` at every complex conjugate. An index bound `δ`
+for `y` and a common clearing scalar for the `n'` added vectors give the finite-place cost
+`2 δ + n' b_denom`. The lift maps may be noninjective.

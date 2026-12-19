@@ -1,0 +1,6 @@
+Suppose divisibility in `O` is total and the determinant of a square matrix `A` over `O`
+divides `z`. If the submodule `L` of `ι → O` contains the image of `A`, then `L` has colength
+dividing `z` in the sense of `ColengthDvd`: every finite family in `ι → O` is carried into `L` by a
+square matrix, of the size of the family, whose determinant divides `z`.
+
+A consequence of the elementary divisor theorem (Smith normal form).

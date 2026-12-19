@@ -1,0 +1,3 @@
+The covolume bound with the cost of each of the `d - n` auxiliary forms made explicit.
+Here `d = D.targetDim`, and every independent family with index at most `δ` and covolume at most
+`c` can be completed using forms of cost at most `2 x₁² b² + b` each.

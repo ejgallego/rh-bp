@@ -1,0 +1,7 @@
+Let `L` be a twisted lattice with maps `Θ_ξ = L.lift ξ`. Let `y` have index at most `δ`, let
+`ξ_ι = θ ι` be allowed at the prime of `ι`, and let the vectors `γ_ι Θ_{ξ_ι} z_i` be integral both
+at `ι` and at `ῑ`, where `ῑ z = ι z̄`. Let `Gram(ξ)` be the Gram determinant of the images of
+`y_1, …, y_n, z_1, …, z_n'` under `Θ_ξ`. Then the family `x_ι = |γ_ι| ^ (2 n') Gram(ξ_ι)` has height
+at most `2 δ` (`TauCeti.PrimePadicIso.HeightLe`): for some common `H ≠ 0`, the bounds for
+`log |σ H|` over automorphisms `σ` of `ℂ` and for `log ‖ι (H x_ι)‖` at the primes add up to at most
+`2 δ`.

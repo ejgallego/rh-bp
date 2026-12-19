@@ -1,0 +1,3 @@
+The main amount `m k ∑_τ (s_∞(κ(τ)) - s_fin(κ(τ), τ))`, that is, `m k` times the direction
+amount. Here `m = D.m` is the number of theta lifts in each chain; the source has rank
+`k = D.k = r + 1 - m` and the target has rank `r = D.r`.

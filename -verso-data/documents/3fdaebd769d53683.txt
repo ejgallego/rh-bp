@@ -1,0 +1,7 @@
+**One translate.** For `s` in the finite group `Ḡ = D.chosenGL`, the map `D.goodPoincare s` is
+`#Ḡ · e₀ s Π`: the unscaled Poincaré map `Π = D.poincare` from the source forms `D.SourceForm` to
+the forms on `Y₀`, then the translation by `s`, then the projector `e₀ = D.e₀` onto the target
+forms. These maps spread (`TauCeti.IsSpread`): for every space `F` of target forms, with share `α`
+of the dimension of the target, the preimage of `F` under one of them has dimension at most
+`(1 + α + 3 ε₀) / 2 · D_X`, where `ε₀ = b⁻² / 8`. Here `b = D.b` is the weight at the places
+`D.bPlaces`, and `D_X` is the dimension of `D.SourceForm`.

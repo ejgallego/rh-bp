@@ -1,0 +1,6 @@
+Let `L` be a twisted lattice on `V`, with map `Θ₁ = L.lift 1` for the trivial twist. For an
+automorphism `σ` of `ℂ`, apply `σ` to the coordinates of `Θ₁ v` and pair the results by the rational
+Gram matrix: `L.normSqAt v σ = ‖Θ₁ v‖_σ²` is the product of such a vector with itself, and a family
+has covolume at most `c` (`CovolumeLe`) if for every `σ` the determinant of these products of its
+members has absolute value at most `exp c`. If `‖Θ₁ z_i‖_σ² ≤ exp h` for all `i` and `σ`, then
+`z_1, …, z_n` has covolume at most `n h`. This is Hadamard's inequality.

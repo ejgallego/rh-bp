@@ -1,0 +1,2 @@
+An inverse-logarithmic power bound with exponent `B` gives an upper bound `x^r` at all
+positive arguments `y` with `log y ≥ x^δ - 1`, provided `r ≥ -δ B / 2` and `δ > 0`.

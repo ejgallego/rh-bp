@@ -1,0 +1,5 @@
+**No pole to the right of `β`**, by Landau's lemma and the sign of the residues at real points.
+Suppose `IsPolar E r`: the transform `∫₀^∞ E(v) e^{(1-s)v} dv` converges for `re s > 2` and has a
+meromorphic continuation to `re s > 0` with at most simple poles of residue `r ρ` there. Let
+`β ≥ 0`. If `E(v) ≤ A e^{(β-1)v}` for all large `v` and the residues at real points right of `β`
+have real part `≥ 0`, then there is no pole in `re s > β`, that is, `r ρ = 0`.

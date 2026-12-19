@@ -1,0 +1,8 @@
+Let `Λ` be a marked set for `p`, let `l ∈ Λ`, and let `o₀ = D.o₀ p`, the order modulo `q₀` of
+the place named by the integer `-p`. Let `o₀ N` be the order of this place itself, and let `t i`,
+for `i` modulo `N`, be infinite places that induce `l` or its conjugate, with `t (i + 1)` the place
+named by `-p ^ o₀` times `t i`. Then the maps `New.Data.letterEmbedding (t i)` from the valuation
+ring of `l` to the ring `embValRing` of `p`-integral complex numbers form a Frobenius cycle for the
+prime `p` and the exponent `o₀`: each is congruent modulo `p` to the `p ^ o₀`-th power of the one
+before, and a letter `i` is flagged as even (`isEven`) exactly if `t i` induces `l`, so parities
+alternate.

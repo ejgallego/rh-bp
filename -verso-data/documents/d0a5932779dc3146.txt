@@ -1,0 +1,4 @@
+The function `G_q` with `φ(q) G_q = (L_q^K)' / L_q^K - L_q' / L_q - 1` away from the zeros of
+`L_q` and `L_q^K`, which are the products of the `entireL ψ` and of the
+`entireL (ψ.legendreTwist d)` over all characters `ψ` mod `q`. For odd `d` prime to `q` and
+`re s > 1` it is `∑ λ(n) n ^ (-s) - s / (φ(q) (s - 1))`.

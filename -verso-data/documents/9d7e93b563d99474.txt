@@ -1,0 +1,5 @@
+**Colength.** Let `Λ` be a marked set of primes above the exceptional non-split prime `p < x₁`,
+`Y` the product over `l ∈ Λ` of the Hecke operators at `l` scaled by `p ^ heckeScalingExponent l`,
+and `M` the module of integral source forms. Then `Y ^ m`, with `m` the number of lifts, keeps `M`,
+and the index of `Y ^ m M + p ^ j_p M` in `M` divides `p ^ c` for some natural number
+`c ≤ loss p * dim (source forms)`.

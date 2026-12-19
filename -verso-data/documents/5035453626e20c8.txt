@@ -1,0 +1,3 @@
+Let `t` be a finite set of indices, and suppose that for each `s ∈ t` every finite family in the
+set `A s ⊆ V` has index at most `δ`. Then a finite family `y` with all its members in the union of
+these sets has index at most `#t δ`.

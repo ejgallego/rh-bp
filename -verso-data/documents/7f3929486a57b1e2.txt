@@ -1,0 +1,3 @@
+The ramified source forms `D.ramifiedSourceForms` are spanned by those that are `B`-short for
+`B = exp D.errorUnit`: their values are `p`-adically integral for every `p`, and all conjugates of
+the values have squared norm at most `B`.

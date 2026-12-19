@@ -1,0 +1,5 @@
+**Main inequality.** For the data `D` we have `m rem ≤ f a log⁵ b`.
+
+The parameters `P` are a multiple `q₀` of `18480` and a prime `d ≡ q₀/2 - 1 mod q₀`. The scales are
+integers with `(log b) ^ 100 ≤ x`, `x ^ 1000 ≤ x₁`, `x₁ ^ 100 ≤ b` and
+`log log b ≥ 100 P.constantBound`.

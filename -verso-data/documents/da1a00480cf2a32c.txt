@@ -1,0 +1,2 @@
+The weight `λ(n) = Λ(n) (1 - χ_K(n))` for `n ≡ 1` mod `q`, and `0` for other `n`. Here `Λ` is
+the von Mangoldt function and `χ_K = chiK d` is the Legendre symbol `(·/d)`.

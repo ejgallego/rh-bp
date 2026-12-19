@@ -1,0 +1,3 @@
+The volume `chainDeterminant ϑ` = det(u*u) of u = ι_ϑ (`New.Data.lowerChainAtLevel`), the map
+from forms of principal level on Y₀ to forms on Y_m, restricted to the target forms (the good forms
+on Y₀).

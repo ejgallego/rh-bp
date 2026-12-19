@@ -1,0 +1,7 @@
+**Choice of the prime.** Let `β > 1/2`, `H` real and `a` an invertible class mod `N` all of
+whose primes are `≡ 7 mod 8` and prime to `N`. For some prime `d` of the class no `L(s, ξ (·/d))`,
+`ξ` mod `N`, vanishes in `β ≤ re s`, `|im s| ≤ H`. Here `ξ.legendreTwist d` is `ξ (·/d)`, and
+`entireL` is `L`, as the twists are not principal.
+
+The bound on bad primes is played against the divergence of `∑ log p / p` over the class
+(Dirichlet), so the prime number theorem for progressions is not needed.

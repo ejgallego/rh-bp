@@ -1,0 +1,7 @@
+The cost of one lift: for a family of twists `ξ_ι = θ ι` as in `IsRegularFamily`, the ratio
+`Z_j (1) / Z_j (ξ_ι ^ j)` has height at most `d k (log b · denominatorBudget - directionAmount)`.
+Here `d = D.targetDim` is the dimension of the good forms, `k = D.k = D.r + 1 - D.m`,
+`log b = D.logB` is a parameter, `denominatorBudget = D.denominatorBudget` is the budget for
+denominators and `directionAmount = D.directionAmount` is the sum over the infinite places `σ`, of
+weight `κ = D.weight σ`, of `D.jetSize κ = log κ! + κ log (M / Ω)`, the size of a derivative of
+order `κ`, less the prime sum `D.primeSum κ σ` that measures its divisibility.

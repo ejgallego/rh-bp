@@ -1,0 +1,4 @@
+The expected value `s_main = a (log (a / κ̄) + c₁)` of the mean of the prime sums `s_fin(a, τ)`
+over the `a`-places `τ`, that is, the main term of this mean (see `sum_aPlaces_primeSum` and
+`card_aPlaces_mul_mainPrimeSum`). Here `log κ̄` is the mean of `log κ(τ)` over all `f` places, `κ`
+is the weight, and `c₁ = (logDerivMean P.d 1 1).re`.

@@ -1,0 +1,9 @@
+Let `Λ` be a marked set of finite places above `p`, let `l ∈ Λ`, and let `j₀` be a natural
+number. The scaled Hecke operator at `l` acts on `D.SourceForm`, the forms of weight `D.columnCount`
+and level `D.levelX 0`; it is `p ^ A` times the Hecke operator of index `r` at `l`, where
+`A = D.heckeScalingExponent l` is `D.a` times the number of a-places inducing `l` and
+`r = D.ceilLogLifts p` is least with `m ≤ p ^ r`. It maps the module of integral source forms (gauge
+at most `1`) to itself, and it is onto modulo `p ^ j₀` up to an index dividing `p ^ i` for some
+natural `i ≤ (12 A / (m p) + j₀ / (m ^ 2 f)) * dim`, the divisions being those of real numbers. Here
+`m = D.m` and `f = D.f` are the numerical parameters of `D`, and `dim` is the complex dimension of
+`D.SourceForm`.

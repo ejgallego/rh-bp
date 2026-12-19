@@ -1,0 +1,12 @@
+**Norm of the chain.** For an `m`-fold twist `ϑ` let `Θ = D.Θ ϑ` be the chain of lifts from
+forms on `Y₀` to forms on `Y_m`, restricted to the target forms. There are a constant `C > 0`, an
+integer `e` and numbers `c ϑ` such that for all `ϑ`
+* `‖c ϑ‖ = C (Nm Q) ^ (e / 2) ∏_{1 ≤ i < j ≤ m} quotientRatio i j ϑ`, and
+* `Θ* Θ = c ϑ * c_Q ^ m * R`.
+
+Here `Q` is the set of places of `ϑ` and `Nm Q = ϑ.normQ` the product of their norms `q_w`. The
+operator `R = D.rallisProduct ϑ` is the product over `1 ≤ j ≤ m` of the series of Rallis' formula
+for the `j`-th lift at `ϑ ^ j`. The number `c_Q = (D.descentPair ϑ 1).twistFactor` is
+`(Nm Q) ^ (r t) ∏_{w ∈ Q} ∏_{t < i ≤ t + r} (1 - q_w ^ (-i))`, and `quotientRatio i j ϑ` is the
+product of the ratios of Hecke values of the quotient of the `j`-th and `i`-th lift characters at
+`ϑ ^ (j - i)`.

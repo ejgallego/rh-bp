@@ -1,0 +1,5 @@
+The bounds on exponents add under products. Here `IsOntoUpToColength z M s y c` says that the
+endomorphism `y` keeps the submodule `M` and that, for some natural number `j ≤ c`, every finite
+family in `M` is carried into `y (M) + z ^ s • M` by a square matrix whose determinant divides
+`z ^ j`. If each `T l`, `l` in the list `L`, satisfies this with bound `t l`, then the product of
+the `T l` satisfies it with bound the sum of the `t l`.

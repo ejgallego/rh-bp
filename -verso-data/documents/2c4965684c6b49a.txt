@@ -1,0 +1,5 @@
+**A large sparse set of places.** The infinite places `P.Φ s` of `E = P.E s` form the group
+`(ℤ/q₁)ˣ`. Let `0 < n`, `1 ≤ W`, `2 ^ s ≤ W ^ n`, `(2 l₀) ^ n ≤ W` and
+`2 l₀ (L + 1) < 2 ^ s`. There is a set of at least `towerDeg s / W ^ 6` places of class `-1` modulo
+`q₀` that is sparse for the primes `ℓ ≤ L`: it has no places `σ, τ, ρ` with `τ / σ ≡ ± ℓ ^ i` and
+`ρ / σ ≡ ± ℓ ^ j`, `0 < i < j < l₀`, modulo the part of `q₁` prime to `ℓ`.

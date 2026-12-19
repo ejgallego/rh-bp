@@ -1,0 +1,3 @@
+**One-sided bound.** Let `q₀ > 0` be a multiple of `18480`, let `d ≡ q₀ / 2 - 1` modulo `q₀` be
+a prime, and let `ε > 0`. Then `R = primeRemainder d q₀` satisfies
+`R(y) ≤ (128 φ(q₀) + 32) y ^ (-1/2 + ε)` for all large real `y`.

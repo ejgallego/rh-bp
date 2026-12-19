@@ -1,0 +1,2 @@
+**Dimension of the target.** For admissible data `D`, the dimension `D.targetDim` of the space
+of good forms on `Y₀` is at most `#Ḡ · deg · mass_r`.

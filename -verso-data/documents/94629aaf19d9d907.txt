@@ -1,0 +1,3 @@
+For `y ≥ 1` the remainder `R_q = primeRemainder d q`, that is `R_q(y) = ∑_{n ≤ y} λ(n) (1/n -
+1/y) - log y / φ(q) - c_q` with `c_q = re G_q(1)`, equals `∫₁^y 𝓔_q(t) t⁻² dt - c_q`, where
+`𝓔_q(t) = countError d q t` is `∑_{n ≤ t} λ(n) - t / φ(q)`.

@@ -1,0 +1,2 @@
+The number `Z(ξ) = det (Θ_ξ* Θ_ξ)`, the Gram determinant of the images of an orthonormal basis
+of `V`.

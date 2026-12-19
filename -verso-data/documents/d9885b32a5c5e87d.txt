@@ -1,0 +1,12 @@
+**Theorem A (a).** The source is spanned by the forms `φ` that are integral at every prime `l`
+and `l`-adic place of `ℂ` and satisfy `‖Θ₁ s 𝔭 φ‖_σ² ≤ exp (main - m rem + f a log⁴ b)` for all `s`
+in the finite group `D.chosenGL` and all automorphisms `σ` of `ℂ`. Here
+`s 𝔭 = D.normalizedPoincare s` maps the source to the target, `Θ₁ = D.Θ 1` is the chain of `m = D.m`
+lifts for the trivial twist, and `‖·‖_σ²` is the squared norm of the conjugate form. In the bound:
+* `main = D.mainAmount` is `m k ∑_τ (s_∞(κ(τ)) - s_fin(κ(τ), τ))`, summed over all infinite places
+  `τ`, where `k = D.k` is the rank of the source, `κ` the weight, `s_∞ = D.jetSize` the size of a
+  derivative of given order and `s_fin = D.primeSum` the prime sum for its divisibility;
+* `rem = D.totalRemainder` is `∑ (s_fin(a, τ) - s_main)`, summed over the `a`-places `τ`, with the
+  main part `s_main = D.mainPrimeSum`;
+* `f = D.f` is the number of infinite places, `a = D.a` is the long order `x b`, and
+  `log b = D.logB` is the logarithm of the weight `b`.

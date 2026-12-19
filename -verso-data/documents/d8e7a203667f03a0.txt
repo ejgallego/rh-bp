@@ -1,0 +1,3 @@
+**Single lifts at good twists.** There is a family of `m`-fold twists `ξ_ι = θ ι`, one for each
+prime `l` and `ι : ℂ ≃ ℚ̄_l`, with small ratios such that for `1 ≤ j ≤ m` the family
+`Z_j(1) / Z_j(ξ_ι ^ j)` has height at most `d (f a log⁴ b / m - k D.directionAmount)`.

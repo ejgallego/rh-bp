@@ -1,0 +1,2 @@
+The ramified source forms: those for which, at each `w ∣ π`, the translates by the powers
+`z_w ^ i`, `0 ≤ i < N - 1`, of the chosen scaling `z_w = D.scalingGenerator w` have sum `0`.

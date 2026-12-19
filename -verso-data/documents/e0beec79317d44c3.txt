@@ -1,0 +1,8 @@
+**Existence of the data.** A term `D : Data P` consists of integer scales `x`, `x₁`, `b` with
+`(log b) ^ 100 ≤ x`, `x ^ 1000 ≤ x₁` and `x₁ ^ 100 ≤ b`, ranks `m`, `r`, the exponent `s` with
+`2 ^ s = m ^ 22`, a large sparse set of infinite places of `E = K(ζ_{q₁})`, and primes `p₀ ≠ p₁`,
+`N` of prescribed size and residue with `p₀ p₁ = α ᾱ` in `K = P.K` and `N = β β̄` in `E`. For
+`0 < ε < 1 / 100` such a `D` exists at every large integer `x`, with `x₁ = ⌊exp (x ^ (ε / 6))⌋` and
+`b` the least multiple of `q₁ x₁` that exceeds `exp (x ^ ε)`; `m` is the least power of `2` with
+`m ≥ √x` and `r` the least power of `3` with `r ≥ x⁵`. Then `x ^ (ε / 6) - 1 ≤ log x₁` and
+`x ^ ε ≤ log b ≤ x ^ ε + 1`.

@@ -1,0 +1,5 @@
+**Good forms.** The composite `e₀ P` of the scaled Poincaré map `P = D.scaledPoincare` with the
+projector `e₀ = D.e₀` onto the good forms on `Y₀` is almost an isometry in mean square
+(`IsNearIsometry`): `‖e₀ P pr_U‖² ≥ dim U - 5 b⁻⁴ D_X` for every subspace `U` of the source. Here
+`‖·‖` is the Hilbert–Schmidt norm, `pr_U` the orthogonal projection onto `U`, `b = D.b`, and `D_X`
+is the dimension of the source.

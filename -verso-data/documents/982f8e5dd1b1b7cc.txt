@@ -1,0 +1,4 @@
+**Second moment.** For the scaled Poincaré map `P = D.scaledPoincare`, the sum over `s` in
+`Ḡ = D.chosenGL` of the squared Hilbert–Schmidt norm `hilbertSchmidtNorm` of `P* s P` is at most
+`1 + 9 b⁻⁴` times `D.filling.mainSecondMoment = D_X² / (deg · mass_r)`, where `D_X` is the dimension
+of the source.

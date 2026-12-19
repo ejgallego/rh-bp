@@ -1,0 +1,2 @@
+The volume `liftDeterminant ϑ j` = det(u* u) = `u.normDet ^ 2` of the lift u = `singleLift` at
+`j` for the twist ϑ^j, restricted to the good forms on U(W_j) (`New.Data.goodLift`).

@@ -1,0 +1,2 @@
+The direction amount `D.directionAmount = ∑_τ (s_∞(κ(τ)) - s_fin(κ(τ), τ))`, summed over all `f`
+places with weights `κ`, lies between `b #Φ_a` and `25 f b log b`.

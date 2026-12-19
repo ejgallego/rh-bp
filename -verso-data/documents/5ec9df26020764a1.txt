@@ -1,0 +1,7 @@
+Size of the good part, for the trivial twist, `σ ∈ Aut ℂ` and `s ∈ 𝖦`. The map `lowerChain` is
+the composite of the `m` lifts from forms of principal level on `Y₀` to algebraic forms on `Y_m`. If
+every value of `lowerChain TameChar.one z`, conjugated by `σ`, has squared norm at most `exp B`,
+then the lift `φ` of `D.goodProjTranslate s z`, that is of `|𝖦| e₀ s z`, has
+`normSqAt φ σ ≤ exp (x ^ 99 + B)`. Here `x = D.x` is the scale, `𝖦 = D.chosenGL` is a finite product
+of groups `GL_r` over residue fields and `e₀ = D.e₀` is the central idempotent of `ℂ[𝖦]` that cuts
+out the good part.

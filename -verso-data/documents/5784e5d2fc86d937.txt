@@ -1,0 +1,8 @@
+The target forms `D.targetForms` as a twisted lattice. Its twists are the `m`-fold twists `ϑ`:
+twists whose tame part `ψ` has `ψ_w^n ≠ 1` for `1 ≤ n ≤ m` and `w` in its modulus, a finite set `Q`
+of places. The map at `ϑ` is the chain of lifts `Θ_ϑ` to the forms on `Y_m` with the level and
+character of `ϑ` and the weight given by the column counts `D.columnsY` and the last entries
+`D.lastEntry D.m`. The lattice at `ι` consists of the forms integral at `ι`, and `ϑ` is allowed at
+`l` if the norm `ϑ.normQ` of its modulus is prime to `l`. The coordinates of a form for the
+trivial twist are those of its values at representatives of the classes, in the standard basis of
+the Weyl module.

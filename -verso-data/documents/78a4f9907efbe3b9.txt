@@ -1,0 +1,2 @@
+The vectors of `V` that are integral at `ι ∣ l`: those `y` for which `Θ_ξ y` is integral at `ι`
+for every twist `ξ` allowed at `l`.

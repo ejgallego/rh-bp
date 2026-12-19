@@ -1,0 +1,5 @@
+**Prime number theorem** in the class `1` mod `q`, with weights `λ(n) = Λ(n) (1 - (n/d))`. Let
+`d` be an odd prime and `q` prime to `d`. For every natural number `B`, the remainder `R_q(exp v)`
+satisfies `|R_q(exp v)| ≤ 1 / v ^ B` for all sufficiently large `v`. The proof applies a Tauberian
+theorem to the Laplace transform of `v ↦ R_q(exp v)`. The estimate also follows from the
+Siegel–Walfisz theorem.

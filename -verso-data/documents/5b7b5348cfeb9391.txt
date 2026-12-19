@@ -1,0 +1,3 @@
+**Theorem A (b).** A finite family `y` of target forms `s 𝔭 φ = D.normalizedPoincare s φ`, with
+`s` in a set `t` of translates and `φ` in the source `src = D.ramifiedSourceForms` integral at every
+`ι`, has logarithmic index at most `δ = #t · dim src · 2 f a log³ b` in the target lattice.

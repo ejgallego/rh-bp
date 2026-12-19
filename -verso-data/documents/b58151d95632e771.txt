@@ -1,0 +1,4 @@
+The admissible data `D` give a real number `x₁`, integers `x`, `b`, `a = x b`, `m`, a prime `N`
+and a field `D.E` with `f` infinite places that contains `K = ℚ(√-d)`, for the prime `d = P.d`. For
+every finite set `U` of natural numbers, the sum over `p ∈ U` of the allowed loss at `p` times
+`log p` is at most `D.errorUnit = f a (log b)³`.

@@ -1,0 +1,5 @@
+There is a set `t` of elements of the finite group `D.chosenGL = ∏ GL_r(𝔽_w)` (product over the
+chosen places `w` above the two level primes) with `#t · dim src ≤ 5 d_T log (1 + 2 b²)` such that
+the spaces `s 𝔭 src`, `s ∈ t`, span at least `(1 - 4 / b²) d_T` dimensions. Here
+`d_T = D.targetDim` is the dimension of the target, `b = D.b = exp D.logB` is the weight at the
+`b`-places, `src` is the space of ramified source forms and `s 𝔭` is `D.normalizedPoincare s`.

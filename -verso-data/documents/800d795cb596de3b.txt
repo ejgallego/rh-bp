@@ -1,0 +1,2 @@
+Let `L` be a twisted lattice on `V`. If two families have index at most `δ` and `δ'`, then their
+union `Sum.elim y y'` has index at most `δ + δ'`.

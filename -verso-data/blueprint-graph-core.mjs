@@ -1,6 +1,6 @@
 const version = 1;
 
-/** @import { BlueprintDataApiOptions, BlueprintGraphData, BlueprintGraphVariant } from "./blueprint-api-types.mjs" */
+/** @import { BlueprintGraphData, BlueprintGraphVariant } from "./blueprint-api-types.mjs" */
 
 function defaultGlobalScope() {
   return typeof globalThis !== "undefined" ? globalThis : {};
@@ -88,16 +88,6 @@ export function dataUrl(filename, baseUrl) {
 }
 
 /**
- * Resolve the generated graph API module URL.
- *
- * @param {string} [baseUrl] Base URL to resolve from.
- * @returns {string}
- */
-export function graphApiModuleUrl(baseUrl) {
-  return dataUrl("api/graph.mjs", baseUrl);
-}
-
-/**
  * Find the graph canvas associated with a root node.
  *
  * @param {ParentNode | Element | Document | DocumentFragment | null} [root] Search root. Defaults to `document`.
@@ -145,7 +135,8 @@ export function readGraphJsonScript(root, selector) {
   }
 }
 
-const graphDataSchemaVersion = 8;
+const graphDataSchemaVersion = 12;
+const actionableStages = ["statement", "implementation", "proof"];
 const statementStatuses = Object.freeze(/** @type {const} */ (["unassessed", "blocked", "ready", "formalized"]));
 const proofStatuses = Object.freeze(/** @type {const} */ (
   ["unassessed", "none", "incomplete", "formalized", "formalizedWithAncestors"]
@@ -210,32 +201,6 @@ function hasExactOwnKeys(record, expectedKeys) {
 }
 
 /** @param {unknown} value @returns {boolean} */
-function isNodeAssessment(value) {
-  if (!isRecord(value)) return false;
-  const booleanFields = [
-    "hasNativeDeclarations",
-    "hasAxiomLike",
-    "nativeStatementComplete",
-    "hasNativeBodyRequirement",
-    "nativeBodyComplete",
-    "requiredComplete",
-    "statementDependenciesComplete",
-    "proofDependenciesComplete"
-  ];
-  const allFields = [
-    ...booleanFields,
-    "proofRoleComplete",
-    "selectedLeanUseCount",
-    "details"
-  ];
-  return hasExactOwnKeys(value, allFields) &&
-    booleanFields.every((field) => typeof value[field] === "boolean") &&
-    (value.proofRoleComplete === null || typeof value.proofRoleComplete === "boolean") &&
-    isNaturalNumber(value.selectedLeanUseCount) &&
-    (value.details === null || isRecord(value.details));
-}
-
-/** @param {unknown} value @returns {boolean} */
 function isUseRef(value) {
   return isRecord(value) && isTrimmedNonemptyString(value.label) &&
     isChoice(value.origin, ["manual", "automatic"]) &&
@@ -252,51 +217,9 @@ function isNodeVisual(value) {
     (value.tooltip === undefined || isNullableString(value.tooltip));
 }
 
-/**
- * Mirror `Informal.Graph.statusesForAssessment` for wire-level validation.
- * @param {Record<string, unknown>} assessment
- * @returns {{ statementStatus: string, proofStatus: string }}
- */
-function expectedStatusesForAssessment(assessment) {
-  if (!assessment.hasNativeDeclarations) {
-    return { statementStatus: "unassessed", proofStatus: "unassessed" };
-  }
-  const statementStatus = assessment.nativeStatementComplete
-    ? "formalized"
-    : assessment.statementDependenciesComplete
-      ? "ready"
-      : "blocked";
-  const proofStatus = assessment.proofRoleComplete === false
-    ? "incomplete"
-    : assessment.nativeBodyComplete
-      ? (assessment.statementDependenciesComplete && assessment.proofDependenciesComplete
-        ? "formalizedWithAncestors"
-        : "formalized")
-      : "none";
-  return { statementStatus, proofStatus };
-}
-
-/**
- * Mirror `Informal.Graph.actionableStageForAssessment?` for wire-level validation.
- * @param {Record<string, unknown>} assessment
- * @returns {"statement" | "proof" | null}
- */
-function expectedActionableStageForAssessment(assessment) {
-  if (!assessment.hasNativeDeclarations) return null;
-  if (!assessment.nativeStatementComplete) {
-    return assessment.statementDependenciesComplete ? "statement" : null;
-  }
-  if (assessment.hasNativeBodyRequirement && !assessment.nativeBodyComplete) {
-    return assessment.proofDependenciesComplete ? "proof" : null;
-  }
-  return null;
-}
-
 /** @param {unknown} value @returns {boolean} */
 function isGraphNode(value) {
-  if (!isRecord(value) || !Object.hasOwn(value, "assessment") || !Object.hasOwn(value, "actionableStage")) {
-    return false;
-  }
+  if (!isRecord(value) || "assessment" in value || !Object.hasOwn(value, "actionableStage")) return false;
   if (!isTrimmedNonemptyString(value.label) || typeof value.title !== "string" ||
       typeof value.displayLabel !== "string" ||
       !["parent", "href", "previewKey"].every((field) => isNullableString(value[field]))) return false;
@@ -305,25 +228,13 @@ function isGraphNode(value) {
   if (!Array.isArray(value.statementUses) || !value.statementUses.every(isUseRef) ||
       !Array.isArray(value.proofUses) || !value.proofUses.every(isUseRef) || !isNodeVisual(value.visual)) return false;
   if (!isChoice(value.statementStatus, statementStatuses) || !isChoice(value.proofStatus, proofStatuses)) return false;
-  if (value.actionableStage !== null &&
-      value.actionableStage !== "statement" && value.actionableStage !== "proof") return false;
-  if (value.assessment === null) {
-    if (value.actionableStage !== null ||
-        value.statementStatus !== "unassessed" ||
-        value.proofStatus !== "unassessed") {
-      return false;
-    }
-  } else {
-    if (!isNodeAssessment(value.assessment)) return false;
-    const assessment = /** @type {Record<string, unknown>} */ (value.assessment);
-    const expectedStatuses = expectedStatusesForAssessment(assessment);
-    const expectedStage = expectedActionableStageForAssessment(assessment);
-    if (value.statementStatus !== expectedStatuses.statementStatus ||
-        value.proofStatus !== expectedStatuses.proofStatus ||
-        value.actionableStage !== expectedStage) {
-      return false;
-    }
-  }
+  if (value.actionableStage !== null && !isChoice(value.actionableStage, actionableStages)) return false;
+  if ((value.statementStatus === "unassessed") !== (value.proofStatus === "unassessed")) return false;
+  if (value.statementStatus === "unassessed" && value.actionableStage !== null) return false;
+  if (value.proofStatus === "formalizedWithAncestors" && value.statementStatus !== "formalized") return false;
+  if ((value.statementStatus === "ready") !==
+      (value.actionableStage === "statement" || value.actionableStage === "implementation")) return false;
+  if (value.actionableStage === "proof" && value.proofStatus !== "incomplete") return false;
   return Object.prototype.hasOwnProperty.call(value, "warnings") &&
     isRecord(value.warnings) && hasExactOwnKeys(value.warnings, ["unknownRef"]) &&
     typeof value.warnings.unknownRef === "boolean";
@@ -462,26 +373,6 @@ export function decodeGraphData(rawData) {
 }
 
 /**
- * Extract graph records that pass the current schema, top-level collection,
- * and render-variant checks. Other records are omitted.
- *
- * @param {unknown} manifest Parsed manifest JSON.
- * @returns {BlueprintGraphData[]}
- */
-export function graphsFromManifest(manifest) {
-  const data =
-    manifest && typeof manifest === "object"
-      ? /** @type {Record<string, unknown>} */ (manifest)
-      : null;
-  if (!data || !Array.isArray(data.graphs)) {
-    return [];
-  }
-  return data.graphs
-    .map(decodeGraphData)
-    .filter(function (graphData) { return !!graphData; });
-}
-
-/**
  * Read embedded graph data from a generated graph page, returning `null` when
  * the payload is missing or fails the current schema, top-level collection, or
  * render-variant checks.
@@ -505,82 +396,18 @@ export function getGraphVariants(root) {
   return data ? data.variants : [];
 }
 
-/**
- * Load and parse JSON using `fetch` or a custom `fetchJson`.
- *
- * @param {string} url URL to load.
- * @param {BlueprintDataApiOptions} [options] Optional loader options.
- * @param {string} [errorPrefix] Prefix used for HTTP errors.
- * @returns {Promise<unknown>}
- */
-export function loadJson(url, options, errorPrefix) {
-  const opts = options && typeof options === "object" ? options : {};
-  if (typeof opts.fetchJson === "function") {
-    return Promise.resolve(opts.fetchJson(url, opts));
-  }
-  const globalScope = defaultGlobalScope();
-  const fetchFn = globalScope && globalScope.fetch;
-  if (typeof fetchFn !== "function") {
-    return Promise.reject(new Error("Blueprint graph API requires fetch or options.fetchJson"));
-  }
-  const prefix =
-    typeof errorPrefix === "string" && errorPrefix.length > 0
-      ? errorPrefix
-      : "Could not load Blueprint JSON";
-  const fetchOptions =
-    opts.fetchOptions && typeof opts.fetchOptions === "object" ? opts.fetchOptions : opts;
-  return fetchFn.call(globalScope, url, fetchOptions).then(function (response) {
-    if (!response.ok) {
-      throw new Error(prefix + ": " + response.status);
-    }
-    return response.json();
-  });
-}
-
-/**
- * Load graph records that pass the current schema, top-level collection, and
- * render-variant checks from a manifest URL. Other records are omitted.
- *
- * @param {string} [url] Manifest URL. Defaults to `blueprint-manifest.json`.
- * @param {BlueprintDataApiOptions} [options] Optional loader options.
- * @returns {Promise<BlueprintGraphData[]>}
- */
-export function loadManifestGraphs(url, options) {
-  const manifestUrl =
-    typeof url === "string" && url.trim() ? url : dataUrl("blueprint-manifest.json");
-  return loadJson(
-    manifestUrl,
-    options,
-    "Could not load Blueprint graph manifest"
-  ).then(graphsFromManifest);
-}
-
-/**
- * Load graph records that pass the current schema, top-level collection, and
- * render-variant checks from the default manifest. Other records are omitted.
- *
- * @param {BlueprintDataApiOptions} [options] Optional loader options.
- * @returns {Promise<BlueprintGraphData[]>}
- */
-export function loadGraphs(options) {
-  return loadManifestGraphs(dataUrl("blueprint-manifest.json"), options);
-}
-
 export const graphCore = {
   version,
   dataUrl,
-  graphApiModuleUrl,
   graphCanvasFor,
   readGraphJsonScript,
   decodeGraphData,
-  graphsFromManifest,
   getGraphData,
-  getGraphVariants,
-  loadJson,
-  loadManifestGraphs,
-  loadGraphs
+  getGraphVariants
 };
 
-export { version, graphDataSchemaVersion, statementStatuses, proofStatuses, isNodeAssessment };
+export {
+  version, graphDataSchemaVersion, statementStatuses, proofStatuses
+};
 
 export default graphCore;

@@ -1,0 +1,10 @@
+The data of the filling theorem over the CM field `E`, for `ϱ` hyperbolic planes and a definite
+space `X₀` with basis `κ`: a prime `N = π π̄`, given by the finite idele `piN = π`; two primes p₀,
+p₁ (`levelPrime`) different from `N`, with finite sets `chosenPlaces i` of places of norm p_i; a
+purely imaginary generator ϖ = `deltaE` of the different; a free level `sourceLevel` in `U(X₀)`; and
+a Bessel system at each infinite place. The two sets of chosen places are disjoint and contain no
+conjugate of a chosen place; M = p₀ p₁ is the product of the chosen places and their conjugates in
+the sense of `M_dvd_iff`.
+
+The remaining fields are size conditions on ϱ, k = |κ|, the degree, the root discriminant and the
+primes, many of them in terms of the real parameter `b`. They also require 5 ≤ N.

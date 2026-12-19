@@ -1,0 +1,2 @@
+**Transitivity.** `M ⊸_z N` and `N ⊸_a P` give `M ⊸_{z * a} P`, with the product of the
+two matrices.

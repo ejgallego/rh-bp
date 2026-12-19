@@ -1,0 +1,6 @@
+**Theorem C: integral forms are long.** Let `y_1, …, y_n` be independent target forms with
+`n ≥ (1 - 4 / b²) d`. Suppose that `y` has index at most `δ`: there are `δ_l ≥ 0` with
+`∑ δ_l log l ≤ δ` such that for each `ι` an `ι`-integral matrix, with determinant of valuation at
+most `δ_l`, takes `y` to forms integral at `ι`. Suppose that `y` has covolume at most `c`: the Gram
+determinant of every conjugate of the untwisted lift `D.Θ 1 y` is at most `exp c` in absolute value.
+Then `c + 2 δ ≥ d (D.mainAmount - 3 f a log⁴ b)`.

@@ -1,0 +1,1 @@
+In logarithmic coordinates the weighted prime remainder is 13-Lipschitz on `[0, ∞)`.

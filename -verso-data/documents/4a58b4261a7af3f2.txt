@@ -1,0 +1,3 @@
+The family `y` has index at most `δ`: there are numbers `δ_l = e l ≥ 0` with `∑ δ_l log l ≤ δ`,
+the sum taken over primes, such that for every `ι ∣ l` some matrix over `𝒪_ι` carries the family
+into the vectors integral at `ι` with loss `δ_l`. The matrix does not depend on the twist.

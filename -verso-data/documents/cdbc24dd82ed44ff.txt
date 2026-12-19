@@ -1,0 +1,8 @@
+Let `M ≠ 0` and `A` be fixed. For all large `W` there is a prime `p ≡ 1` mod `M ^ k` with
+`U ≤ log p ≤ U + W`, whenever `1 < k`, `M ^ k ≤ W ^ A` and `W ≤ U ≤ W ^ A`. This is a consequence
+of the Siegel–Walfisz theorem, proved here directly by Newman's contour method.
+
+This is a special case of [Strömbergsson, *Analytic Number Theory -- Lecture Notes Based on
+Davenport's Book* (§16.2, Theorem 16.4 (Siegel-Walfisz), p. 241)][strombergsson2023]. The proof
+follows [Zagier, *Newman's Short Proof of the Prime Number Theorem*
+(Proof of the Analytic Theorem, p. 707)][zagier1997].

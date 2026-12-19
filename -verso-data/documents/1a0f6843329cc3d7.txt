@@ -1,0 +1,8 @@
+**Factorization of the determinant.** For the data `D`, let `ϑ` be an `m`-fold twist
+(`MFoldTwist`): a twist whose tame part has `ψ_wⁿ` nontrivial for all `w` in `Q` and `1 ≤ n ≤ m`.
+Let `Θ = D.Θ ϑ` be the chain of lifts restricted to the target forms, and `u = goodLift` the lift at
+`1 ≤ j ≤ m` for `ϑ ^ j`, restricted to the good forms on W_j. Then the volumes
+`chainDeterminant ϑ` = det(Θ* Θ) and `liftDeterminant ϑ j` = det(u* u), with * the adjoint, are
+positive. The ratio `chainDeterminant ϑ / chainDeterminant 1` is `(normQ ϑ ^ (e / 2) * ∏_{i < j}
+quotientRatio i j ϑ) ^ targetDim` times the product of the ratios
+`liftDeterminant ϑ j / liftDeterminant 1 j`, with an integer `e` independent of `ϑ`.

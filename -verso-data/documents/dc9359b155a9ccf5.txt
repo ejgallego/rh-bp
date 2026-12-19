@@ -1,0 +1,2 @@
+The Generalized Riemann Hypothesis for primitive Dirichlet characters, a special case of
+`LFunction_eq_zero_re`.

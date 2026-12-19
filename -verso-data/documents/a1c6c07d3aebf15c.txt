@@ -1,0 +1,2 @@
+**Main theorem**, in half-plane form: no Dirichlet `L`-function vanishes in `re s > 1/2`
+(with `s ≠ 1` for a principal character).

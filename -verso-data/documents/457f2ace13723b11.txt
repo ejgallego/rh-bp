@@ -1,0 +1,2 @@
+For an odd prime `d` coprime to `q ≥ 1` and `re s > 1`, the Laplace transform of
+`v ↦ R_q(e ^ v)` at `s - 1` is `(G_q(s) / s - re G_q(1)) / (s - 1)`.

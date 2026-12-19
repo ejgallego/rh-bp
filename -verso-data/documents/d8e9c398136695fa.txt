@@ -1,0 +1,3 @@
+Assume `DirichletLNonvanishingRightOfHalf` (hypothesis `h`): Dirichlet L-functions do not vanish
+for Re s > 1/2, the pole excepted. Then `RiemannZetaZerosOnLine` holds: every zero s of ζ outside
+{1, −2, −4, …} has Re s = 1/2.

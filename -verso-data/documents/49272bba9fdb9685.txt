@@ -1,0 +1,4 @@
+The filling data `New.Filling` attached to the admissible data D. They record the prime N, the
+idele of π (in the field `piN`), the primes p₀, p₁ with chosen places, `deltaE`, and Bessel systems
+chosen from `New.Data.exists_besselSystem`. The type of the chosen systems is stated in
+`New.Data.isDiscreteSeriesBessel_filling_besselSystem`.

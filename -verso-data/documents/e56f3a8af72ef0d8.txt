@@ -1,0 +1,10 @@
+**Unfolding.** Let `S = D.filling` and let `P = D.scaledPoincare` be the scaled Poincaré map.
+Let `s` lie in `S.ResidueGL`, the product of the general linear groups over the residue fields at
+the chosen places above each of the two level primes. For classes `c, c'` and Bessel coordinates
+`i, j`, with basis vectors `e` of the source, `⟪s P e_(c', j), P e_(c, i)⟫ = ν⁻¹ ∑_γ A_γ(i, j)`. The
+sum is over the rational `γ` such that `h_c⁻¹ γ h_c'` is integral with reduction `s` (`S.termsOver`,
+where `h_c = S.classRep c`). The amplitude `A_γ = S.amplitude .full c c' γ` is an integral over the
+infinite places of `W(y) ⊗ W(γ⁻¹ y)^*` against cutoffs, where `.full` selects the Bessel function
+`W` itself and not its cut. The explicit number `ν = S.unipotentCovolume` is the covolume, the same
+for all `c`, of the group `S.classUnipotent c` of rational unipotent points in the real unipotent
+group.
